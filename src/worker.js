@@ -2,6 +2,7 @@ import {renderToString} from 'react-dom/server.edge';
 import {createElement} from 'react';
 import {makeView} from './view';
 import defaults from './content.js';
+import {upgrade,published,sections,listIssue,serviceIcons,labels} from './catalog.js';
 import assets from 'embedded:assets';
 
 const response=(body,status=200,type='text/plain; charset=utf-8',cache='private, no-store')=>new Response(body,{status,headers:{
@@ -10,29 +11,48 @@ const response=(body,status=200,type='text/plain; charset=utf-8',cache='private,
 }});
 const json=(value,status=200)=>response(JSON.stringify(value),status,'application/json; charset=utf-8');
 const isOwner=(req,env)=>!!env.ADMIN_EMAIL&&!!req.headers.get('oai-authenticated-user-id')&&req.headers.get('oai-authenticated-user-email')?.toLowerCase()===env.ADMIN_EMAIL.toLowerCase();
-const imagePath=x=>typeof x==='string'&&/^\/(?:img|media)\/[a-zA-Z0-9-]+\.(?:jpg|webp|png)$/.test(x);
+const imagePath=x=>typeof x==='string'&&(Object.hasOwn(assets,x)||x.startsWith('/media/'))&&/^\/(?:img|media)\/[a-zA-Z0-9-]+\.(?:jpg|webp|png)$/.test(x);
 const hasText=(s,max)=>typeof s==='string'&&s.trim().length>0&&s.length<=max;
 const validLink=(value,host)=>{try{const u=new URL(value);return u.protocol==='https:'&&!u.username&&!u.password&&(u.hostname===host||u.hostname.endsWith('.'+host))}catch{return false}};
 function valid(data){
- const {settings:s,tours,posts,services}=data;
- if(!s||!imagePath(s.cover)||!hasText(s.location,80)||!hasText(s.slogan,130)||!hasText(s.about,5000))return false;
+ const {settings:s,tours,posts,services,slides}=data;
+ if(!s||!imagePath(s.logo)||!imagePath(s.aboutImage)||!hasText(s.slogan,130)||!hasText(s.about,5000))return false;
+ if(!Number.isInteger(s.interval)||s.interval<4||s.interval>30||typeof s.auto!=='boolean'||typeof s.motion!=='boolean')return false;
+ for(const [key,initial] of Object.entries(labels)){
+  if(typeof initial==='string'&&!hasText(s[key],key==='logo'||key==='aboutImage'?300:80))return false;
+ }
+ if(!hasText(s.firstLine,12)||!hasText(s.secondLine,12))return false;
  if(s.whatsapp!==''&&!/^\+[1-9][0-9]{7,14}$/.test(s.whatsapp))return false;
  if(!validLink(s.facebook,'facebook.com')||!validLink(s.messenger,'m.me')||(s.instagram&&!validLink(s.instagram,'instagram.com'))||(s.tiktok&&!validLink(s.tiktok,'tiktok.com')))return false;
- if(![tours,posts,services].every(list=>Array.isArray(list)&&new Set(list.map(x=>x.id)).size===list.length&&list.every(x=>/^[a-z0-9-]{1,90}$/.test(x.id)&&hasText(x.title,160)&&hasText(x.body,40000))))return false;
- if(![...tours,...posts].every(x=>imagePath(x.image)&&typeof x.visible==='boolean'))return false;
+ for(const k of sections){
+  const list=data[k];
+  if(!Array.isArray(list)||new Set(list.map(x=>x.id)).size!==list.length)return false;
+  if(!list.every(x=>/^[a-z0-9-]{1,90}$/.test(x.id)&&hasText(x.title,k==='slides'?80:160)&&typeof x.visible==='boolean'&&(k==='slides'||hasText(x.body,40000))))return false;
+ }
+ if(!slides.every(x=>imagePath(x.image)))return false;
+ if(!services.every(x=>Object.hasOwn(serviceIcons,x.icon)&&['catalog','contact'].includes(x.action)&&(!x.price||hasText(x.price,55))))return false;
+ if(![...tours,...posts].every(x=>imagePath(x.image)&&x.gallery.every(imagePath)))return false;
  if(!posts.every(x=>hasText(x.category,60)&&(!x.source||validLink(x.source,'facebook.com'))))return false;
  return tours.every(x=>hasText(x.city,80)&&hasText(x.region,80)&&Number.isInteger(x.days)&&x.days>0&&x.days<=365&&typeof x.price==='string'&&x.price.length<=55);
 }
 const getData=async env=>{
  const record=await env.DB.prepare('SELECT revision,body FROM site_content WHERE id = 1').first();
- return record?{data:JSON.parse(record.body),revision:record.revision}:{data:defaults,revision:0};
+ return {data:upgrade(record?JSON.parse(record.body):defaults),revision:record?.revision??0};
 }
 async function save(req,env){
  if(req.headers.get('content-type')!=='application/json')return json({},415);
  const raw=await req.text();
  if(new TextEncoder().encode(raw).length>1400000)return json({},413);
  let d;
- try{d=JSON.parse(raw);if(!Number.isSafeInteger(d.revision)||!valid(d.data))throw Error()}catch{return json({},400)}
+ try{
+  d=JSON.parse(raw);
+  if(!Number.isSafeInteger(d.revision)||d.revision<0)throw Error();
+  if(!d.data.slides)return json({error:'განაახლე გვერდი და თავიდან სცადე.'},409);
+  const issue=listIssue(d.data);
+  if(issue)return json({error:issue},400);
+  if(!valid(d.data))throw Error();
+  d.data=upgrade(d.data);
+ }catch{return json({},400)}
  const rev=d.revision, body=JSON.stringify(d.data);
  const res=rev===0?await env.DB.prepare('INSERT OR IGNORE INTO site_content (id,revision,body) VALUES (1,1,?)').bind(body).run():
  await env.DB.prepare('UPDATE site_content SET revision=revision+1,body=? WHERE id=1 AND revision=?').bind(body,rev).run();
@@ -52,10 +72,11 @@ async function upload(req,env){
 const escape=s=>String(s).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 function page(model,path,url,status=200){
  const {data}=model;
+ const bundle=model.admin?'editor':'app';
  const entry=path.startsWith('/tours/')?data.tours.find(item=>path==='/tours/'+item.id):data.posts.find(item=>path==='/blog/'+item.id);
- const title=escape((entry?.title||({'/tours':'ტურები','/blog':'ბლოგი','/saved':'რჩეული ტურები','/admin':'მართვის პანელი'})[path]||'იტალიის ტურები ქართულად')+' | Gocha’s Tours');
+ const title=escape((entry?.title||({'/tours':'ტურები','/blog':'ბლოგი','/saved':'რჩეული ტურები','/admin':'მართვის პანელი'})[path]||'იტალიის ტურები ქართულად')+' | '+data.settings.brand);
  const descr=escape(entry?.body.slice(0,160)||data.settings.about.split('\n')[0]);
- return response(`<!doctype html><html lang="ka"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${title}</title><meta name="theme-color" content="#041933"><link rel="icon" href="/img/gocha.jpg"><meta name="description" content="${descr}"><meta property="og:title" content="${title}"><meta property="og:description" content="${descr}"><meta property="og:image" content="${escape(new URL(entry?.image||data.settings.cover,url).href)}">${path==='/'?'<link rel="preload" as="image" href="'+escape(data.settings.cover)+'">':''}<link rel="preload" href="/fonts/ka.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/app.css"></head><body><div id="root">${model.admin?'':renderToString(createElement(makeView(model,url)))}</div><script id="state" type="application/json">${JSON.stringify(model).replaceAll('<','\\u003c')}</script><script src="/app.js" defer></script></body></html>`,status,'text/html; charset=utf-8');
+ return response(`<!doctype html><html lang="ka"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${title}</title><meta name="theme-color" content="#041933"><link rel="icon" href="${escape(data.settings.logo)}"><meta name="description" content="${descr}"><meta property="og:title" content="${title}"><meta property="og:description" content="${descr}"><meta property="og:image" content="${escape(new URL(entry?.image||data.settings.cover,url).href)}">${path==='/'?'<link rel="preload" as="image" href="'+escape(data.settings.cover)+'">':''}<link rel="preload" href="/fonts/ka.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/${bundle}.css"></head><body><div id="root">${model.admin?'':renderToString(createElement(makeView(model,url)))}</div><script id="state" type="application/json">${JSON.stringify(model).replaceAll('<','\\u003c')}</script><script src="/${bundle}.js" defer></script></body></html>`,status,'text/html; charset=utf-8');
 }
 async function handle(req,env){
  const url=new URL(req.url), path=url.pathname.replace(/\/+$/,'')||'/';
@@ -67,9 +88,11 @@ async function handle(req,env){
   return json({},405);
  }
  if(!['GET','HEAD'].includes(req.method))return response('',405);
+ const editorAsset=path==='/editor.css'||path==='/editor.js';
+ if(editorAsset&&!owner)return response('',404);
  if(Object.hasOwn(assets,path)){
   const [type,encoded]=assets[path];
-  return response(Uint8Array.from(atob(encoded),c=>c.charCodeAt(0)),200,type,path.startsWith('/app.')?'no-cache':'public,max-age=86400');
+  return response(Uint8Array.from(atob(encoded),c=>c.charCodeAt(0)),200,type,editorAsset?'private, no-store':path.startsWith('/app.')?'no-cache':'public,max-age=86400');
  }
  if(path.startsWith('/media/')&&imagePath(path)){
   const img=await env.BUCKET.get(path.slice(7));
@@ -81,8 +104,8 @@ async function handle(req,env){
  }
  const {data,revision}=await getData(env);
  if(admin)return page({data,revision,admin:true},path,url);
- const pub={...data,tours:data.tours.filter(x=>x.visible),posts:data.posts.filter(x=>x.visible)};
+ const pub=published(data);
  const found=['/','/tours','/blog','/saved'].includes(path)||pub.tours.some(t=>path==='/tours/'+t.id)||pub.posts.some(p=>path==='/blog/'+p.id);
- return page({data:pub,owner,found},path,url,found?200:404);
+ return page({data:pub,adminPath:owner?'/admin':undefined,found},path,url,found?200:404);
 }
 export default {async fetch(req,env){try{return await handle(req,env)}catch(e){console.error(e.message);return response('სცადეთ ხელახლა',500)}}};

@@ -1,99 +1,221 @@
-import React,{useState,useRef,useEffect} from 'react';
-import {Pencil,Plus,Save,Check,Trash2,Settings2,Newspaper,MapPinned,ImagePlus,Star,EyeOff,X,BriefcaseBusiness} from 'lucide-react';
-import './admin.css';
+import React,{useState,useEffect,useRef} from 'react';
+import {Pencil,Plus,Save,Check,Trash2,Settings2,Newspaper,MapPinned,ImagePlus,Eye,EyeOff,X,BriefcaseBusiness,Images,MessageCircleQuestion,Search,ChevronUp,ChevronDown,Phone,LayoutTemplate,Copy,Undo2,Image as Picture} from 'lucide-react';
+import {photos,sections,serviceIcons,listIssue,reorder,upgrade} from './catalog';
 
-const pages={tours:['ტურები',MapPinned],posts:['ბლოგი',Newspaper],services:['სერვისები',BriefcaseBusiness],settings:['საიტის პარამეტრები',Settings2]};
-const photos=['amalfi','roma','aventino','it1','it3','it4','it5','it6','it7','it8','it9','it10'].map(name=>'/img/'+name+'.webp');
+const pages={
+ tours:['ტურები',MapPinned,'ახალი ტური','პირველი ოთხი გამოქვეყნებული ტური მთავარ გვერდზეც ჩანს.'],
+ posts:['ბლოგი',Newspaper,'ახალი სტატია','პირველი სამი გამოქვეყნებული სტატია მთავარ გვერდზეც ჩანს.'],
+ slides:['სლაიდები',Images,'ახალი სლაიდი','პირველი ხილული ფოტო საიტის გახსნისას გამოჩნდება.'],
+ services:['სერვისები',BriefcaseBusiness,'ახალი სერვისი','თითოეულ სერვისს შეგიძლია ფასი და შესაბამისი აიქონი დაუმატო.'],
+ faq:['კითხვები და პასუხები',MessageCircleQuestion,'ახალი კითხვა','მთავარი გვერდის ბოლოს ხშირად დასმული კითხვები გამოჩნდება.'],
+ home:['მთავარი გვერდი',LayoutTemplate],
+ about:['ჩვენ შესახებ',Picture],
+ contacts:['კონტაქტი',Phone],
+ brand:['საიტის პარამეტრები',Settings2]
+};
+
 async function post(endpoint,body){
  const isFile=body instanceof File;
  const res=await fetch('/api/'+endpoint,{method:'POST',headers:{'X-Site-Editor':'1','Content-Type':isFile?body.type:'application/json'},body:isFile?body:JSON.stringify(body)});
- if(!res.ok)throw Error(({409:'სხვა ფანჯარაში მონაცემები შეიცვალა. შეინახე ტექსტის ასლი და განაახლე გვერდი.',400:'შეამოწმე ველები, ტელეფონის ნომერი და ბმულები.',403:'წვდომა შეზღუდულია. შედი საიტის მფლობელის ანგარიშით.',413:'ფაილი ან ტექსტი ძალიან დიდია.',415:'აირჩიე JPG, PNG ან WebP ფოტო.'})[res.status]||'შენახვა ვერ მოხერხდა. სცადე ხელახლა.');
- return res.json();
+ const answer=await res.json().catch(()=>({}));
+ if(!res.ok)throw Error(answer.error||({409:'სხვა ფანჯარაში მონაცემები შეიცვალა. დააკოპირე ცვლილებები და განაახლე გვერდი.',400:'შეამოწმე ველები, ნომერი და ბმულები.',403:'შედი საიტის მფლობელის ანგარიშით.',413:'ფაილი ან ტექსტი ძალიან დიდია.',415:'აირჩიე JPG, PNG ან WebP ფოტო.'})[res.status]||'შენახვა ვერ მოხერხდა. სცადე ხელახლა.');
+ return answer;
 }
-function Editor({kind,item,onSave,onClose,busy}){
- const [value,setValue]=useState(item),[uploading,upload]=useState(false),[error,showError]=useState('');
- const ref=useRef(),settings=kind==='settings',tour=kind==='tours',service=kind==='services',pic=settings?'cover':'image';
- useEffect(()=>{const dialog=ref.current;dialog.showModal();return()=>dialog.close()},[]);
- const change=(k,x)=>setValue(v=>({...v,[k]:x}));
- const field=(name,label,more={})=>{
-  const Tag=more.rows?'textarea':'input';
-  return <label>{label}<Tag value={value[name]??''} required maxLength="160" {...more} onChange={e=>change(name,e.target.value)}/></label>
- };
- async function uploadImage(e){
+
+function newItem(kind,data){
+ const id=crypto.randomUUID(),visible=true;
+ const base={id,title:'',visible,body:''};
+ const photo=photos.find(p=>!data.slides.some(x=>x.image===p.image));
+ const article={...base,image:photos[0].image,gallery:[]};
+ return {
+  slides:{id,visible,title:photo?.title||'',image:photo?.image||''},
+  tours:{...article,city:'',region:'',days:1,price:''},
+  posts:{...article,category:'რჩევები',source:''},
+  services:{...base,icon:'guide',action:'contact',price:''},
+  faq:base
+ }[kind];
+}
+function Media({kind,field,title,value,update,library,taken,busy,setUpload,showError}){
+ const gallery=field==='gallery';
+ const selection=gallery?value.gallery:[value[field]];
+ const options=kind==='brand'?[{image:'/img/gocha.jpg',title:'Gocha’s Tours'},...library]:library;
+ const selected=src=>selection.includes(src);
+ function choose({image,title}){
+  if(gallery){
+   if(!selected(image)&&selection.length>=12)return showError('გალერეაში მაქსიმუმ 12 დამატებითი ფოტო ეტევა.');
+   update({gallery:selected(image)?selection.filter(src=>src!==image):[...selection,image]});
+  }else{
+   const patch={[field]:image};
+   if(kind==='slides')patch.title=title||'';
+   if(field==='image'&&value.gallery)patch.gallery=value.gallery.filter(src=>src!==image);
+   update(patch);
+  }
+  showError('');
+ }
+ async function upload(e){
   const file=e.target.files[0];if(!file)return;
   e.target.value='';
-  if(file.size>6*1024*1024){showError('ფოტოს ზომა 6 მბ-ს არ უნდა აღემატებოდეს.');return}
-  upload(true);showError('');
-  try{const data=await post('upload',file);change(pic,data.path)}catch(err){showError(err.message)}finally{upload(false)}
+  if(file.size>6*1024*1024)return showError('ფოტოს ზომა 6 მბ-ს არ უნდა აღემატებოდეს.');
+  setUpload(field);showError('');
+  try{
+   const check=new Image();const local=URL.createObjectURL(file);
+   try{check.src=local;await check.decode()}catch{throw Error('ფოტო ვერ გაიხსნა. სცადე სხვა ფაილი.')}finally{URL.revokeObjectURL(local)}
+   const data=await post('upload',file);
+   choose({image:data.path});
+  }catch(err){showError(err.message)}finally{setUpload('')}
  }
+ return <fieldset className="mediaPicker"><legend>{title}</legend>
+ {gallery?<div className="galleryList">{selection.map((src,i)=><button type="button" key={src} onClick={()=>choose({image:src})} aria-label={'ფოტოს ამოღება '+(i+1)}><img src={src} alt=""/><X size={16}/></button>)}</div>:value[field]&&<img className={'selectedPhoto '+(kind==='brand'?'logoPhoto':'')} src={value[field]} alt="არჩეული ფოტო"/>}
+ <div className="picker">{options.map(({image,title},i)=>{
+  const disabled=taken.includes(image)||gallery&&value.image===image;
+  const name=(title||'ატვირთული ფოტო '+(i+1))+(disabled?' · უკვე გამოყენებულია':'');
+  return <button key={image} type="button" title={name} aria-label={name} disabled={disabled||!!busy} aria-pressed={selected(image)} onClick={()=>choose({image,title})}>
+   <img src={image} alt="" loading="lazy"/>{selected(image)&&<Check size={16}/>}
+  </button>
+ })}</div>
+ <label className="upload"><ImagePlus size={19}/>{busy===field?'იტვირთება…':'ფოტოს ატვირთვა'}<input type="file" disabled={!!busy} accept="image/jpeg,image/png,image/webp" onChange={upload}/></label>
+ <p>JPG, PNG ან WebP · მაქსიმუმ 6 მბ</p></fieldset>
+}
+function Editor({kind,item,data,onSave,onClose,busy}){
+ const [value,set]=useState(item),[uploading,upload]=useState(''),[error,showError]=useState('');
+ const ref=useRef(),collection=sections.includes(kind),tour=kind==='tours',postItem=kind==='posts',service=kind==='services',faq=kind==='faq',slide=kind==='slides';
+ const isNew=collection&&!data[kind].some(x=>x.id===item.id);
+ const dirty=JSON.stringify(item)!==JSON.stringify(value);
+ useEffect(()=>{const dialog=ref.current;dialog.showModal();return()=>dialog.close()},[]);
+ useEffect(()=>{
+  if(!dirty)return;
+  const warn=e=>{e.preventDefault();e.returnValue=''};
+  window.addEventListener('beforeunload',warn);return()=>window.removeEventListener('beforeunload',warn);
+ },[dirty]);
+ const update=patch=>set(v=>({...v,...patch}));
+ const field=(name,label,more={})=>{
+  const Tag=more.rows?'textarea':'input';
+  return <label>{label}<Tag value={value[name]??''} required maxLength={collection?160:80} {...more} onChange={e=>update({[name]:e.target.value})}/></label>
+ };
+ const toggle=(name,label)=><label className="check"><input type="checkbox" checked={value[name]} onChange={e=>update({[name]:e.target.checked})}/>{label}</label>;
+ const dropdown=(name,label,choices)=><label>{label}<select value={value[name]} onChange={e=>update({[name]:e.target.value})}>{Object.entries(choices).map(([k,v])=><option key={k} value={k}>{v}</option>)}</select></label>;
+ const library=[...photos,...Array.from(new Set([...data.tours,...data.posts,...data.slides,data.settings].flatMap(x=>[x.image,...(x.gallery||[]),x.logo,x.aboutImage]).filter(x=>x?.startsWith('/media/')))).map(image=>({image}))];
+ const taken=slide?data.slides.filter(x=>x.id!==item.id).map(x=>x.image):[];
+ const media=(field,title)=><Media {...{kind,field,title,library,taken,value,update,showError}} busy={uploading||busy} setUpload={upload}/>;
  async function submit(e){
-  e.preventDefault();showError('');
-  const copy={...value};
-  if(settings){
-   const digits=copy.whatsapp.trim().replace(/[ ()-]/g,'').replace(/^00/,'+');
+  e.preventDefault();
+  if(busy||uploading)return;
+  showError('');
+  const copy=Object.fromEntries(Object.entries(value).map(([k,v])=>[k,typeof v==='string'?v.trim():v]));
+  if(kind==='contacts'){
+   const digits=copy.whatsapp.replace(/[ ()-]/g,'').replace(/^00/,'+');
    copy.whatsapp=digits&&!digits.startsWith('+')?'+'+digits:digits;
-   if(copy.whatsapp&&!/^\+[1-9][0-9]{7,14}$/.test(copy.whatsapp)){showError('მიუთითე ნომერი ქვეყნის კოდით, მაგალითად +39 და სრული ნომერი.');return}
+   if(copy.whatsapp&&!/^\+[1-9][0-9]{7,14}$/.test(copy.whatsapp))return showError('მიუთითე ნომერი ქვეყნის კოდით, მაგალითად +39 და სრული ნომერი.');
   }
   if(tour)copy.days=Number(copy.days);
+  if(kind==='home')copy.interval=Number(copy.interval);
+  if(slide&&!copy.image)return showError('აირჩიე ან ატვირთე ფოტო.');
   try{await onSave(copy)}catch(err){showError(err.message)}
  }
- const close=()=>{if(!busy&&!uploading&&(JSON.stringify(item)===JSON.stringify(value)||confirm('გსურს დახურვა ცვლილებების შენახვის გარეშე?')))onClose()};
+ const close=()=>{if(!busy&&!uploading&&(!dirty||confirm('დახურო ცვლილებების შენახვის გარეშე?')))onClose()};
  return <dialog ref={ref} className="editor" onCancel={e=>{e.preventDefault();close()}}><form onSubmit={submit}>
- <div className="row editorTop"><h2>{pages[kind][0]}</h2><button type="button" onClick={close} aria-label="დახურვა"><X/></button></div>
- {settings?<>{field('whatsapp','WhatsApp ნომერი ქვეყნის კოდით',{type:'tel',required:false,maxLength:24,placeholder:'+39 …'})}
- <p>ნომრის დამატების შემდეგ საიტზე WhatsApp-ის ღილაკი გამოჩნდება. ცარიელი ველის შემთხვევაში სტუმრები Messenger-ით დაგიკავშირდებიან.</p>
- {field('facebook','Facebook',{type:'url',maxLength:500})}{field('messenger','Messenger (m.me)',{type:'url',maxLength:500})}
- {field('instagram','Instagram',{type:'url',required:false,maxLength:500})}{field('tiktok','TikTok',{type:'url',required:false,maxLength:500})}
- {field('slogan','მთავარი გვერდის ქვესათაური',{maxLength:130})}{field('about','ჩვენ შესახებ',{rows:6,maxLength:5000})}{field('location','მთავარ ფოტოზე მითითებული ადგილი',{maxLength:80})}
- </>:<>
- {field('title','სათაური')}
- {tour&&<><div className="pair">{field('city','მიმართულება',{maxLength:80})}{field('region','რეგიონი',{maxLength:80})}</div>
- <div className="pair">{field('days','დღეების რაოდენობა',{type:'number',min:1,max:365})}{field('price','ფასი ვალუტით',{maxLength:55,required:false,placeholder:'მაგ. 90 € / ადამიანი'})}</div>
- <p>თუ ფასს არ მიუთითებ, გამოჩნდება „ფასი შეთანხმებით“.</p></>}
- {kind==='posts'&&field('category','კატეგორია',{maxLength:60})}
- {kind==='posts'&&field('source','Facebook პოსტის ბმული',{type:'url',required:false,maxLength:600})}
- {field('body',tour?'მარშრუტი':service?'მოკლე აღწერა':'სტატიის ტექსტი',{rows:service?4:10,maxLength:40000})}
- {!service&&<p>სათაურის შემდეგ ტექსტი ახალი ხაზიდან დაიწყე. აბზაცები ცარიელი ხაზით გამოყავი.</p>}
+ <div className="row editorTop"><h2>{isNew?pages[kind][2]:pages[kind][0]}</h2><button type="button" onClick={close} aria-label="დახურვა"><X/></button></div>
+ {kind==='contacts'&&<>
+  {field('whatsapp','WhatsApp ნომერი ქვეყნის კოდით',{type:'tel',required:false,maxLength:24,placeholder:'+39 …'})}
+  <p>ცარიელი ველის შემთხვევაში WhatsApp-ის ნაცვლად სტუმრები Messenger-ით დაგიკავშირდებიან.</p>
+  {field('address','ქალაქი და ქვეყანა')}
+  {field('facebook','Facebook',{type:'url',maxLength:500})}{field('messenger','Messenger (m.me)',{type:'url',maxLength:500})}
+  {field('instagram','Instagram',{type:'url',required:false,maxLength:500})}{field('tiktok','TikTok',{type:'url',required:false,maxLength:500})}
  </>}
- {!service&&<fieldset><legend>{settings?'მთავარი ფოტო':'ფოტო'}</legend><img className="selectedPhoto" src={value[pic]} alt="არჩეული ფოტო"/><div className="picker">{photos.map((src,i)=><button key={src} type="button" aria-pressed={value[pic]===src} onClick={()=>change(pic,src)}><img alt={'ფოტო '+(i+1)} src={src}/></button>)}</div>
- <label className="upload"><ImagePlus size={19}/>{uploading?'იტვირთება…':'ფოტოს ატვირთვა'}<input type="file" disabled={uploading||busy} accept="image/jpeg,image/png,image/webp" onChange={uploadImage}/></label>
- <p>JPG, PNG ან WebP, მაქსიმუმ 6 მბ</p></fieldset>}
- {!settings&&!service&&<label className="check"><input type="checkbox" checked={value.visible} onChange={e=>change('visible',e.target.checked)}/>გამოჩნდეს საიტზე</label>}
- {error&&<div className="warning" role="alert">{error}</div>}
- <div className="editorFoot"><button type="button" onClick={close}>გაუქმება</button><button type="submit" disabled={busy||uploading} className="btn"><Save size={18}/>{busy?'ინახება…':'შენახვა'}</button></div>
+ {kind==='home'&&<>
+  {field('welcome','მისალმება',{maxLength:45})}
+  <div className="pair">{field('firstLine','სათაურის პირველი ხაზი',{maxLength:12})}{field('secondLine','მეორე ხაზი',{maxLength:12})}</div>
+  {field('slogan','ქვესათაური',{maxLength:130})}
+  <div className="slidePreview"><img src={data.slides.find(x=>x.visible).image} alt=""/><div><span>{value.welcome}</span><b>{value.firstLine} <em>{value.secondLine}</em></b>{value.slogan}</div></div>
+  {toggle('auto','სლაიდების ავტომატური ცვლა')}{value.auto&&field('interval','ცვლის ინტერვალი წამებში (4–30)',{type:'number',min:4,max:30})}
+  {toggle('motion','აიქონების მოძრაობა')}
+  <details className="moreEdit"><summary>განყოფილებების სათაურები</summary>
+   {field('popularHeading','ტურები')}{field('servicesHeading','სერვისები')}{field('blogHeading','ბლოგი')}{field('faqHeading','კითხვები და პასუხები')}
+  </details></>}
+ {kind==='about'&&<>{field('aboutHeading','სათაური')}{field('about','ტექსტი',{rows:7,maxLength:5000})}{media('aboutImage','ფოტო')}</>}
+ {kind==='brand'&&<>{field('brand','ბიზნესის სახელი')}{media('logo','საიტის ლოგო')}</>}
+ {collection&&<>
+  {slide&&<>{media('image','სლაიდის ფოტო')}<p>უკვე გამოყენებული ფოტოები დაბინდულია. ახალი ფოტოს ატვირთვისას მიუთითე შესაბამისი ადგილი.</p></>}
+  {field('title',slide?'ადგილის დასახელება':faq?'კითხვა':'სათაური',{maxLength:slide?80:160})}
+  {tour&&<div className="pair">{field('city','მიმართულება',{maxLength:80})}{field('region','რეგიონი',{maxLength:80})}</div>}
+  {service&&<div className="pair">{dropdown('icon','აიქონი',serviceIcons)}{dropdown('action','დაჭერისას გაიხსნას',{contact:'მოთხოვნის ფორმა',catalog:'ტურების სია'})}</div>}
+  {(tour||service)&&<><div className={tour?'pair':''}>{tour&&field('days','დღეების რაოდენობა',{type:'number',min:1,max:365})}{field('price','ფასი ვალუტით',{maxLength:55,required:false,placeholder:'მაგ. 90 € / ადამიანი'})}</div>
+  {tour&&<p>თუ ფასს არ მიუთითებ, გამოჩნდება „ფასი შეთანხმებით“.</p>}</>}
+  {postItem&&field('category','კატეგორია',{maxLength:60})}
+  {postItem&&field('source','Facebook პოსტის ბმული',{type:'url',required:false,maxLength:600})}
+  {!slide&&field('body',tour?'მარშრუტი':service?'მოკლე აღწერა':faq?'პასუხი':'სტატიის ტექსტი',{rows:service||faq?4:8,maxLength:40000})}
+  {(tour||postItem)&&<>
+   <p>სათაურის შემდეგ ტექსტი ახალი ხაზიდან დაიწყე. აბზაცები ცარიელი ხაზით გამოყავი.</p>
+   {media('image','მთავარი ფოტო')}
+   <details className="moreEdit" open={value.gallery.length>0||undefined}><summary>ფოტოგალერეა · {value.gallery.length} / 12</summary>{media('gallery','დამატებითი ფოტოები')}</details>
+  </>}
+  {toggle('visible','გამოჩნდეს საიტზე')}
+ </>}
+ <div className="editorFoot">{error&&<div className="warning" role="alert">{error}</div>}<div className="row"><button type="button" onClick={close}>გაუქმება</button><button type="submit" disabled={busy||!!uploading} className="btn"><Save size={18}/>{busy?'ინახება…':'შენახვა'}</button></div></div>
  </form></dialog>
 }
+const summaries={
+ home:s=>s.firstLine+' '+s.secondLine,brand:s=>s.brand,contacts:s=>s.whatsapp||'Messenger',about:s=>s.aboutHeading
+};
 export default function Admin({model}){
  const [data,set]=useState(model.data),[rev,setRev]=useState(model.revision),[kind,tab]=useState('tours'),[item,edit]=useState(null),[busy,lock]=useState(false),[msg,notify]=useState(''),[error,warn]=useState('');
- const service=kind==='services',items=data[kind],tour=kind==='tours';
- async function commit(next){
+ const [query,search]=useState(''),[undo,back]=useState(null);
+ const collection=sections.includes(kind),items=collection?data[kind]:[],tour=kind==='tours',setting=data.settings;
+ const list=items.filter(x=>[x.title,x.city,x.region,x.category].join(' ').toLowerCase().includes(query.trim().toLowerCase()));
+ const [label,Icon,createLabel,help]=pages[kind];
+ function choose(k){tab(k);warn('');notify('');search('')}
+ async function commit(next,restoring=false){
   if(busy)return;
+  const issue=listIssue(next);
+  if(issue)throw Error(issue);
   lock(true);warn('');notify('');
-  try{const {revision}=await post('content',{data:next,revision:rev});setRev(revision);set(next);edit(null);notify('ცვლილებები შენახულია')}finally{lock(false)}
+  try{
+   const normalized=upgrade(next);
+   const {revision}=await post('content',{data:normalized,revision:rev});
+   back(restoring?null:data);setRev(revision);set(normalized);edit(null);notify(restoring?'ცვლილება გაუქმდა':'შენახულია');
+  }finally{lock(false)}
  }
- function add(){
-  const common={id:crypto.randomUUID(),visible:true,title:'',body:'',image:photos[0]};
-  edit(tour?{...common,city:'',region:'',days:1,price:''}:{...common,category:'რჩევები'});
+ async function save(value){
+  if(!collection)return commit({...data,settings:value});
+  const existing=items.some(i=>i.id===value.id);
+  const next=existing?items.map(i=>i.id===value.id?value:i):kind==='slides'?[...items,value]:[value,...items];
+  await commit({...data,[kind]:next});
+  if(!existing)search('');
  }
- function save(value){
-  if(kind==='settings')return commit({...data,settings:value});
-  const list=items.some(i=>i.id===value.id)?items.map(i=>i.id===value.id?value:i):[value,...items];
-  return commit({...data,[kind]:list});
- }
- function reorder(x,remove=false){
-  if(remove&&!confirm('წაიშალოს „'+x.title+'“?'))return;
-  const list=items.filter(y=>y.id!==x.id);if(!remove)list.unshift(x);
-  commit({...data,[kind]:list}).catch(e=>warn(e.message));
- }
- return <div className="admin"><header><div className="shell row"><img width="62" src="/img/gocha.jpg" alt="Gocha’s Tours"/><h1>მართვის პანელი</h1><a href="/" target="_blank" rel="noreferrer">საიტის ნახვა</a></div></header>
- <main className="shell"><aside>{Object.entries(pages).map(([k,[label,Icon]])=><button key={k} aria-pressed={k===kind} disabled={busy} onClick={()=>{tab(k);warn('');notify('')}}><Icon size={20}/>{label}</button>)}</aside>
- <section><div className="row"><h2>{pages[kind][0]}</h2>{kind!=='settings'&&!service&&<button className="btn" disabled={busy} onClick={add}><Plus size={19}/>{tour?'ახალი ტური':'ახალი სტატია'}</button>}</div>
- {msg&&<p role="status" className="success"><Check size={20}/>{msg}</p>}{error&&<p role="alert" className="warning">{error}</p>}
- {kind==='settings'?<div className="options"><h3>საკონტაქტო ინფორმაცია და მთავარი გვერდი</h3><p>WhatsApp — {data.settings.whatsapp||'ნომერი დასამატებელია'}</p><p>შეცვალე სოციალური ქსელების ბმულები, მთავარი ფოტო და ტექსტები.</p><button className="btn" onClick={()=>edit(data.settings)}><Pencil size={18}/>რედაქტირება</button></div>:<>
- {!service&&<p className="help">ვარსკვლავით ჩანაწერს პირველ ადგილზე გადაიტან. მთავარ გვერდზე ჩანს პირველი {tour?'ოთხი ტური':'სამი სტატია'}.</p>}
- {items.map((x,i)=><article key={x.id}>{x.image&&<img src={x.image} alt=""/>}<div><h3>{x.title}</h3><span>{service?x.body:tour?x.price||'ფასი შეთანხმებით':x.category}</span>{x.visible===false&&<span className="hidden"><EyeOff size={14}/>დამალულია</span>}</div>
- <div className="tools">{!service&&<button aria-label="პირველ ადგილზე გადატანა" title="პირველ ადგილზე გადატანა" disabled={busy||i===0} onClick={()=>reorder(x)}><Star size={19} fill={i===0?'currentColor':'none'}/></button>}<button aria-label="რედაქტირება" title="რედაქტირება" disabled={busy} onClick={()=>edit(x)}><Pencil size={19}/></button>{!service&&<button className="danger" aria-label="წაშლა" title="წაშლა" disabled={busy} onClick={()=>reorder(x,true)}><Trash2 size={19}/></button>}</div>
- </article>)}</>}
- </section></main>
- {item&&<Editor item={item} kind={kind} busy={busy} onSave={save} onClose={()=>edit(null)}/>}</div>
+ function change(items){commit({...data,[kind]:items}).catch(e=>warn(e.message))}
+ function remove(x){if(confirm('წაიშალოს „'+x.title+'“?'))change(items.filter(y=>y.id!==x.id))}
+ function duplicate(x){edit({...x,id:crypto.randomUUID(),title:(x.title+' (ასლი)').slice(0,160),visible:false})}
+ const settingImage={brand:setting.logo,home:setting.cover,about:setting.aboutImage}[kind];
+ return <div className="admin"><header><div className="shell row"><img width="58" height="58" src={setting.logo} alt={setting.brand}/><h1>მართვის პანელი</h1><a href="/" target="_blank" rel="noreferrer"><Eye size={19}/>საიტის ნახვა</a></div></header>
+ <main className="shell"><aside>{Object.entries(pages).map(([k,[label,Symbol]])=><button key={k} aria-pressed={k===kind} disabled={busy} onClick={()=>choose(k)}><Symbol size={19}/>{label}{sections.includes(k)&&<span>{data[k].length}</span>}</button>)}</aside>
+ <section><div className="row pageTitle"><h2>{label}</h2>{collection&&<button className="btn" disabled={busy} onClick={()=>edit(newItem(kind,data))}><Plus size={19}/>{createLabel}</button>}</div>
+ {error&&<p role="alert" className="warning">{error}</p>}
+ {(msg||undo)&&<div className="status">{msg&&<span role="status" className="success"><Check size={18}/>{msg}</span>}
+ {undo&&<button disabled={busy} onClick={()=>commit(undo,true).catch(e=>warn(e.message))}><Undo2 size={16}/>ბოლო ცვლილების გაუქმება</button>}</div>}
+ {!collection?<div className="options">
+ {settingImage?<img className={kind==='brand'?'logoPhoto':''} src={settingImage} alt=""/>:<Icon size={32}/>}
+ <h3>{summaries[kind](setting)}</h3><p>{kind==='home'?setting.slogan:kind==='contacts'?setting.address:kind==='about'?setting.about:'ლოგო და ბიზნესის სახელი'}</p>
+ <div className="actions"><button className="btn" disabled={busy} onClick={()=>edit(setting)}><Pencil size={18}/>რედაქტირება</button>
+ {kind==='home'&&<button onClick={()=>choose('slides')}><Images size={18}/>სლაიდები</button>}</div>
+ </div>:<>
+ <p className="help">{help}</p>
+ <div className="filterBar"><label><Search size={19}/><input placeholder="ძებნა" type="search" value={query} onChange={e=>search(e.target.value)} aria-label="ჩანაწერების ძებნა"/></label><span>{items.filter(x=>x.visible).length} ხილული · {items.filter(x=>!x.visible).length} დამალული</span></div>
+ {list.map(x=>{
+  const index=items.indexOf(x);
+  return <article key={x.id} className={!x.visible?'draft':''}>
+   {x.image?<img src={x.image} alt=""/>:<div className="itemIcon"><Icon/></div>}
+   <div className="description"><h3>{x.title}</h3><span>{tour?x.days+' დღე · '+(x.price||'ფასი შეთანხმებით'):kind==='slides'?(data.slides.find(y=>y.visible)?.id===x.id?'მთავარი ფოტო':'სლაიდი '+(index+1)):x.category||x.price||x.body}</span>{!x.visible&&<span className="hidden"><EyeOff size={14}/>დამალულია</span>}</div>
+   <div className="tools">
+    <button className="editItem" disabled={busy} onClick={()=>edit(x)}><Pencil size={16}/>შეცვლა</button>
+    <button aria-label={x.visible?'დამალვა':'გამოჩენა'} title={x.visible?'დამალვა':'გამოჩენა'} disabled={busy} onClick={()=>save({...x,visible:!x.visible}).catch(e=>warn(e.message))}>{x.visible?<Eye size={18}/>:<EyeOff size={18}/>}</button>
+    <button aria-label="ზემოთ გადატანა" title="ზემოთ გადატანა" disabled={busy||!index||!!query} onClick={()=>change(reorder(items,x.id,-1))}><ChevronUp size={19}/></button>
+    <button aria-label="ქვემოთ გადატანა" title="ქვემოთ გადატანა" disabled={busy||index===items.length-1||!!query} onClick={()=>change(reorder(items,x.id,1))}><ChevronDown size={19}/></button>
+    {kind!=='slides'&&<button aria-label="ასლის შექმნა" title="ასლის შექმნა" disabled={busy} onClick={()=>duplicate(x)}><Copy size={17}/></button>}
+    <button className="danger" aria-label="წაშლა" title="წაშლა" disabled={busy} onClick={()=>remove(x)}><Trash2 size={17}/></button>
+   </div>
+  </article>
+ })}
+ {!list.length&&<p className="help">{query?'ჩანაწერი ვერ მოიძებნა.':'ჯერ ჩანაწერები არ არის.'}</p>}
+ </>}</section></main>
+ {item&&<Editor item={item} data={data} kind={kind} busy={busy} onSave={save} onClose={()=>edit(null)}/>}</div>
 }

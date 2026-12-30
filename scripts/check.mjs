@@ -126,3 +126,79 @@ test('City illustrations and travel artwork resolve on the published routes',asy
   assert.equal(r.headers.get('content-type'),'image/webp')
  }
 })
+
+import {swipeStep,slideIndex,reorder,chatLink} from '../src/catalog.js'
+test('Owner sees the private controls, visitors never receive the editor',async()=>{
+ const visitor={'oai-authenticated-user-id':'other','oai-authenticated-user-email':'other@example.test'}
+ for(const auth of [{},visitor]){
+  for(const path of ['/','/tours','/tours/rome','/blog','/saved']){
+   const html=await (await get(path,auth)).text()
+   assert.doesNotMatch(html,/href="\/admin"|editor\.js|მართვის პანელი|adminPath/)
+  }
+  for(const path of ['/editor.js','/editor.css'])assert.equal((await get(path,auth)).status,404)
+ }
+ assert.match(await (await get('/',owner)).text(),/href="\/admin"/)
+ assert.match(await (await get('/admin',owner)).text(),/src="\/editor.js"/)
+ const js=await get('/editor.js',owner)
+ assert.equal(js.status,200)
+ assert.match(js.headers.get('cache-control'),/no-store/)
+ assert.match(await js.text(),/ახალი სლაიდი/)
+ assert.doesNotMatch(await (await get('/app.js')).text(),/ახალი სლაიდი|\/api\/content/)
+})
+test('Swipes reject vertical scrolling and tap jitter, wrap from either edge',()=>{
+ assert.equal(swipeStep(-81,14,390),1)
+ assert.equal(swipeStep(50,-19,320),-1)
+ assert.equal(swipeStep(-80,-90,430),0)
+ assert.equal(swipeStep(16,0,360),0)
+ assert.equal(slideIndex(0,-1,3),2)
+ assert.equal(slideIndex(2,1,3),0)
+ assert.equal(slideIndex(0,1,1),0)
+})
+test('Legacy duplicate Positano cover is corrected with no loss of other edits',async()=>{
+ const {data}=await read()
+ for(const name of ['slides','faq'])delete data[name]
+ data.settings.cover='/img/roma.webp'
+ data.settings.location='პოზიტანო, იტალია'
+ data.settings.whatsapp='+393298156081'
+ data.tours[0].price='140 €'
+ db.prepare('UPDATE site_content SET body=? WHERE id=1').run(JSON.stringify(data))
+ const doc=await read()
+ assert.equal(doc.data.tours[0].price,'140 €')
+ assert.equal(doc.data.settings.cover,'/img/amalfi.webp')
+ assert.deepEqual(doc.data.slides.map(x=>x.image),['/img/amalfi.webp','/img/roma.webp','/img/it1.webp'])
+ const home=await (await get('/')).text()
+ assert.match(home,/src="\/img\/amalfi.webp" alt="პოზიტანო, იტალია"/)
+ assert.match(home,/src="\/img\/roma.webp" alt="რომი, იტალია"/)
+ assert.ok(!Buffer.from(await (await get('/img/roma.webp')).arrayBuffer()).equals(Buffer.from(await (await get('/img/amalfi.webp')).arrayBuffer())))
+ assert.equal((await save(doc)).status,200)
+})
+test('Rejects duplicates and empty sliders, supports new slides, galleries and hidden records',async()=>{
+ const doc=await read()
+ const original=doc.data.slides
+ doc.data.slides=original.map(x=>({...x,visible:false}))
+ assert.equal((await save(doc)).status,400)
+ doc.data.slides=[...original,{...original[0],id:'dupe'}]
+ assert.equal((await save(doc)).status,400)
+ doc.data.slides=reorder([...original,{id:'lake',title:'Lake',image:'/img/it7.webp',visible:true}],'lake',-3)
+ doc.data.slides[2].visible=false
+ doc.data.services.push({id:'photo',title:'Tour photos',price:'20 €',body:'Photography',visible:true,action:'contact',icon:'photo'})
+ doc.data.faq.push({id:'question',title:'Private FAQ',body:'Private answer',visible:false})
+ doc.data.tours[0].gallery=['/img/roma.webp','/img/aventino.webp']
+ doc.data.posts[1].gallery=['/img/aventino.webp']
+ assert.equal((await save(doc)).status,200)
+ const homepage=await (await get('/')).text()
+ assert.match(homepage,/src="\/img\/it7.webp" alt="Lake"[^>]*aria-hidden="false"/)
+ assert.match(homepage,/Tour photos/)
+ assert.doesNotMatch(homepage,/Private FAQ|Private answer/)
+ assert.match(await (await get('/tours/rome')).text(),/class="photoCount"/)
+ assert.equal((await read()).data.faq.at(-1).title,'Private FAQ')
+})
+test('Every visitor page has a WhatsApp link with the selected trip context',async()=>{
+ for(const url of ['/','/tours','/blog','/blog/angelo','/tours/rome','/saved']){
+  const html=await (await get(url)).text()
+  assert.match(html,/class="waLink floatChat" href="https:\/\/wa.me\/393298156081\?text=/)
+ }
+ const link=chatLink('+393298156081','რომი და ტრასტევერე','21.04.2031',4)
+ const text=new URL(link).searchParams.get('text')
+ assert.ok(text.includes('რომი და ტრასტევერე')&&text.includes('21.04.2031')&&text.includes('4'))
+})
