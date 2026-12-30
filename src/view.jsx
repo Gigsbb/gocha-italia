@@ -1,5 +1,5 @@
 import React,{useState,useEffect,useRef,createContext,useContext} from 'react';
-import {Menu,X,ChevronLeft,ChevronRight,ChevronDown,Heart,CalendarDays,Search,MapPin,UsersRound,Plane,Clock3,CarFront,BedDouble,Compass,Check,MessageCircle,Minus,Plus,Share2,Copy,LayoutGrid,LockKeyhole,BookOpen} from 'lucide-react';
+import {House,MapPinned,ConciergeBell,BookOpenText,Phone,Menu,X,ChevronLeft,ChevronRight,ChevronDown,Heart,CalendarDays,Search,MapPin,UsersRound,Plane,Clock3,CarFront,BedDouble,Compass,Check,MessageCircle,Minus,Plus,Share2,Copy,LayoutGrid,LockKeyhole,BookOpen} from 'lucide-react';
 export function makeView(model,location){
 const {settings:s,tours,posts,services}=model.data;
 const path=location.pathname.replace(/\/+$/,'')||'/';
@@ -16,16 +16,58 @@ function Mark({type=s.whatsapp?'wa':'ms',size=22}){
  return <svg aria-hidden="true" fill="currentColor" width={size} height={size} viewBox="0 0 24 24">{type==='wa'?<path fillRule="evenodd" d="M12 1a10.8 10.8 0 0 0-9.4 16.1L1 23l6-1.6A10.8 10.8 0 1 0 12 1Zm0 1.95a8.85 8.85 0 1 1-4.54 16.44l-.35-.2-3.36.9.9-3.26-.23-.4A8.85 8.85 0 0 1 12 2.95ZM8.2 6.7c-.36 0-1.5.89-1.5 2.54 0 2.08 2.96 6.29 7.19 7.46 1.15.32 3.24-.04 3.62-1.53.12-.47.2-1.05-.06-1.18l-2.57-1.25c-.3-.14-.5-.07-.66.18l-1.02 1.2c-.18.22-.37.23-.67.1-1.35-.6-2.45-1.55-3.29-2.91-.19-.32-.09-.47.13-.71l.69-.89c.15-.24.2-.39.09-.67l-.94-2.09c-.15-.29-.31-.28-1.01-.25Z"/>:type==='fb'?<path d="M24 12a12 12 0 1 0-13.9 11.85v-8.4H7V12h3.1V9.37c0-3.01 1.77-4.69 4.52-4.69 1.31 0 2.7.23 2.7.23v2.96h-1.51c-1.5 0-1.96.93-1.96 1.87V12h3.33l-.52 3.45h-2.81v8.4A12 12 0 0 0 24 12Z"/>:<path fillRule="evenodd" d="M12 1C5.8 1 1 5.53 1 11.64c0 3.2 1.32 5.96 3.48 7.86.17.16.27.36.28.59l.06 1.94c.02.64.69 1.05 1.28.79l2.19-.97a.92.92 0 0 1 .6-.04c1 .29 2.04.44 3.11.44 6.2 0 11-4.54 11-10.61C23 5.54 18.2 1 12 1ZM5.5 14.6l3.24-5.14a1.66 1.66 0 0 1 2.4-.44l2.6 1.95c.24.16.51.16.74 0l3.56-2.72c.47-.35 1.01.2.71.68l-3.37 5.1a1.65 1.65 0 0 1-2.4.43l-2.59-1.95a.66.66 0 0 0-.75 0L6.1 15.3c-.45.31-.95-.2-.6-.7Z"/>}</svg>
 }
 function Brand(){return <a className="brand" href="/" aria-label="Gocha’s Tours"><img src="/img/gocha.jpg" alt="Gocha’s Tours"/></a>}
-const nav=[['/','მთავარი'],['/tours','ტურები'],['/#services','სერვისები'],['/#about','ჩვენ შესახებ'],['/blog','ბლოგი'],['/#contact','კონტაქტი']];
+const nav=[
+ ['/', 'მთავარი', House], ['/tours', 'ტურები', MapPinned],
+ ['/#services', 'სერვისები', ConciergeBell], ['/#about', 'ჩვენ შესახებ', UsersRound],
+ ['/blog', 'ბლოგი', BookOpenText], ['/#contact', 'კონტაქტი', Phone]
+];
+const souvenirs=new Map([
+ ['რომი','scooter'],['ვენეცია','mask'],['ფლორენცია','david'],['კომოს ტბა','boat'],
+ ['პოზიტანო','lemons'],['მილანი','handbag'],['პიზა','tower'],['ტოსკანა','grapes']
+]);
+function Souvenir({city,compact=false}){
+ const image=souvenirs.get(city);
+ if(!image&&!compact)return null;
+ return <img className={compact?'miniIcon':'souvenir'} loading="lazy" src={'/icons/'+(image||'suitcase')+'.webp'} alt="" draggable="false"/>;
+}
 function Header(){
  const {saved}=useContext(Ctx);
  const [open,setOpen]=useState(false);
  const [hash,setHash]=useState('');
- useEffect(()=>{const fn=()=>setHash(location.hash);fn();window.addEventListener('hashchange',fn);return()=>window.removeEventListener('hashchange',fn)},[]);
- return <header><div className="shell head"><Brand/><nav id="menu" className={open?'open':''}>{nav.map(([url,title])=><a key={url} onClick={()=>setOpen(false)} className={(path==='/'?'/'+hash:'/'+path.split('/')[1])===url?'active':''} href={url}>{title}</a>)}</nav>
- <div className="actions"><a className="favorites" aria-label={'რჩეული ტურები, '+saved.length} href="/saved"><Heart size={23} strokeWidth={1.8} fill={path==='/saved'?'currentColor':'none'}/>{saved.length>0&&<b>{saved.length}</b>}</a>
- <a className="btn topCta" target="_blank" rel="noopener noreferrer" href={s.whatsapp?'https://wa.me/'+s.whatsapp.slice(1):s.messenger}><Mark/>{s.whatsapp?'WhatsApp':'მოგვწერე'}</a>
- <button aria-controls="menu" aria-label="მენიუ" className="hamburger" aria-expanded={open} onClick={()=>setOpen(!open)}>{open?<X/>:<Menu/>}</button></div></div></header>
+ const bar=useRef(null),toggle=useRef(null);
+ const current=path==='/'?(nav.some(([href])=>href==='/'+hash)?'/'+hash:'/'):'/'+path.split('/')[1];
+ useEffect(()=>{
+  const sync=()=>{setHash(location.hash);setOpen(false)};
+  sync();window.addEventListener('hashchange',sync);
+  return()=>window.removeEventListener('hashchange',sync);
+ },[]);
+ useEffect(()=>{
+  if(!open)return;
+  const dismiss=e=>{
+   if(e.key==='Escape'){setOpen(false);toggle.current?.focus()}
+   else if(!bar.current?.contains(e.target))setOpen(false);
+  };
+  document.addEventListener('keydown',dismiss);
+  document.addEventListener('pointerdown',dismiss);
+  document.addEventListener('focusin',dismiss);
+  return()=>{
+   document.removeEventListener('keydown',dismiss);
+   document.removeEventListener('pointerdown',dismiss);
+   document.removeEventListener('focusin',dismiss);
+  };
+ },[open]);
+ return <header ref={bar}><div className="shell head"><Brand/>
+  <nav id="menu" aria-label="მთავარი მენიუ" className={open?'open':''}>
+   {nav.map(([href,label,Icon])=><a key={href} href={href} aria-current={current===href?(href.includes('#')?'location':'page'):undefined} onClick={()=>setOpen(false)}>
+    <Icon size={19} strokeWidth={1.8} aria-hidden="true"/>{label}
+   </a>)}
+  </nav>
+  <div className="actions">
+   <a className="favorites" aria-label={'რჩეული ტურები, '+saved.length} aria-current={path==='/saved'?'page':undefined} href="/saved"><Heart size={21} strokeWidth={1.8} fill={path==='/saved'?'currentColor':'none'}/>{saved.length>0&&<b>{saved.length}</b>}</a>
+   <a className="btn topCta" target="_blank" rel="noopener noreferrer" href={s.whatsapp?'https://wa.me/'+s.whatsapp.slice(1):s.messenger}><Mark/>{s.whatsapp?'WhatsApp':'მოგვწერე'}</a>
+   <button ref={toggle} aria-controls="menu" aria-label={open?'მენიუს დახურვა':'მენიუს გახსნა'} className="hamburger" aria-expanded={open} onClick={()=>setOpen(!open)}>{open?<X/>:<Menu/>}</button>
+  </div>
+ </div></header>
 }
 function Hero(){
  const slides=[[s.cover,s.location],['/img/roma.webp','რომი, იტალია'],['/img/it1.webp','ვატიკანი, რომი']];
@@ -35,7 +77,10 @@ function Hero(){
   {slides.map(([src,label],j)=><img key={j} src={src} alt={label} aria-hidden={j!==i} fetchPriority={j?'low':'high'} className={'scene s'+j+(j===i?' show':'')}/>)}
   <div className="shade"/><div className="shell heroInner"><div className="headline">
   <div className="welcome" lang="it">Benvenuti in Italia</div>
-  <h1>აღმოაჩინე<br/><span>იტალია</span><svg className="trail" viewBox="0 0 165 66" aria-hidden="true"><path d="M2 51C43 63 82 38 66 25C51 12 33 54 75 49Q103 47 127 21" stroke="currentColor" fill="none" strokeDasharray="5 6" strokeLinecap="round" strokeWidth="2"/><path d="m126 11 9 2 14-11 6 1-9 12 12 3c8 3 6 7-1 7l-13-1 4 14-5-1-9-15-9-3-5 4-3-1 4-6-1-7 3 1z" fill="currentColor" transform="rotate(-37 140 20)"/></svg></h1>
+  <h1>აღმოაჩინე<br/><span>იტალია</span><span className="flight" aria-hidden="true">
+   <svg viewBox="0 0 120 65"><path d="M2 51C43 63 79 39 64 25C49 12 30 52 73 49Q97 46 116 28" stroke="currentColor" fill="none" strokeDasharray="5 6" strokeLinecap="round" strokeWidth="2.4"/></svg>
+   <img src="/icons/airplane.webp" alt="" draggable="false"/>
+  </span></h1>
   <p>{s.slogan}</p></div>
   <div className="slideControl"><div className="dots">{slides.map((v,j)=><button key={j} aria-pressed={i===j} aria-label={v[1]} onClick={()=>set(j)}/>)}</div>
   <div className="where" aria-live="polite"><MapPin size={18}/>{slides[i][1]}</div><button className="round" aria-label="წინა ფოტო" onClick={()=>move(-1)}><ChevronLeft/></button><button className="round" aria-label="შემდეგი ფოტო" onClick={()=>move(1)}><ChevronRight/></button></div>
@@ -60,7 +105,7 @@ function SearchBar({home=false}){
  {fields.map(([id,Icon,label,display])=><div key={id} className={'field '+id}><button className="trigger" aria-expanded={open===id} onClick={()=>show(open===id?'':id)}>
  <Icon size={26} strokeWidth={1.7}/><span><b>{label}</b><small>{display}</small></span><ChevronDown size={17}/></button>
  {open===id&&<div className="popover">
- {id==='city'?<div className="cities">{['',...options].map(x=><button key={x} onClick={()=>pick(id,x)}>{x||'ყველა მიმართულება'}{values.city===x&&<Check size={17}/>}</button>)}</div>:id==='date'?<Month value={values.date} onPick={d=>pick(id,d)}/>:<div className="guests"><div className="row">მგზავრები <Counter value={values.people} change={n=>set({...values,people:n})}/></div><button className="btn" onClick={()=>show('')}>არჩევა</button></div>}
+ {id==='city'?<div className="cities">{['',...options].map(x=><button key={x} onClick={()=>pick(id,x)}><Souvenir city={x} compact/>{x||'ყველა მიმართულება'}{values.city===x&&<Check size={17}/>}</button>)}</div>:id==='date'?<Month value={values.date} onPick={d=>pick(id,d)}/>:<div className="guests"><div className="row">მგზავრები <Counter value={values.people} change={n=>set({...values,people:n})}/></div><button className="btn" onClick={()=>show('')}>არჩევა</button></div>}
  </div>}</div>)}
  <a className="btn find" href={'/tours?'+new URLSearchParams(Object.fromEntries(Object.entries(values).filter(([,v])=>v)))}><Search size={22} strokeWidth={2.4}/>ძებნა</a></div></div>
 }
@@ -70,7 +115,7 @@ function Cards({items}){
  const liked=saved.includes(t.id);
  return <article className="tourCard" key={t.id}><a href={'/tours/'+t.id+location.search}>
  <div className="photo"><img src={t.image} loading="lazy" alt={t.city}/><span className="time"><Clock3 size={15}/>{t.days} დღე</span></div>
- <div className="cardInfo"><span className="meta"><MapPin size={16}/>{t.region}, იტალია</span><h3>{t.title}</h3><div className="price">{t.price||'ფასი შეთანხმებით'}</div></div></a>
+ <div className="cardInfo"><Souvenir city={t.city}/><span className="meta"><MapPin size={16}/>{t.region}, იტალია</span><h3>{t.title}</h3><div className="price">{t.price||'ფასი შეთანხმებით'}</div></div></a>
  <button aria-label={(liked?'რჩეულებიდან ამოშლა — ':'რჩეულებში დამატება — ')+t.title} aria-pressed={liked} className="like" onClick={()=>toggle(t.id)}><Heart size={20} strokeWidth={2} fill={liked?'currentColor':'none'}/></button>
  </article>})}</div>
 }
@@ -86,7 +131,7 @@ function Services(){
 }
 function About(){
  const {ask}=useContext(Ctx);
- return <section id="about" className="shell about"><div className="aboutImg"><img loading="lazy" src="/img/roma.webp" alt="კოლიზეუმი მზის ჩასვლისას"/></div><div><div className="welcome">Gocha’s Tours</div><h2>ჩვენ შესახებ</h2><p>{s.about}</p><button className="btn" onClick={()=>ask('მოგზაურობა იტალიაში')}><MessageCircle {...iconProps}/>დაგვიკავშირდი</button></div></section>
+ return <section id="about" className="shell about"><div className="aboutImg"><img loading="lazy" src="/img/roma.webp" alt="კოლიზეუმი მზის ჩასვლისას"/><img className="suitcase" src="/icons/suitcase.webp" loading="lazy" alt=""/></div><div><div className="welcome">Gocha’s Tours</div><h2>ჩვენ შესახებ</h2><p>{s.about}</p><button className="btn" onClick={()=>ask('მოგზაურობა იტალიაში')}><MessageCircle {...iconProps}/>დაგვიკავშირდი</button></div></section>
 }
 function BlogCards({items}){
  return <div className="grid blogs">{items.map(x=><a key={x.id} href={'/blog/'+x.id}><div className="photo"><img src={x.image} alt="" loading="lazy"/></div><span className="meta"><BookOpen size={16}/>{x.category}</span><h3>{x.title}</h3></a>)}</div>
@@ -111,7 +156,7 @@ function Detail(){
  const [shared,set]=useState('');
  async function share(){try{if(navigator.share)await navigator.share({title:item.title,url:location.href});else{await navigator.clipboard.writeText(location.href);set('ბმული დაკოპირდა')}}catch(e){if(e.name!=='AbortError')set(location.href)}}
  return <main className="shell detail"><a className="crumb" href={tour?'/tours'+location.search:'/blog'}><ChevronLeft size={17}/>{tour?'ტურები':'ბლოგი'}</a>
- <div className="detailGrid"><div className="detailPhoto"><img src={item.image} alt={item.title}/></div>
+ <div className="detailGrid"><div className="detailPhoto"><img src={item.image} alt={item.title}/>{tour&&<Souvenir city={item.city}/>}</div>
  <div><div className="meta">{tour?<><MapPin size={18}/>{item.region}, იტალია · {item.days} დღე</>:item.category}</div><h1>{item.title}</h1>
  {tour&&<div className="reserve"><strong>{item.price||'ფასი შეთანხმებით'}</strong><button className="btn" onClick={()=>ask(item.title)}><Mark/>ტურის მოთხოვნა</button></div>}
  {tour&&<p className="fine">მარშრუტი საორიენტაციოა. შეხვედრის დროს, ფასსა და ბილეთების პირობებს წინასწარ შევათანხმებთ.</p>}

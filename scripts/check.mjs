@@ -101,3 +101,28 @@ test('URL validation, invalid prices and unsafe input',async()=>{
  assert.equal((await save(doc)).status,200)
  assert.doesNotMatch(await (await get('/blog')).text(),/<\/script><img src=/)
 })
+test('Header highlights the right destination without drawing over its text',async()=>{
+ for(const [path,target] of [['/','/'],['/tours/rome','/tours'],['/blog/aventino','/blog'],['/saved','/saved']]){
+  const html=await (await get(path)).text()
+  const header=html.match(/<header[^>]*>(.*?)<\/header>/s)[1]
+  const menu=header.match(/<nav[^>]*>(.*?)<\/nav>/s)[1]
+  assert.equal((menu.match(/<svg /g)||[]).length,6)
+  assert.equal((header.match(/aria-current="page"/g)||[]).length,1)
+  const selected=header.match(/<a [^>]*aria-current="page"[^>]*>/)[0]
+  assert.ok(selected.includes('href="'+target+'"'))
+ }
+ const styles=await (await get('/app.css')).text()
+ assert.doesNotMatch(styles,/(?:#menu|nav)\s+a[^{}]*::?(?:before|after)/)
+})
+test('City illustrations and travel artwork resolve on the published routes',async()=>{
+ const html=await (await get('/tours')).text()
+ const icons=Array.from(html.matchAll(/src="(\/icons\/[^"]+\.webp)"/g),m=>m[1])
+ assert.equal(new Set(icons).size,8)
+ const home=await (await get('/')).text()
+ assert.match(home,/src="\/icons\/airplane.webp"/)
+ assert.match(home,/src="\/icons\/suitcase.webp"/)
+ for(const icon of new Set(icons)){
+  const r=await get(icon)
+  assert.equal(r.headers.get('content-type'),'image/webp')
+ }
+})
