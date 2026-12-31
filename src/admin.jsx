@@ -168,7 +168,7 @@ function Editor({kind,item,data,onSave,onClose,busy}){
   {tour&&dropdown('group','განყოფილება',groups)}
   {tour&&<div className="pair">{field('city','მიმართულება',{maxLength:80})}{field('region','რეგიონი',{maxLength:80})}</div>}
   {service&&<div className="pair">{dropdown('icon','აიქონი',serviceIcons)}{dropdown('action','დაჭერისას გაიხსნას',{contact:item.id==='hotel'?'განთავსება და მოთხოვნის ფორმა':'მოთხოვნის ფორმა',catalog:'ტურების სია'})}</div>}
-  {(tour||service)&&<><div className={tour?'pair':''}>{tour&&field('days',value.group==='stay'?'ღამეების რაოდენობა':'დღეების რაოდენობა',{type:'number',min:1,max:365})}{field('price','ფასი ვალუტით',{maxLength:55,required:false,placeholder:'მაგ. 90 € / ადამიანი'})}</div>
+  {(tour||service)&&<><div className={tour?'pair':''}>{tour&&field('days',value.group==='stay'?'ღამეების რაოდენობა':'დღეების რაოდენობა',{type:'number',min:1,max:365})}{field('price','ფასი ვალუტით',{name:'price',maxLength:55,required:false,placeholder:'მაგ. 90 € / ადამიანი'})}</div>
   {tour&&<>
     {dropdown('unit','ფასის ერთეული',units)}
     <p>ჯამის დასათვლელად ჩაწერე ერთი თანხა, მაგალითად 90 €. ცარიელი ველი ნიშნავს, რომ ფასი შეთანხმებითაა.</p>

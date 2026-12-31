@@ -1,11 +1,7 @@
-@font-face{font-family:TravelSans;src:url(/fonts/manrope-cyrillic.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
-@font-face{font-family:TravelSans;src:url(/fonts/manrope-latin-ext.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0100-024F,U+1E00-1EFF}
-@font-face{font-family:TravelSans;src:url(/fonts/manrope-latin.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
-@font-face{font-family:Vibes;src:url(/fonts/script.woff2) format('woff2');font-display:swap}
-@font-face{font-family:TravelSans;unicode-range:U+10A0-10FF,U+1C90-1CBF,U+2D00-2D2F;src:url(/fonts/ka.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@import './typography.css';
 :root{
- --deep:#031831;--surface:#fff;--page:#f7f9fc;--soft:#edf2f8;--gold:#f8bd58;--accent:#ab6806;--ink:#071e39;--text:#485e77;--muted:#556a80;--line:#dfe6ee;--hover:#b9c9dc;--radius:16px;--shadow:0 2px 5px #001e4005,0 5px 14px #001e4005;--float:0 10px 34px #00193214,0 2px 8px #00193209;
- color-scheme:light;font:16px/1.6 TravelSans,system-ui,sans-serif;font-variant-numeric:tabular-nums;background:var(--page);color:var(--ink);scroll-padding-top:90px;
+ --deep:#031831;--surface:#fff;--page:#f7f9fc;--soft:#edf2f8;--gold:#f8bd58;--accent:#ab6806;--ink:#071e39;--text:#334155;--muted:#556a80;--line:#dfe6ee;--hover:#b9c9dc;--radius:16px;--shadow:0 2px 5px #001e4005,0 5px 14px #001e4005;--float:0 10px 34px #00193214,0 2px 8px #00193209;
+ color-scheme:light;font:400 16px/1.6 var(--font-sans);background:var(--page);color:var(--ink);scroll-padding-top:90px;
 }
 :root[data-theme=dark]{color-scheme:dark;--surface:#132941;--page:#081a2e;--soft:#10243b;--deep:#031428;--accent:#ffc871;--ink:#f1f5fb;--text:#bdccdb;--muted:#aec0d2;--line:#2c435b;--hover:#516d89;--shadow:0 4px 16px #0001;--float:0 8px 24px #0002}
 *{box-sizing:border-box}
@@ -24,11 +20,11 @@ label{display:block;font-size:.9rem;font-weight:500;min-width:0}
 label :is(input,select,textarea){margin-top:6px}
 [hidden]{display:none!important}
 :focus-visible{outline:3px solid #e1a038;outline-offset:3px}
-h1,h2,h3{line-height:1.33;letter-spacing:-.02em;text-wrap:balance;overflow-wrap:anywhere;font-weight:700}
+h1,h2,h3{line-height:1.33;text-wrap:balance;overflow-wrap:anywhere}
 h1{font-size:clamp(1.8rem,3.2vw,2.6rem)}
 h2{font-size:clamp(1.55rem,2.2vw,2rem)}
 h3{font-size:1.165rem}
-p{color:var(--text);line-height:1.75;white-space:pre-line;overflow-wrap:anywhere}
+p{color:var(--text);font-weight:400;line-height:1.75;white-space:pre-line;overflow-wrap:anywhere}
 .wrap{width:min(90%,1260px);margin-inline:auto}
 .flex,.btn,.textLink,.more,.round,.chip,.cardChat,.loc,.read,.contactRow,.contactRow a,.tools,.top,.top nav,.dots,.options,.options a,.sectionHead,.sectionHead h2,.banner,.banner a,.stayCall,.organizer,.organizer a,.sum,.cost,.chips,.quantity,.quantity div,.crumbs,.facts span,.agency,.menuLinks a,.contact a,.inquiry a{display:flex;align-items:center;gap:9px}
 .flex,.chips{flex-wrap:wrap}
@@ -59,9 +55,9 @@ header{position:sticky;padding-top:env(safe-area-inset-top,0px);top:0;background
 .scene[aria-hidden=false]{opacity:1}
 .scenes:after{content:"";background:linear-gradient(90deg,rgba(1,24,51,.17),rgba(2,23,47,.52) 39%,rgba(2,23,47,.50) 58%,rgba(9,26,45,.06)),linear-gradient(180deg,#01183429,#06193324 56%,#02152c80)}
 .heroBody{position:relative;padding:clamp(38px,3.6vw,60px) 0 107px}
-.welcome{display:flex;align-items:center;justify-content:center;gap:16px;color:#ffcb72;font:clamp(1.65rem,2.5vw,2.15rem)/1.25 Vibes,Georgia,serif;text-shadow:0 1px 6px #0003}
+.welcome{display:flex;align-items:center;justify-content:center;gap:16px;color:#ffcb72;font:600 clamp(1.05rem,1.45vw,1.32rem)/1.4 var(--font-sans);text-shadow:0 1px 6px #0003}
 .welcome:before,.welcome:after{content:"";width:44px;height:1px;background:currentColor;opacity:.75}
-.hero h1{font-size:clamp(2.95rem,4.8vw,4.3rem);margin:5px 0 8px;line-height:1.2;letter-spacing:-.032em;text-shadow:0 2px 14px #00142a3b}
+.hero h1{font-size:clamp(2.95rem,4.8vw,4.3rem);margin:5px 0 8px;line-height:1.2;text-shadow:0 2px 14px #00142a3b}
 .hero h1 em{font-style:normal;color:#ffc462}
 .heroBody>p{color:white;font-size:clamp(1.04rem,1.4vw,1.25rem);font-weight:400;text-shadow:0 1px 7px #00142766;line-height:1.5}
 .searchBox{background:var(--surface);color:var(--ink);text-align:left;display:grid;grid-template-columns:1.43fr 1fr .91fr auto;align-items:center;border-radius:16px;padding:9px;box-shadow:0 9px 30px #00173129;max-width:min(875px,82vw);margin:28px auto 0;position:relative;z-index:3;touch-action:auto}
@@ -375,9 +371,9 @@ dialog .quote{border:0;box-shadow:none;padding:0}
  .scenes:after{background:linear-gradient(180deg,#00173340,#01193565 48%,#00152f89)}
  .scene{object-position:65% center}
  .heroBody{padding:44px 0 104px}
- .welcome{font-size:1.73rem;gap:10px}
+ .welcome{font-size:1rem;gap:10px}
  .welcome:after,.welcome:before{width:30px}
- .hero h1{font-size:clamp(1.9rem,8.4vw,3rem);line-height:1.3;letter-spacing:-.04em;margin:5px 0}
+ .hero h1{font-size:clamp(1.9rem,8.4vw,3rem);line-height:1.3;margin:5px 0}
  .heroBody>p{font-size:1.01rem}
  .hero .searchBox{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 54px;grid-template-rows:auto auto;gap:0 0;max-width:500px;border-radius:14px;margin:22px auto 0;padding:7px}
  .hero .searchBox label{padding:7px 9px;line-height:1.5;min-width:0;font-size:.815rem;gap:8px}
@@ -518,14 +514,14 @@ dialog .quote{border:0;box-shadow:none;padding:0}
 
 /* The native language name is typeset in its own script. */
 .language{position:relative;flex:none;margin-right:6px}
-#language,#languageList button{display:flex;align-items:center;min-height:44px;gap:9px;font-family:TravelSans,system-ui,sans-serif}
+#language,#languageList button{display:flex;align-items:center;min-height:44px;gap:9px;font-family:var(--font-sans)}
 #language{padding:0 11px;gap:7px;font-size:.89rem;line-height:1.2;font-weight:700;border-radius:28px;border:1px solid #ffffff42;background:#ffffff09}
 .countryFlag{object-fit:cover;flex:none;width:24px;height:16px;border-radius:3px;box-shadow:0 0 0 1px #8594ae52}
 #language svg{transition:transform .2s;color:var(--gold)}
 #language[aria-expanded=true],#language:hover{border-color:var(--gold);background:#ffffff12}
 #language[aria-expanded=true] svg{transform:rotate(180deg)}
 #languageList{z-index:3;position:absolute;top:calc(100% + 10px);right:0;min-width:214px;padding:6px;background:var(--surface);border:1px solid var(--line);border-radius:16px;color:var(--ink);box-shadow:var(--float);max-height:calc(100dvh - 100px);overflow:auto;overscroll-behavior:contain}
-#languageList button{width:100%;gap:13px;padding:10px 14px;min-height:48px;font-size:1rem;font-weight:550;border-radius:11px;text-align:left}
+#languageList button{width:100%;gap:13px;padding:10px 14px;min-height:48px;font-size:1rem;font-weight:500;border-radius:11px;text-align:left}
 #languageList button[aria-pressed=true]{background:var(--soft);font-weight:700}
 #languageList button:hover{background:var(--soft)}
 #languageList button:focus-visible{outline-offset:-2px}
@@ -535,6 +531,9 @@ dialog .quote{border:0;box-shadow:none;padding:0}
 @media(max-width:1380px){
  .top nav{gap:clamp(13px,1.45vw,19px);font-size:.92rem}
  .top{gap:14px}
+}
+@media(min-width:1181px){
+ :lang(ka).top nav{gap:clamp(12px,calc(5vw - 48px),24px);font-size:clamp(.875rem,1.14vw,.94rem)}
 }
 @media(max-width:1180px){
  .top nav{display:none}
@@ -689,6 +688,7 @@ dialog .quote{border:0;box-shadow:none;padding:0}
  .tabs>*{font-size:.7rem}
  .serviceBar a{padding-inline:6px;gap:4px}
  .dots{display:none}
+ .tabs:lang(ka){grid-template-columns:1.14fr 1fr 48px 1fr 1fr}
  .tabs .bubble{font-size:0}
  .tabs .bubble svg{margin-top:-4px}
  .cost,.quantity{flex-wrap:wrap}
@@ -758,7 +758,7 @@ dialog.finder[open]{display:flex;flex-direction:column;overflow:hidden;max-heigh
 .meetGuide p{font-size:1rem;line-height:1.75;color:var(--text);margin:10px 0 16px;white-space:pre-line}
 .meetGuide ul,.meetGuide li{display:flex;align-items:center;gap:8px}
 .meetGuide ul{list-style:none;padding:0;flex-wrap:wrap;margin:0 0 18px}
-.meetGuide li{background:var(--soft);padding:6px 12px;font-size:.84rem;border-radius:20px;font-weight:550}
+.meetGuide li{background:var(--soft);padding:6px 12px;font-size:.84rem;border-radius:20px;font-weight:500}
 .meetGuide li svg{color:var(--accent)}
 .meetGuide .flex{flex-wrap:wrap;gap:12px}
 .meetGuide .btn{border-radius:28px;min-height:46px;padding:11px 19px}

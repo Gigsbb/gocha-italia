@@ -1,0 +1,33 @@
+@import '@fontsource/plus-jakarta-sans/latin-500.css';
+@import '@fontsource/plus-jakarta-sans/latin-600.css';
+@import '@fontsource/plus-jakarta-sans/latin-700.css';
+@import '@fontsource/plus-jakarta-sans/latin-ext-500.css';
+@import '@fontsource/plus-jakarta-sans/latin-ext-600.css';
+@import '@fontsource/plus-jakarta-sans/latin-ext-700.css';
+@import '@fontsource/firago/georgian-400.css';
+@import '@fontsource/firago/georgian-500.css';
+@import '@fontsource/firago/georgian-600.css';
+@import '@fontsource/firago/georgian-700.css';
+@import '@fontsource/firago/cyrillic-400.css';
+@import '@fontsource/firago/cyrillic-500.css';
+@import '@fontsource/firago/cyrillic-600.css';
+@import '@fontsource/firago/cyrillic-700.css';
+
+/* FiraGO's Georgian subset ends at U+10FF. Only Mtavruli needs a second face. */
+@font-face{
+ font-family:'Noto Sans Georgian';
+ src:url(/fonts/ka.woff2) format('woff2');
+ font-weight:100 900;
+ font-display:swap;
+ unicode-range:U+1C90-1CBF;
+}
+:root{--font-sans: 'Plus Jakarta Sans', 'FiraGO', sans-serif}
+h1,h2,h3{font-weight:700;letter-spacing:-0.025em}
+:lang(ka):is(.top nav a,.menuLinks a,.tabs>*,.admin aside button,.loc,.category,.chip){
+ font-family:'Noto Sans Georgian',var(--font-sans);
+ text-transform:uppercase;
+ font-feature-settings:"case" 1;
+ letter-spacing:0.05em;
+}
+.cost,.sum,.booking h2,.services strong,.quote>strong,select[name=max],
+.admin .description span,.editor input[name=price]{font-variant-numeric:tabular-nums}
