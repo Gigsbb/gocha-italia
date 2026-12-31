@@ -125,12 +125,12 @@ header{position:sticky;padding-top:env(safe-area-inset-top,0px);top:0;background
 .agency{top:14px;bottom:auto;background:white;color:#081e35;max-width:68%;padding:4px 10px 4px 4px}
 .agency img{width:25px;border-radius:50%}
 .cardBody{display:flex;flex-direction:column;flex:1;padding:17px 17px 13px}
-.cardBody h3{font-size:1.22rem;font-weight:720;line-height:1.35;min-height:2.7em;overflow-wrap:break-word;word-break:normal;text-wrap:pretty}
+.cardBody h3{font-size:1.125rem;font-weight:600;line-height:1.35;min-height:2.7em;overflow-wrap:break-word;word-break:normal;text-wrap:pretty}
 .metadata{display:grid;grid-template-columns:.93fr 1.08fr;gap:10px 4px;margin:12px 0 17px;color:var(--text)}
 .metadata span{font-size:.855rem;display:flex;align-items:center;gap:6px;overflow-wrap:anywhere;line-height:1.4}
 .metadata svg,.facts svg,.services svg,.values svg{color:var(--accent)}
 .cost{margin-top:auto;padding-top:13px;border-top:1px solid var(--line);justify-content:space-between;font-size:.88rem;color:var(--text)}
-.cost strong{color:var(--ink);font-size:1.02rem;text-align:right;overflow-wrap:anywhere}
+.cost strong{color:var(--ink);font-size:1.125rem;font-weight:750;font-variant-numeric:tabular-nums;text-align:right;overflow-wrap:anywhere}
 .cardChat{font-size:.88rem;font-weight:500;gap:6px;color:var(--text);align-self:flex-start;margin:0 16px 14px}
 .offer-card .read{font-size:.9rem;margin-top:auto;padding:14px 0 4px}
 
@@ -678,7 +678,7 @@ dialog .quote{border:0;box-shadow:none;padding:0}
 @media(max-width:970px){
  .hero h1{font-size:3.8rem}
  .heroBody>p{font-size:1.1rem}
- .cardBody h3{font-size:1.18rem}
+ .cardBody h3{font-size:1.0625rem}
 }
 @media(max-width:700px){
  .hero h1{font-size:min(11.5vw,clamp(2.7rem,10.7vw,3.8rem));margin:12px 0 15px}
