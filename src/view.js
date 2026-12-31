@@ -381,5 +381,5 @@ export function portal(model,url,saved=[]){
  function render(){return header()+`<main class="${path==='/'?'home':'wrap inner'}">${path==='/'?home():inner()}</main>`+footer()}
  const links=renderFragment=>(...args)=>languageLinks(renderFragment(...args),lang);
  return {title,lang,data,path,service,current,shortlist,chat,catTitle,gallery,lightbox,message,quote,area,
-  previewCard:()=>`<main class="wrap block">${grid([current])}</main>`,render:links(render),menu:links(menu),suggestions:links(suggestions),searchBox:links(searchBox),stayGrid:links(stayGrid),results:links(results)};
+  previewGuide:links(guide),previewCard:()=>`<main class="wrap block">${grid([current])}</main>`,render:links(render),menu:links(menu),suggestions:links(suggestions),searchBox:links(searchBox),stayGrid:links(stayGrid),results:links(results)};
 }

@@ -5,11 +5,11 @@ export const translated=['en','ru','it'];
 export const language=code=>Object.hasOwn(languages,code)?code:'ka';
 export const fields={
  home:['welcome','firstLine','secondLine','slogan','popularHeading','servicesHeading','blogHeading','faqHeading'],
- about:['aboutHeading','about','guideTitle','guideIntro'],contacts:['address'],
+ about:['aboutHeading','about'],guide:['guideTitle','guideIntro'],contacts:['address'],
  tours:['title','city','region','overview','body','included','excluded'],
  posts:['title','category','body'],services:['title','body'],slides:['title'],faq:['title','body']
 };
-fields.settings=[...fields.home,...fields.about,...fields.contacts];
+fields.settings=[...fields.home,...fields.about,...fields.guide,...fields.contacts];
 
 export function translator(lang){
  const index=translated.indexOf(lang);

@@ -4,7 +4,7 @@ import {flagImages} from './flags.js';
 import {languages,fields} from './locales.js';
 import {groups,units} from './italy';
 import React,{useState,useEffect,useRef} from 'react';
-import {Pencil,Plus,Save,Check,Trash2,Settings2,Newspaper,MapPinned,ImagePlus,Eye,EyeOff,X,BriefcaseBusiness,Images,MessageCircleQuestion,Search,ChevronUp,ChevronDown,Phone,LayoutTemplate,Copy,Undo2,Image as Picture} from 'lucide-react';
+import {UserRound,Pencil,Plus,Save,Check,Trash2,Settings2,Newspaper,MapPinned,ImagePlus,Eye,EyeOff,X,BriefcaseBusiness,Images,MessageCircleQuestion,Search,ChevronUp,ChevronDown,Phone,LayoutTemplate,Copy,Undo2,Image as Picture} from 'lucide-react';
 import {photos,sections,serviceIcons,listIssue,reorder,upgrade} from './catalog';
 
 const pages={
@@ -14,6 +14,7 @@ const pages={
  services:['სერვისები',BriefcaseBusiness,'ახალი სერვისი','თითოეულ სერვისს შეგიძლია ფასი და შესაბამისი აიქონი დაუმატო.'],
  faq:['კითხვები და პასუხები',MessageCircleQuestion,'ახალი კითხვა','მთავარი გვერდის ბოლოს ხშირად დასმული კითხვები გამოჩნდება.'],
  home:['მთავარი გვერდი',LayoutTemplate],
+ guide:['გაიცანი გოჩა',UserRound],
  about:['ჩვენ შესახებ',Picture],
  contacts:['კონტაქტი',Phone],
  brand:['საიტის პარამეტრები',Settings2]
@@ -92,12 +93,12 @@ function DraftPreview({kind,value,data,locale,dismiss}){
   observer.observe(box.current);
   return ()=>{observer.disconnect();node.close()};
  },[]);
- const slide=kind==='slides';
+ const slide=kind==='slides',profile=kind==='guide'||kind==='about';
  const draft={...value,visible:true,days:Number(value.days)||1};
- const model=published({...data,[kind]:[draft,...data[kind].filter(x=>x.id!==draft.id)]});
- const route=slide?'/':(kind==='posts'?'/blog/':'/tours/')+draft.id;
+ const model=published(profile?{...data,settings:value}:{...data,[kind]:[draft,...data[kind].filter(x=>x.id!==draft.id)]});
+ const route=profile?(kind==='about'?'/about':'/'):slide?'/':(kind==='posts'?'/blog/':'/tours/')+draft.id;
  const view=portal({data:model,lang:locale},new URL(route,location.origin));
- const content=card?view.previewCard():view.render();
+ const content=kind==='guide'?view.previewGuide():card?view.previewCard():view.render();
  const size=mobile?390:1280;
  const scale=Math.min(1,width/size);
  const doc='<!doctype html><html lang="'+locale+'"><head><link rel="stylesheet" href="/app.css"><style>body{pointer-events:none}*{animation:none!important;transition:none!important}</style></head><body><div id="root" inert>'+content+'</div></body></html>';
@@ -105,7 +106,7 @@ function DraftPreview({kind,value,data,locale,dismiss}){
  <div className="previewBar">
  <button type="button" aria-pressed={mobile} onClick={()=>setMobile(true)}>ტელეფონი</button>
  <button type="button" aria-pressed={!mobile} onClick={()=>setMobile(false)}>კომპიუტერი</button>
- {!slide&&<button type="button" onClick={()=>setCard(!card)}>{card?'სრული გვერდი':'ბარათი'}</button>}
+ {!slide&&!profile&&<button type="button" onClick={()=>setCard(!card)}>{card?'სრული გვერდი':'ბარათი'}</button>}
  <button type="button" onClick={dismiss}>დახურვა ×</button>
  </div>
  <div ref={box} className="previewBox">{width>0&&<iframe key={String(mobile)+card} title="წინასწარი ნახვა" sandbox="allow-same-origin" srcDoc={doc} style={{width:size,height:box.current.clientHeight/scale,transform:'scale('+scale+')'}}/>}</div>
@@ -190,12 +191,14 @@ function Editor({kind,item,data,onSave,onClose,busy}){
    {field('popularHeading','ტურები')}{field('servicesHeading','სერვისები')}{field('blogHeading','ბლოგი')}{field('faqHeading','კითხვები და პასუხები')}
   </details></>}
  {kind==='about'&&<>{field('aboutHeading','სათაური')}{field('about','ტექსტი',{rows:7,maxLength:5000})}{media('aboutImage','ფოტო')}
+ </>}
+ {kind==='guide'&&<>
   <h3>გაიცანი გოჩა · მთავარი გვერდი</h3>
+  {media('guideImage','გოჩას ფოტო')}
   {field('guideTitle','სათაური')}
   {field('guideIntro','გოჩას შესახებ',{rows:5,maxLength:900})}
   {field('guideYears','რამდენი წელია გოჩა იტალიაში ცხოვრობს?',{required:false,type:'number',min:1,max:99,placeholder:'მაგ. 10'})}
   <p>{value.guideYears?value.guideYears+' წელია იტალიაში ვცხოვრობ':'მაგალითი — „10 წელია იტალიაში ვცხოვრობ“. ცარიელი ველი საიტზე არ გამოჩნდება.'}</p>
-  {media('guideImage','გოჩას ფოტო')}
   {value.guideImage==='/img/guide.webp'&&<p>დროებითი AI ილუსტრაცია. სხვა ფოტოს არჩევისას წარწერა ავტომატურად გაქრება.</p>}
  </>}
  {kind==='brand'&&<>{field('brand','ბიზნესის სახელი')}{media('logo','საიტის ლოგო')}</>}
@@ -226,11 +229,11 @@ function Editor({kind,item,data,onSave,onClose,busy}){
   {toggle('visible','გამოჩნდეს საიტზე')}
  </>}
  {preview&&<DraftPreview kind={kind} value={value} data={data} locale={locale} dismiss={()=>setPreview(false)}/>}
- <div className="editorFoot">{(tour||postItem||slide)&&<button type="button" disabled={!value.image||!!uploading} onClick={()=>setPreview(true)}><Eye size={18}/>წინასწარი ნახვა</button>}{error&&<div className="warning" role="alert">{error}</div>}<div className="row"><button type="button" onClick={close}>გაუქმება</button><button type="submit" disabled={busy||!!uploading} className="btn"><Save size={18}/>{busy?'ინახება…':'შენახვა'}</button></div></div>
+ <div className="editorFoot">{(tour||postItem||slide||kind==='guide'||kind==='about')&&<button type="button" disabled={(collection&&!value.image)||!!uploading} onClick={()=>setPreview(true)}><Eye size={18}/>წინასწარი ნახვა</button>}{error&&<div className="warning" role="alert">{error}</div>}<div className="row"><button type="button" onClick={close}>გაუქმება</button><button type="submit" disabled={busy||!!uploading} className="btn"><Save size={18}/>{busy?'ინახება…':'შენახვა'}</button></div></div>
  </form></dialog>
 }
 const summaries={
- home:s=>s.firstLine+' '+s.secondLine,brand:s=>s.brand,contacts:s=>s.whatsapp||'Messenger',about:s=>s.aboutHeading
+ home:s=>s.firstLine+' '+s.secondLine,brand:s=>s.brand,contacts:s=>s.whatsapp||'Messenger',guide:s=>s.guideTitle,about:s=>s.aboutHeading
 };
 export default function Admin({model}){
  const [data,set]=useState(model.data),[rev,setRev]=useState(model.revision),[kind,tab]=useState('tours'),[item,edit]=useState(null),[busy,lock]=useState(false),[msg,notify]=useState(''),[error,warn]=useState('');
@@ -260,7 +263,7 @@ export default function Admin({model}){
  function change(items){commit({...data,[kind]:items}).catch(e=>warn(e.message))}
  function remove(x){if(confirm('წაიშალოს „'+x.title+'“?'))change(items.filter(y=>y.id!==x.id))}
  function duplicate(x){edit({...x,id:crypto.randomUUID(),title:(x.title+' (ასლი)').slice(0,160),visible:false})}
- const settingImage={brand:setting.logo,home:setting.cover,about:setting.aboutImage}[kind];
+ const settingImage={brand:setting.logo,home:setting.cover,guide:setting.guideImage,about:setting.aboutImage}[kind];
  return <div className="admin"><header><div className="shell row"><img width="58" height="58" src={setting.logo} alt={setting.brand}/><h1>მართვის პანელი</h1><a href="/" target="_blank" rel="noreferrer"><Eye size={18}/>საიტის ნახვა</a></div></header>
  <main className="shell"><aside>{Object.entries(pages).map(([k,[label,Symbol]])=><button key={k} aria-pressed={k===kind} disabled={busy} onClick={()=>choose(k)}><Symbol size={18}/>{label}{sections.includes(k)&&<span>{data[k].length}</span>}</button>)}</aside>
  <section><div className="row pageTitle"><h2>{label}</h2>{collection&&<button className="btn" disabled={busy} onClick={()=>edit(newItem(kind,data))}><Plus size={18}/>{createLabel}</button>}</div>
@@ -269,8 +272,9 @@ export default function Admin({model}){
  {undo&&<button disabled={busy} onClick={()=>commit(undo,true).catch(e=>warn(e.message))}><Undo2 size={18}/>ბოლო ცვლილების გაუქმება</button>}</div>}
  {!collection?<div className="options">
  {settingImage?<img className={kind==='brand'?'logoPhoto':''} src={settingImage} alt=""/>:<Icon size={18}/>}
- <h3>{summaries[kind](setting)}</h3><p>{kind==='home'?setting.slogan:kind==='contacts'?setting.address:kind==='about'?setting.about:'ლოგო და ბიზნესის სახელი'}</p>
+ <h3>{summaries[kind](setting)}</h3><p>{kind==='home'?setting.slogan:kind==='contacts'?setting.address:kind==='guide'?setting.guideIntro:kind==='about'?setting.about:'ლოგო და ბიზნესის სახელი'}</p>
  <div className="actions"><button className="btn" disabled={busy} onClick={()=>edit(setting)}><Pencil size={18}/>რედაქტირება</button>
+ {(kind==='home'||kind==='about')&&<button onClick={()=>choose('guide')}><UserRound size={18}/>გაიცანი გოჩა</button>}
  {kind==='home'&&<button onClick={()=>choose('slides')}><Images size={18}/>სლაიდები</button>}</div>
  </div>:<>
  <p className="help">{help}</p>
