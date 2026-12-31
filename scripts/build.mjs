@@ -26,11 +26,18 @@ for (const f of result.outputFiles){
  const type=types[path.extname(name)]||(name.endsWith('.css')?'text/css; charset=utf-8':'text/javascript; charset=utf-8');
  assets['/'+name]=[type,Buffer.from(f.contents).toString('base64')];
 }
+const pages=process.argv.includes("--pages");
+if(pages){
+ await mkdir("pages-dist",{recursive:true});
+ await cp("public/img","pages-dist/img",{recursive:true});
+ for(const key of Object.keys(assets))if(key.startsWith("/img/"))assets[key]=true;
+}
 await mkdir('dist/.openai',{recursive:true});
-await build({entryPoints:['src/worker.js'],bundle:true,format:'esm',outfile:'dist/server/index.js',charset:'utf8',target:'es2022',jsx:'automatic',minify:true,define:{'process.env.NODE_ENV':'"production"'},plugins:[icons,{name:'embed',setup(b){
+await build({entryPoints:[pages?'src/pages.js':'src/worker.js'],bundle:true,format:'esm',outfile:pages?'pages-dist/_worker.js':'dist/server/index.js',charset:'utf8',target:'es2022',jsx:'automatic',minify:true,define:{'process.env.NODE_ENV':'"production"'},plugins:[icons,{name:'embed',setup(b){
  b.onResolve({filter:/^embedded:assets$/},args=>({path:args.path,namespace:'assets'}));
  b.onLoad({filter:/.*/,namespace:'assets'},()=>({loader:'json',contents:JSON.stringify(assets)}))
 }}]});
+if(pages)process.exit(0);
 await cp('.openai/hosting.json','dist/.openai/hosting.json');
 await cp('drizzle','dist/drizzle',{recursive:true});
 console.log('Worker built with',Object.keys(assets).length,'assets');
