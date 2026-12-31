@@ -1,0 +1,937 @@
+{
+ "ენა": [
+  "Language",
+  "Язык",
+  "Lingua"
+ ],
+ "მთავარი": [
+  "Home",
+  "Главная",
+  "Home"
+ ],
+ "ტურები": [
+  "Tours",
+  "Туры",
+  "Tour"
+ ],
+ "სერვისები": [
+  "Services",
+  "Услуги",
+  "Servizi"
+ ],
+ "ბლოგი": [
+  "Blog",
+  "Блог",
+  "Blog"
+ ],
+ "კონტაქტი": [
+  "Contact",
+  "Контакты",
+  "Contatti"
+ ],
+ "კავშირი": [
+  "Contact",
+  "Связь",
+  "Contatti"
+ ],
+ "რჩეულები": [
+  "Favourites",
+  "Избранное",
+  "Preferiti"
+ ],
+ "რჩეული": [
+  "Save to favourites",
+  "В избранное",
+  "Salva nei preferiti"
+ ],
+ "მენიუ": [
+  "Menu",
+  "Меню",
+  "Menu"
+ ],
+ "მთავარი მენიუ": [
+  "Main menu",
+  "Главное меню",
+  "Menu principale"
+ ],
+ "დღის / ღამის ხედი": [
+  "Light / dark mode",
+  "Светлая / тёмная тема",
+  "Tema chiaro o scuro"
+ ],
+ "ძებნა": [
+  "Search",
+  "Поиск",
+  "Cerca"
+ ],
+ "ტურის მოთხოვნა": [
+  "Request a tour",
+  "Запросить тур",
+  "Richiedi un tour"
+ ],
+ "მოთხოვნა": [
+  "Enquiry",
+  "Запрос",
+  "Richiesta"
+ ],
+ "მართვის პანელი": [
+  "Admin panel",
+  "Панель управления",
+  "Amministrazione"
+ ],
+ "იტალიის ტურები, ექსკურსიები და ტრანსფერები ქართულად.": [
+  "Tours, excursions and transfers in Italy with Georgian-speaking hosts.",
+  "Туры, экскурсии и трансферы в Италии на грузинском языке.",
+  "Tour, escursioni e trasferimenti in Italia con assistenza in georgiano."
+ ],
+ "მოგზაურობა": [
+  "Travel",
+  "Путешествия",
+  "Viaggi"
+ ],
+ "იტალიის ტურები": [
+  "Italy tours",
+  "Туры по Италии",
+  "Tour in Italia"
+ ],
+ "ექსკურსიები": [
+  "Excursions",
+  "Экскурсии",
+  "Escursioni"
+ ],
+ "მიმართულებები": [
+  "Destinations",
+  "Направления",
+  "Destinazioni"
+ ],
+ "დაგვიკავშირდი": [
+  "Contact us",
+  "Связаться с нами",
+  "Contattaci"
+ ],
+ "დამატებითი ინფორმაცია": [
+  "More information",
+  "Подробнее",
+  "Altre informazioni"
+ ],
+ "მიმართულება": [
+  "Destination",
+  "Направление",
+  "Destinazione"
+ ],
+ "სერვისი": [
+  "Service",
+  "Услуга",
+  "Servizio"
+ ],
+ "განთავსება": [
+  "Accommodation",
+  "Проживание",
+  "Alloggio"
+ ],
+ "ტური": [
+  "Tour",
+  "Тур",
+  "Tour"
+ ],
+ "ვერ მოიძებნა. სცადე სხვა ქალაქი.": [
+  "No matches. Try another city.",
+  "Ничего не найдено. Попробуйте другой город.",
+  "Nessun risultato. Prova un’altra città."
+ ],
+ "ყველა ტური": [
+  "All tours",
+  "Все туры",
+  "Tutti i tour"
+ ],
+ "სად გსურს მოგზაურობა?": [
+  "Where to?",
+  "Куда поедем?",
+  "Dove vuoi andare?"
+ ],
+ "ქალაქი, რეგიონი ან ტური": [
+  "City, region or tour",
+  "Город, регион или тур",
+  "Città, regione o tour"
+ ],
+ "თარიღი": [
+  "Date",
+  "Дата",
+  "Data"
+ ],
+ "სასურველი თარიღი": [
+  "Preferred date",
+  "Желаемая дата",
+  "Data preferita"
+ ],
+ "აირჩიე თარიღი": [
+  "Select a date",
+  "Выберите дату",
+  "Scegli la data"
+ ],
+ "მგზავრები": [
+  "Travellers",
+  "Участники",
+  "Viaggiatori"
+ ],
+ "იტალიის ხედები": [
+  "Views of Italy",
+  "Виды Италии",
+  "Panorami italiani"
+ ],
+ "კარუსელი": [
+  "Slideshow",
+  "Слайд-шоу",
+  "Carosello"
+ ],
+ "შემდეგი ფოტო": [
+  "Next photo",
+  "Следующее фото",
+  "Foto successiva"
+ ],
+ "წინა ფოტო": [
+  "Previous photo",
+  "Предыдущее фото",
+  "Foto precedente"
+ ],
+ "შეჩერება": [
+  "Pause",
+  "Пауза",
+  "Pausa"
+ ],
+ "გაგრძელება": [
+  "Resume",
+  "Продолжить",
+  "Riprendi"
+ ],
+ "ქალაქები": [
+  "Cities",
+  "Города",
+  "Città"
+ ],
+ "ყველა სერვისი": [
+  "All services",
+  "Все услуги",
+  "Tutti i servizi"
+ ],
+ "ტურები და ექსკურსიები": [
+  "Tours and excursions",
+  "Туры и экскурсии",
+  "Tour ed escursioni"
+ ],
+ "ავიაბილეთები": [
+  "Flights",
+  "Авиабилеты",
+  "Voli"
+ ],
+ "ფრენები": [
+  "Flights",
+  "Рейсы",
+  "Voli"
+ ],
+ "სასტუმროები": [
+  "Hotels",
+  "Отели",
+  "Hotel"
+ ],
+ "სასტუმრო": [
+  "Hotel",
+  "Отели",
+  "Hotel"
+ ],
+ "ნომერი": [
+  "Room",
+  "Номер",
+  "Camera"
+ ],
+ "შენი თარიღით": [
+  "Flexible dates",
+  "Дата на выбор",
+  "Date flessibili"
+ ],
+ "ქართულად": [
+  "In Georgian",
+  "На грузинском",
+  "In georgiano"
+ ],
+ "წაიკითხე": [
+  "Read more",
+  "Читать",
+  "Leggi"
+ ],
+ "ადამიანზე": [
+  "per person",
+  "за человека",
+  "a persona"
+ ],
+ "ჯგუფზე": [
+  "per group",
+  "за группу",
+  "a gruppo"
+ ],
+ "ღამეზე": [
+  "per night",
+  "за ночь",
+  "a notte"
+ ],
+ "ფასი": [
+  "Price",
+  "Цена",
+  "Prezzo"
+ ],
+ "შეთანხმებით": [
+  "On request",
+  "По запросу",
+  "Su richiesta"
+ ],
+ "ყველას ნახვა": [
+  "View all",
+  "Смотреть все",
+  "Vedi tutti"
+ ],
+ "ყველა სტატია": [
+  "All articles",
+  "Все статьи",
+  "Tutti gli articoli"
+ ],
+ "რეგიონები": [
+  "Regions",
+  "Регионы",
+  "Regioni"
+ ],
+ "აღმოაჩინე იტალია": [
+  "Discover Italy",
+  "Откройте Италию",
+  "Scopri l’Italia"
+ ],
+ "ტოსკანის ვენახებიდან ამალფის სანაპირომდე": [
+  "From the vineyards of Tuscany to the Amalfi Coast",
+  "От виноградников Тосканы до Амальфитанского побережья",
+  "Dai vigneti della Toscana alla Costiera Amalfitana"
+ ],
+ "სასტუმროები და B&B": [
+  "Hotels and B&Bs",
+  "Отели и B&B",
+  "Hotel e B&B"
+ ],
+ "სად დავრჩეთ იტალიაში?": [
+  "Where to stay in Italy",
+  "Где остановиться в Италии?",
+  "Dove dormire in Italia?"
+ ],
+ "შეარჩიე უბანი. თავისუფალ ნომრებს და ფასს შენი თარიღებისთვის გადავამოწმებთ.": [
+  "Pick a neighbourhood and we’ll check rates and availability for your dates.",
+  "Выберите район, а мы проверим свободные номера и цены на ваши даты.",
+  "Scegli il quartiere e verificheremo disponibilità e prezzi per le tue date."
+ ],
+ "ყველა": [
+  "All",
+  "Все",
+  "Tutti"
+ ],
+ "ყველა ვარიანტი": [
+  "All options",
+  "Все варианты",
+  "Tutte le opzioni"
+ ],
+ "ქართულად იტალიაში": [
+  "Georgian-speaking hosts",
+  "Помощь на грузинском",
+  "Assistenza in georgiano"
+ ],
+ "მარშრუტის შერჩევიდან აეროპორტში შეხვედრამდე ქართულად დაგელაპარაკებით.": [
+  "We can help you in Georgian, from planning your route to meeting you at the airport.",
+  "Мы общаемся на грузинском и при выборе маршрута, и при встрече в аэропорту.",
+  "Ti assistiamo in georgiano, dalla scelta dell’itinerario all’accoglienza in aeroporto."
+ ],
+ "შენზე მორგებული ტური": [
+  "A tour tailored to you",
+  "Индивидуальный тур",
+  "Un tour su misura"
+ ],
+ "მოგვწერე, რამდენი დღე გაქვს და რომელი ქალაქების ნახვა გსურს.": [
+  "Tell us how many days you have and which cities you’d like to visit.",
+  "Расскажите, сколько у вас дней и какие города вы хотите увидеть.",
+  "Dicci quanti giorni hai e quali città vuoi visitare."
+ ],
+ "პირდაპირი კავშირი": [
+  "Talk to Gocha",
+  "Прямая связь",
+  "Contatto diretto"
+ ],
+ "გოჩასთან წინასწარ შეათანხმე ფასი, დრო და შეხვედრის ადგილი.": [
+  "Agree on the price, time and meeting point directly with Gocha.",
+  "Заранее согласуйте с Гочей цену, время и место встречи.",
+  "Concorda in anticipo prezzo, orario e punto d’incontro con Gocha."
+ ],
+ "ვერ იპოვე სასურველი ტური?": [
+  "Can’t find the right tour?",
+  "Не нашли подходящий тур?",
+  "Non trovi il tour giusto?"
+ ],
+ "მოგვწერე თარიღები და ერთად შევადგინოთ მარშრუტი.": [
+  "Send us your dates and we’ll plan the route together.",
+  "Напишите нам даты, и мы вместе составим маршрут.",
+  "Scrivici le date e prepariamo insieme il tuo itinerario."
+ ],
+ "რომი გოჩასთან ერთად": [
+  "Rome with Gocha",
+  "Рим с Гочей",
+  "Roma con Gocha"
+ ],
+ "გაიარე გოჩას ჩანაწერებში აღწერილი ქუჩები ქართულენოვან გიდთან ერთად.": [
+  "Explore the streets from Gocha’s stories with a Georgian-speaking guide.",
+  "Пройдите по улицам из рассказов Гочи с грузиноязычным гидом.",
+  "Percorri le strade dei racconti di Gocha con una guida di lingua georgiana."
+ ],
+ "მოგზაურობის იდეები": [
+  "Travel ideas",
+  "Идеи для путешествий",
+  "Idee di viaggio"
+ ],
+ "სასეირნო მარშრუტები და რჩევები იტალიიდან": [
+  "Walking routes and local tips from Italy",
+  "Пешие маршруты и советы из Италии",
+  "Passeggiate e consigli dall’Italia"
+ ],
+ "რამდენიმე ქალაქი ერთ ტურში": [
+  "Multi-city tours",
+  "Несколько городов за одну поездку",
+  "Più città in un solo viaggio"
+ ],
+ "მარშრუტები": [
+  "Itineraries",
+  "Маршруты",
+  "Itinerari"
+ ],
+ "აირჩიე მოგზაურობის ხანგრძლივობა და სასურველი გაჩერებები.": [
+  "Choose the length of your trip and where to stop along the way.",
+  "Выберите продолжительность поездки и места остановок.",
+  "Scegli la durata del viaggio e le tappe che ti interessano."
+ ],
+ "სად წავიდეთ?": [
+  "Where to go next?",
+  "Куда поехать?",
+  "Dove andiamo?"
+ ],
+ "ყველა მიმართულება": [
+  "All destinations",
+  "Все направления",
+  "Tutte le destinazioni"
+ ],
+ "უკან დაბრუნება": [
+  "Back",
+  "Назад",
+  "Indietro"
+ ],
+ "ყველა კატეგორია": [
+  "All categories",
+  "Все категории",
+  "Tutte le categorie"
+ ],
+ "რჩეულები ჯერ ცარიელია": [
+  "No favourites yet",
+  "В избранном пока пусто",
+  "Non hai ancora preferiti"
+ ],
+ "შედეგი ვერ მოიძებნა": [
+  "No results found",
+  "Ничего не найдено",
+  "Nessun risultato"
+ ],
+ "ტურის ან სტატიის შესანახად გულს დააჭირე.": [
+  "Tap the heart to save a tour or article.",
+  "Нажмите на сердечко, чтобы сохранить тур или статью.",
+  "Tocca il cuore per salvare un tour o un articolo."
+ ],
+ "შეცვალე ძიების პირობა ან ნახე ყველა მიმართულება.": [
+  "Change the filters or browse all destinations.",
+  "Измените фильтры или посмотрите все направления.",
+  "Modifica i filtri o esplora tutte le destinazioni."
+ ],
+ "ყველა შეთავაზება": [
+  "All offers",
+  "Все предложения",
+  "Tutte le proposte"
+ ],
+ "ტურები იტალიაში": [
+  "Tours in Italy",
+  "Туры по Италии",
+  "Tour in Italia"
+ ],
+ "ფოტოები საილუსტრაციოა. მოგვწერე ქალაქი და თარიღები ნომრის შესარჩევად.": [
+  "Photos are illustrative. Send us your city and dates to find a room.",
+  "Фотографии приведены для примера. Укажите город и даты, и мы подберём номер.",
+  "Le foto sono indicative. Inviaci città e date per trovare una camera."
+ ],
+ "ნომრის მოთხოვნა": [
+  "Request a room",
+  "Запросить номер",
+  "Richiedi una camera"
+ ],
+ "ქალაქი ან ტური": [
+  "City or tour",
+  "Город или тур",
+  "Città o tour"
+ ],
+ "კატეგორია": [
+  "Category",
+  "Категория",
+  "Categoria"
+ ],
+ "ქალაქი": [
+  "City",
+  "Город",
+  "Città"
+ ],
+ "ყველა ქალაქი": [
+  "All cities",
+  "Все города",
+  "Tutte le città"
+ ],
+ "რეგიონი": [
+  "Region",
+  "Регион",
+  "Regione"
+ ],
+ "ყველა რეგიონი": [
+  "All regions",
+  "Все регионы",
+  "Tutte le regioni"
+ ],
+ "ყველა ფასი": [
+  "Any price",
+  "Любая цена",
+  "Tutti i prezzi"
+ ],
+ "დალაგება": [
+  "Sort by",
+  "Сортировка",
+  "Ordina per"
+ ],
+ "პოპულარული": [
+  "Most popular",
+  "Популярные",
+  "Più popolari"
+ ],
+ "ფასი ზრდადობით": [
+  "Lowest price",
+  "Сначала дешевле",
+  "Prezzo crescente"
+ ],
+ "ფასი კლებადობით": [
+  "Highest price",
+  "Сначала дороже",
+  "Prezzo decrescente"
+ ],
+ "ანბანით": [
+  "Alphabetical",
+  "По алфавиту",
+  "Ordine alfabetico"
+ ],
+ "ფოტო": [
+  "Photo",
+  "Фото",
+  "Foto"
+ ],
+ "ყველა ფოტო": [
+  "All photos",
+  "Все фото",
+  "Tutte le foto"
+ ],
+ "დახურვა": [
+  "Close",
+  "Закрыть",
+  "Chiudi"
+ ],
+ "ფოტოგალერეა": [
+  "Photo gallery",
+  "Фотогалерея",
+  "Galleria fotografica"
+ ],
+ "ნომრები და სერვისები": [
+  "Rooms and services",
+  "Номера и услуги",
+  "Camere e servizi"
+ ],
+ "ტურის პროგრამა": [
+  "Itinerary",
+  "Программа тура",
+  "Programma del tour"
+ ],
+ "დღე": [
+  "Day",
+  "День",
+  "Giorno"
+ ],
+ "ფასში შედის": [
+  "Included",
+  "В стоимость входит",
+  "Incluso"
+ ],
+ "წინასწარ შევათანხმებთ": [
+  "We’ll agree in advance",
+  "Согласуем заранее",
+  "Da concordare in anticipo"
+ ],
+ "ნომრის ტიპი": [
+  "Room type",
+  "Тип номера",
+  "Tipo di camera"
+ ],
+ "სტუმრების რაოდენობა": [
+  "Number of guests",
+  "Количество гостей",
+  "Numero di ospiti"
+ ],
+ "შესვლის და გასვლის დრო": [
+  "Check-in and check-out times",
+  "Время заезда и выезда",
+  "Orari di check-in e check-out"
+ ],
+ "მარშრუტი და ხანგრძლივობა": [
+  "Itinerary and duration",
+  "Маршрут и длительность",
+  "Itinerario e durata"
+ ],
+ "შეხვედრის ადგილი": [
+  "Meeting point",
+  "Место встречи",
+  "Punto d’incontro"
+ ],
+ "ჯგუფის ზომა": [
+  "Group size",
+  "Размер группы",
+  "Dimensione del gruppo"
+ ],
+ "ფასში არ შედის": [
+  "Not included",
+  "В стоимость не входит",
+  "Non incluso"
+ ],
+ "დასაზუსტებელია": [
+  "To be confirmed",
+  "Нужно уточнить",
+  "Da confermare"
+ ],
+ "საუზმე": [
+  "Breakfast",
+  "Завтрак",
+  "Colazione"
+ ],
+ "ქალაქის გადასახადი": [
+  "City tax",
+  "Городской налог",
+  "Tassa di soggiorno"
+ ],
+ "გაუქმების პირობები": [
+  "Cancellation policy",
+  "Условия отмены",
+  "Condizioni di cancellazione"
+ ],
+ "შესასვლელი ბილეთები": [
+  "Admission tickets",
+  "Входные билеты",
+  "Biglietti d’ingresso"
+ ],
+ "ტრანსპორტის საფასური": [
+  "Transport costs",
+  "Транспортные расходы",
+  "Costi di trasporto"
+ ],
+ "კვება": [
+  "Meals",
+  "Питание",
+  "Pasti"
+ ],
+ "შემცირება": [
+  "Decrease",
+  "Уменьшить",
+  "Diminuisci"
+ ],
+ "დამატება": [
+  "Increase",
+  "Увеличить",
+  "Aumenta"
+ ],
+ "შესვლის თარიღი": [
+  "Check-in date",
+  "Дата заезда",
+  "Data di arrivo"
+ ],
+ "სტუმრები": [
+  "Guests",
+  "Гости",
+  "Ospiti"
+ ],
+ "ღამე": [
+  "Nights",
+  "Ночей",
+  "Notti"
+ ],
+ "ჯამი": [
+  "Total",
+  "Итого",
+  "Totale"
+ ],
+ "ღირებულება": [
+  "Price",
+  "Стоимость",
+  "Prezzo"
+ ],
+ "ფასი შეთანხმებით": [
+  "Price on request",
+  "Цена по запросу",
+  "Prezzo su richiesta"
+ ],
+ "თარიღსა და საბოლოო ფასს გოჩა დაგიდასტურებს.": [
+  "Gocha will confirm your date and the final price.",
+  "Гоча подтвердит дату и окончательную стоимость.",
+  "Gocha confermerà la data e il prezzo finale."
+ ],
+ "ფოტოები საილუსტრაციოა. კონკრეტულ ნომერს თარიღისა და ბიუჯეტის მიხედვით შეგირჩევთ.": [
+  "Photos are illustrative. We’ll find a room for your dates and budget.",
+  "Фотографии приведены для примера. Мы подберём номер на ваши даты с учётом бюджета.",
+  "Le foto sono indicative. Sceglieremo una camera in base alle tue date e al tuo budget."
+ ],
+ "გაზიარება": [
+  "Share",
+  "Поделиться",
+  "Condividi"
+ ],
+ "აღწერა": [
+  "Overview",
+  "Описание",
+  "Descrizione"
+ ],
+ "გოჩას პოსტი Facebook-ზე": [
+  "Gocha’s Facebook post",
+  "Публикация Гочи в Facebook",
+  "Post di Gocha su Facebook"
+ ],
+ "სხვა ჩანაწერები": [
+  "More stories",
+  "Другие статьи",
+  "Altri articoli"
+ ],
+ "მსგავსი შეთავაზებები": [
+  "Similar offers",
+  "Похожие предложения",
+  "Proposte simili"
+ ],
+ "რჩეული მარშრუტები": [
+  "Saved itineraries",
+  "Избранные маршруты",
+  "Itinerari preferiti"
+ ],
+ "დახვედრის ადგილი": [
+  "Pick-up point",
+  "Место встречи",
+  "Punto di partenza"
+ ],
+ "საიდან": [
+  "From",
+  "Откуда",
+  "Da"
+ ],
+ "მისამართი": [
+  "Drop-off address",
+  "Адрес назначения",
+  "Indirizzo di arrivo"
+ ],
+ "სად": [
+  "To",
+  "Куда",
+  "A"
+ ],
+ "მაგ. რომი": [
+  "e.g. Rome",
+  "Например, Рим",
+  "Es. Roma"
+ ],
+ "რეისის ნომერი": [
+  "Flight number",
+  "Номер рейса",
+  "Numero del volo"
+ ],
+ "დრო": [
+  "Time",
+  "Время",
+  "Ora"
+ ],
+ "დაბრუნება (სურვილისამებრ)": [
+  "Return date (optional)",
+  "Обратно (необязательно)",
+  "Ritorno (facoltativo)"
+ ],
+ "დამატებითი სურვილები": [
+  "Special requests",
+  "Пожелания",
+  "Richieste particolari"
+ ],
+ "ნომრის ტიპი, ბიუჯეტი": [
+  "Room type, budget",
+  "Тип номера, бюджет",
+  "Tipo di camera e budget"
+ ],
+ "ბარგი, ბავშვის სავარძელი": [
+  "Luggage, child seat",
+  "Багаж, детское кресло",
+  "Bagagli, seggiolino"
+ ],
+ "რა გაინტერესებს?": [
+  "What would you like to know?",
+  "Что вас интересует?",
+  "Cosa vorresti sapere?"
+ ],
+ "შეტყობინების მომზადება": [
+  "Prepare message",
+  "Подготовить сообщение",
+  "Prepara il messaggio"
+ ],
+ "რეისი": [
+  "Flight",
+  "Рейс",
+  "Volo"
+ ],
+ "დაბრუნება": [
+  "Return",
+  "Возвращение",
+  "Ritorno"
+ ],
+ "სურვილები": [
+  "Requests",
+  "Пожелания",
+  "Richieste"
+ ],
+ "სასტუმროს შერჩევა": [
+  "finding a hotel",
+  "подбор отеля",
+  "la scelta di un hotel"
+ ],
+ "მოგზაურობა იტალიაში": [
+  "a trip to Italy",
+  "поездка в Италию",
+  "un viaggio in Italia"
+ ],
+ "გამარჯობა! მაინტერესებს": [
+  "Hello! I’m interested in",
+  "Здравствуйте! Меня интересует",
+  "Buongiorno! Mi interessa"
+ ],
+ "გთხოვთ, დამიდასტუროთ ფასი და ხელმისაწვდომობა.": [
+  "Please confirm the price and availability.",
+  "Подтвердите, пожалуйста, цену и наличие мест.",
+  "Potete confermarmi il prezzo e la disponibilità?"
+ ],
+ "შეტყობინება მზადაა": [
+  "Your message is ready",
+  "Сообщение готово",
+  "Messaggio pronto"
+ ],
+ "შეტყობინება": [
+  "Message",
+  "Сообщение",
+  "Messaggio"
+ ],
+ "შეცვლა": [
+  "Edit",
+  "Изменить",
+  "Modifica"
+ ],
+ "კოპირება": [
+  "Copy",
+  "Копировать",
+  "Copia"
+ ],
+ "მიმართულებები იტალიაში": [
+  "Destinations in Italy",
+  "Куда поехать в Италии",
+  "Destinazioni in Italia"
+ ],
+ "მონიშნული ადგილები ერთ მარშრუტში გააერთიანე.": [
+  "Combine your saved places into one itinerary.",
+  "Объедините избранные места в один маршрут.",
+  "Riunisci i luoghi preferiti in un solo itinerario."
+ ],
+ "ერთად მოთხოვნა": [
+  "Request together",
+  "Общий запрос",
+  "Richiedi insieme"
+ ],
+ "გვერდი ვერ მოიძებნა": [
+  "Page not found",
+  "Страница не найдена",
+  "Pagina non trovata"
+ ],
+ "მთავარზე დაბრუნება": [
+  "Back to home",
+  "На главную",
+  "Torna alla home"
+ ],
+ "იტალია": [
+  "Italy",
+  "Италия",
+  "Italia"
+ ],
+ "დაკოპირდა": [
+  "Copied",
+  "Скопировано",
+  "Copiato"
+ ],
+ "მონიშნე ტექსტი": [
+  "Select the text",
+  "Выделите текст",
+  "Seleziona il testo"
+ ],
+ "კოპირება ვერ მოხერხდა": [
+  "Couldn’t copy",
+  "Не удалось скопировать",
+  "Copia non riuscita"
+ ],
+ "გაზიარება ვერ მოხერხდა": [
+  "Couldn’t share",
+  "Не удалось поделиться",
+  "Condivisione non riuscita"
+ ],
+ "გთხოვთ, მომწეროთ დეტალები.": [
+  "Please send me the details.",
+  "Пришлите, пожалуйста, подробности.",
+  "Potete inviarmi i dettagli?"
+ ],
+ "მგზავრების რაოდენობა": [
+  "Number of travellers",
+  "Количество участников",
+  "Numero di viaggiatori"
+ ],
+ "პოპულარული ტურები": [
+  "Popular tours",
+  "Популярные туры",
+  "Tour popolari"
+ ],
+ "ქალაქები შაბათ-კვირისთვის": [
+  "Weekend breaks",
+  "Города на выходные",
+  "Weekend in città"
+ ],
+ "ზღვა და ტბები": [
+  "Coasts and lakes",
+  "Море и озёра",
+  "Mare e laghi"
+ ],
+ "ექსკურსიები რომში": [
+  "Rome excursions",
+  "Экскурсии по Риму",
+  "Escursioni a Roma"
+ ],
+ "რამდენიმედღიანი ტურები": [
+  "Multi-day tours",
+  "Многодневные туры",
+  "Tour di più giorni"
+ ],
+ "იტალიის ტურები ქართულად": [
+  "Italy tours in Georgian",
+  "Туры по Италии на грузинском",
+  "Tour in Italia in georgiano"
+ ]
+}

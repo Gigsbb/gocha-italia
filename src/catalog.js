@@ -1,3 +1,4 @@
+import {translator} from './locales.js';
 import {enrich,photoLibrary} from './italy.js';
 export const photos = [
  ['amalfi','პოზიტანო, იტალია'],['roma','რომი, იტალია'],['it1','ვატიკანი, რომი'],
@@ -67,7 +68,12 @@ export function swipeStep(dx,dy,width){
 export function slideIndex(index,step,count){
  return (index+step+count)%count;
 }
-export function chatLink(number,subject,date='',people=''){
+export function chatLink(number,subject,date='',people='',lang='ka'){
+ if(lang!=='ka'){
+  const T=translator(lang);
+  const lines=[T('გამარჯობა! მაინტერესებს')+' '+(subject||T('მოგზაურობა იტალიაში'))+'.',date?T('სასურველი თარიღი')+' — '+date:'',people?T('მგზავრების რაოდენობა')+' — '+people:'',T('გთხოვთ, მომწეროთ დეტალები.')];
+  return 'https://wa.me/'+number.slice(1)+'?text='+encodeURIComponent(lines.filter(Boolean).join('\n'));
+ }
  const lines=['გამარჯობა! '+(subject?'მაინტერესებს '+subject+'.':'მსურს იტალიაში მოგზაურობის დაგეგმვა.'),date?'სასურველი თარიღი — '+date:'',people?'მგზავრების რაოდენობა — '+people:'','გთხოვთ, მომწეროთ დეტალები.'];
  return 'https://wa.me/'+number.slice(1)+'?text='+encodeURIComponent(lines.filter(Boolean).join('\n'));
 }

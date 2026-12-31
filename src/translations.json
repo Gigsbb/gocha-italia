@@ -1,0 +1,912 @@
+{
+ "settings.about": [
+  "We’re based in Rome and help you plan your trip around Italy in Georgian. We can meet you at the airport, find a hotel and plan excursions with you.\n\nTell us how long you’ll be here and what you’d like to see. We’ll agree on your route, meeting point and costs in advance.",
+  "Мы живём в Риме и помогаем спланировать путешествие по Италии на грузинском языке. Можем встретить вас в аэропорту, подобрать отель и вместе составить программу экскурсий.\n\nНапишите, на сколько дней вы приезжаете и что хотите увидеть. Маршрут, место встречи и расходы согласуем заранее.",
+  "Siamo a Roma e ti aiutiamo a organizzare il viaggio in Italia in lingua georgiana. Possiamo accoglierti in aeroporto, trovare un hotel e pianificare insieme le escursioni.\n\nDicci quanti giorni hai a disposizione e cosa vorresti vedere. Concordiamo in anticipo l’itinerario, il punto d’incontro e i costi."
+ ],
+ "services.tours.body": [
+  "Pick a city and plan your route in Georgian.",
+  "Выберите город и спланируйте маршрут на грузинском языке.",
+  "Scegli una città e pianifica l’itinerario in georgiano."
+ ],
+ "services.plane.body": [
+  "We’ll help you find a flight for your dates and destination.",
+  "Поможем подобрать рейс на нужную дату по вашему направлению.",
+  "Ti aiutiamo a trovare un volo per la tua destinazione nelle date che preferisci."
+ ],
+ "services.car.body": [
+  "We’ll meet you at the airport and take you to your address.",
+  "Встретим в аэропорту и отвезём по нужному адресу.",
+  "Ti accogliamo in aeroporto e ti accompagniamo all’indirizzo indicato."
+ ],
+ "services.hotel.body": [
+  "We’ll find a hotel or a family-run B&B for you.",
+  "Подберём отель или семейный гостевой дом с завтраком.",
+  "Ti aiutiamo a scegliere un hotel o un B&B a conduzione familiare."
+ ],
+ "faq.reserve.title": [
+  "How do I request a tour?",
+  "Как оставить заявку на тур?",
+  "Come richiedo un tour?"
+ ],
+ "faq.reserve.body": [
+  "Choose “Request a tour” on the tour page. Enter your date and group size, then send your message in WhatsApp. We’ll confirm the details with you directly.",
+  "На странице тура нажмите «Запросить тур». Укажите дату и количество участников, затем отправьте сообщение в WhatsApp. Детали обсудим лично.",
+  "Scegli «Richiedi un tour» nella pagina del tour, indica la data e il numero di partecipanti e invia il messaggio su WhatsApp. Concorderemo insieme i dettagli."
+ ],
+ "faq.price.title": [
+  "How can I find out the total price?",
+  "Как узнать полную стоимость тура?",
+  "Come posso conoscere il costo totale?"
+ ],
+ "faq.price.body": [
+  "Send us your itinerary, dates and number of travellers. We’ll clarify the cost of transport, guide services and admission tickets in advance.",
+  "Пришлите маршрут, даты и число участников. Заранее уточним стоимость транспорта, услуг гида и входных билетов.",
+  "Inviaci itinerario, date e numero di partecipanti. Verificheremo in anticipo i costi di trasporto, guida e biglietti d’ingresso."
+ ],
+ "faq.transfer.title": [
+  "Can I book just a transfer?",
+  "Можно заказать только трансфер?",
+  "Posso prenotare solo un transfer?"
+ ],
+ "faq.transfer.body": [
+  "Yes. Send the airport, flight number, arrival time, destination address, number of passengers and luggage details.",
+  "Да. Укажите аэропорт, номер рейса, время прилёта, адрес назначения, число пассажиров и количество багажа.",
+  "Sì. Indicaci aeroporto, numero del volo, ora di arrivo, indirizzo di destinazione, numero di passeggeri e bagagli."
+ ],
+ "faq.combine.title": [
+  "Can I combine several cities in one trip?",
+  "Можно объединить несколько городов в одной поездке?",
+  "Posso visitare più città in un solo viaggio?"
+ ],
+ "faq.combine.body": [
+  "Tap the heart on the tours you like. Send the list in one message from Favourites and we’ll plan the route together.",
+  "Отметьте понравившиеся туры сердечком. Отправьте список из раздела «Избранное» одним сообщением, и мы вместе составим маршрут.",
+  "Tocca il cuore sui tour che ti interessano. Dai Preferiti puoi inviare l’elenco in un solo messaggio e costruiremo insieme l’itinerario."
+ ],
+ "tours.rome.title": [
+  "Rome and Trastevere",
+  "Рим и Трастевере",
+  "Roma e Trastevere"
+ ],
+ "tours.rome.overview": [
+  "Follow ancient streets past Roman temples and end the day across the Tiber in Trastevere.",
+  "Пройдите по улицам древнего Рима и завершите день за Тибром в районе Трастевере.",
+  "Passeggia tra le strade e i templi di Roma antica e concludi la giornata a Trastevere, oltre il Tevere."
+ ],
+ "tours.rome.body": [
+  "Colosseum\nWalk around the Colosseum in the morning and follow the Roman Forum towards the Capitoline Hill.\n\nPantheon\nTake the side streets to the Pantheon. Stop for coffee near Piazza Navona.\n\nTrastevere\nCross the Tiber at sunset and try cacio e pepe in a neighbourhood trattoria.",
+  "Колизей\nУтром обойдите Колизей и пройдите вдоль Римского форума к Капитолию.\n\nПантеон\nПо узким улочкам дойдите до Пантеона. Отдохните в кафе у площади Навона.\n\nТрастевере\nНа закате перейдите Тибр и попробуйте пасту качо-э-пепе в местной траттории.",
+  "Colosseo\nAl mattino fai il giro del Colosseo e costeggia il Foro Romano verso il Campidoglio.\n\nPantheon\nSegui i vicoli fino al Pantheon e fai una pausa in un caffè vicino a piazza Navona.\n\nTrastevere\nAttraversa il Tevere al tramonto e assaggia la cacio e pepe in una trattoria del quartiere."
+ ],
+ "tours.venice.title": [
+  "The canals of Venice",
+  "Каналы Венеции",
+  "I canali di Venezia"
+ ],
+ "tours.venice.overview": [
+  "Follow the Grand Canal from Rialto to St Mark’s, then spend the evening on the quiet waterfront in Dorsoduro.",
+  "Пройдите от Риальто до Сан-Марко, а вечер проведите на тихой набережной Дорсодуро.",
+  "Segui il Canal Grande da Rialto a San Marco e trascorri la serata sulle tranquille fondamenta di Dorsoduro."
+ ],
+ "tours.venice.body": [
+  "Rialto Bridge\nWatch the morning boat traffic from the bridge, then take the narrow streets towards St Mark’s.\n\nSt Mark’s Square\nTake time to see the golden mosaics of the basilica and the arches of the Doge’s Palace.\n\nDorsoduro\nCross the Accademia Bridge. Sit on the Zattere waterfront and look across to Giudecca.",
+  "Мост Риальто\nПонаблюдайте за лодками на Большом канале и сверните в переулки по пути к Сан-Марко.\n\nПлощадь Сан-Марко\nРассмотрите золотые мозаики собора и арки Дворца дожей.\n\nДорсодуро\nПерейдите мост Академии и отдохните на набережной Дзаттере с видом на Джудекку.",
+  "Ponte di Rialto\nOsserva le barche al mattino, poi imbocca le calli verso San Marco.\n\nPiazza San Marco\nAmmira i mosaici dorati della basilica e gli archi di Palazzo Ducale.\n\nDorsoduro\nAttraversa il ponte dell’Accademia e fermati alle Zattere con vista sulla Giudecca."
+ ],
+ "tours.florence.title": [
+  "Historic Florence",
+  "Старая Флоренция",
+  "Firenze storica"
+ ],
+ "tours.florence.overview": [
+  "Walk through central Florence to the Duomo, the old bridge and both banks of the Arno.",
+  "Пешая прогулка по центру Флоренции, от Дуомо до старого моста и берегов Арно.",
+  "Un percorso a piedi nel centro di Firenze, dal Duomo al Ponte Vecchio e alle due rive dell’Arno."
+ ],
+ "tours.florence.body": [
+  "Piazza del Duomo\nArrive early to see the marble façade, the baptistery doors and Giotto’s bell tower.\n\nPonte Vecchio\nFrom Piazza della Signoria walk down to the Arno. Look out for river views between the jewellers’ shops.\n\nPiazzale Michelangelo\nClimb up before sunset for a view over the roofs, bridges and Brunelleschi’s dome.",
+  "Соборная площадь\nПриходите пораньше, чтобы рассмотреть мраморный фасад собора, двери баптистерия и колокольню Джотто.\n\nПонте-Веккьо\nОт площади Синьории спуститесь к Арно. Между ювелирными лавками на мосту видна река.\n\nПлощадь Микеланджело\nПоднимитесь до заката, чтобы увидеть крыши, мосты и купол Брунеллески.",
+  "Piazza del Duomo\nArriva presto per ammirare la facciata in marmo, le porte del battistero e il campanile di Giotto.\n\nPonte Vecchio\nDa piazza della Signoria scendi verso l’Arno e cerca gli scorci sul fiume tra le botteghe degli orafi.\n\nPiazzale Michelangelo\nSali prima del tramonto per vedere i tetti, i ponti e la cupola del Brunelleschi."
+ ],
+ "tours.como.title": [
+  "Lake Como and Bellagio",
+  "Озеро Комо и Белладжо",
+  "Lago di Como e Bellagio"
+ ],
+ "tours.como.overview": [
+  "Take the ferry from Varenna to Bellagio, leaving time for lakeside walks and gardens.",
+  "Переправа на пароме из Варенны в Белладжо с прогулками по берегу и садам.",
+  "Da Varenna a Bellagio in traghetto, con tempo per il lungolago e i giardini."
+ ],
+ "tours.como.body": [
+  "Varenna\nFollow the lakeside walkway from the harbour and stop for coffee in the old town.\n\nBellagio\nArrive by ferry and climb the stone steps to small shops and cafés.\n\nVilla Melzi\nWalk through the gardens in season. Check the last ferry back, especially outside summer.",
+  "Варенна\nОт пристани пройдите по дорожке над водой и выпейте кофе в старом городе.\n\nБелладжо\nОт парома поднимитесь по каменным ступеням к лавкам и кафе.\n\nВилла Мельци\nВ сезон прогуляйтесь по садам. Уточните время последнего обратного парома, особенно в межсезонье.",
+  "Varenna\nDal porto segui la passerella sull’acqua e fermati per un caffè nel borgo.\n\nBellagio\nArriva in traghetto e sali le scalinate di pietra tra negozietti e caffè.\n\nVilla Melzi\nVisita i giardini nel periodo di apertura e controlla l’ultimo traghetto di ritorno, soprattutto fuori stagione."
+ ],
+ "tours.positano.title": [
+  "The coast of Positano",
+  "Побережье Позитано",
+  "La costa di Positano"
+ ],
+ "tours.positano.overview": [
+  "Descend through Positano’s terraces to the main beach and the path to Fornillo.",
+  "Спуститесь с верхних улиц Позитано через террасы к главному пляжу и тропе Форнилло.",
+  "Scendi dalle vie alte di Positano tra le terrazze fino alla spiaggia principale e al sentiero per Fornillo."
+ ],
+ "tours.positano.body": [
+  "Via Cristoforo Colombo\nStart with a view of the colourful houses cascading towards the sea.\n\nSpiaggia Grande\nPass Santa Maria Assunta on the way to the beach and try fresh fish near the harbour.\n\nFornillo\nTake the cliffside path from the harbour and spend the late afternoon on Fornillo beach.",
+  "Виа Кристофоро Коломбо\nНачните утро с вида на разноцветные дома, спускающиеся к морю.\n\nСпьяджа Гранде\nМимо церкви Санта-Мария-Ассунта спуститесь на пляж. На обед попробуйте свежую рыбу в порту.\n\nФорнилло\nПройдите по тропе вдоль скалы и завершите день на небольшом пляже Форнилло.",
+  "Via Cristoforo Colombo\nInizia la mattina con la vista sulle case colorate che scendono verso il mare.\n\nSpiaggia Grande\nPassa dalla chiesa di Santa Maria Assunta e raggiungi la spiaggia. Prova il pesce fresco vicino al porto.\n\nFornillo\nSegui il sentiero lungo la scogliera e trascorri il pomeriggio sulla spiaggia di Fornillo."
+ ],
+ "tours.milan.title": [
+  "Milan and Brera",
+  "Милан и Брера",
+  "Milano e Brera"
+ ],
+ "tours.milan.overview": [
+  "Walk from Milan’s main square to Brera, taking in the carved cathedral and glass-roofed arcade.",
+  "Пройдите от главной площади Милана до Бреры, рассматривая резной фасад собора и стеклянные своды галереи.",
+  "Da piazza del Duomo alle vie di Brera, tra i dettagli scolpiti del Duomo e le volte della Galleria."
+ ],
+ "tours.milan.body": [
+  "Piazza del Duomo\nStudy the marble façade and book ahead if you want to visit the rooftop terraces.\n\nGalleria Vittorio Emanuele II\nWalk under the glass vaults towards Piazza della Scala.\n\nBrera\nExplore the narrow streets. Leave time for the Pinacoteca if you enjoy painting.",
+  "Соборная площадь\nОсмотрите мраморный фасад Дуомо. Билет на террасы лучше купить заранее.\n\nГалерея Виктора Эммануила II\nПод стеклянными сводами пройдите к площади Ла Скала.\n\nБрера\nПогуляйте по узким улицам. Если любите живопись, оставьте время для пинакотеки.",
+  "Piazza del Duomo\nOsserva la facciata di marmo e prenota in anticipo la salita alle terrazze.\n\nGalleria Vittorio Emanuele II\nPassa sotto le volte in vetro fino a piazza della Scala.\n\nBrera\nConcludi la giornata nei vicoli del quartiere. Se ami la pittura, dedica del tempo alla Pinacoteca."
+ ],
+ "tours.pisa.title": [
+  "Pisa and the banks of the Arno",
+  "Пиза и набережные Арно",
+  "Pisa e i lungarni"
+ ],
+ "tours.pisa.overview": [
+  "Beyond the Leaning Tower, discover the university quarter and the colourful houses along the river.",
+  "Кроме Пизанской башни, увидите университетский квартал и цветные дома вдоль реки.",
+  "Oltre alla Torre, scopri il quartiere universitario e le case colorate lungo il fiume."
+ ],
+ "tours.pisa.body": [
+  "Piazza dei Miracoli\nSee the cathedral and baptistery alongside the tower. Book your climb ahead.\n\nPiazza dei Cavalieri\nLook closely at the decorated façade of Palazzo della Carovana.\n\nThe Arno\nFollow Borgo Stretto to the river and take in the view from Ponte di Mezzo.",
+  "Площадь Чудес\nОсмотрите собор и баптистерий. Забронируйте подъём на башню заранее.\n\nПлощадь Рыцарей\nРассмотрите украшенный фасад Палаццо делла Карована.\n\nНабережная Арно\nПройдите по Борго-Стретто к реке и полюбуйтесь городом с моста Понте-ди-Меццо.",
+  "Piazza dei Miracoli\nVisita la cattedrale e il battistero. Prenota in anticipo la salita sulla Torre.\n\nPiazza dei Cavalieri\nOsserva la facciata decorata del Palazzo della Carovana.\n\nLungarni\nPercorri Borgo Stretto fino al fiume e ammira la città dal Ponte di Mezzo."
+ ],
+ "tours.tuscany.title": [
+  "The hills of Tuscany",
+  "Холмы Тосканы",
+  "Le colline toscane"
+ ],
+ "tours.tuscany.overview": [
+  "Two days from Siena’s squares to the towers of San Gimignano and the vineyards of Chianti.",
+  "Два дня от площадей Сиены до башен Сан-Джиминьяно и виноградников Кьянти.",
+  "Due giorni tra le piazze di Siena, le torri di San Gimignano e i vigneti del Chianti."
+ ],
+ "tours.tuscany.body": [
+  "Siena\nStart in Piazza del Campo and walk through the narrow streets to the cathedral.\n\nSan Gimignano\nOn the second day, explore the medieval towers and look out over the vines from a terrace.\n\nChianti\nStop among the hills before returning. Arrange visits to local farms in advance.",
+  "Сиена\nНачните с площади Пьяцца-дель-Кампо и по переулкам дойдите до собора.\n\nСан-Джиминьяно\nНа второй день прогуляйтесь между средневековыми башнями и посмотрите на виноградники с террасы.\n\nКьянти\nПеред возвращением остановитесь среди холмов. О визите на ферму договоритесь заранее.",
+  "Siena\nParti da piazza del Campo e percorri le stradine fino al Duomo.\n\nSan Gimignano\nIl secondo giorno passeggia tra le torri medievali e ammira i vigneti da una terrazza.\n\nChianti\nFermati tra le colline prima del rientro. Concorda in anticipo le visite alle aziende agricole."
+ ],
+ "tours.plan-0.title": [
+  "Naples and views of Vesuvius",
+  "Неаполь и вид на Везувий",
+  "Napoli e il panorama sul Vesuvio"
+ ],
+ "tours.plan-0.body": [
+  "Spaccanapoli\nExplore the narrow streets of the old centre, the cloister of Santa Chiara and the workshops of San Gregorio Armeno.\n\nSanta Lucia\nWalk from Piazza del Plebiscito to the sea for a view of Vesuvius near Castel dell’Ovo.",
+  "Спакканаполи\nПройдите по узким улочкам центра, загляните во двор монастыря Санта-Кьяра и в мастерские Сан-Грегорио-Армено.\n\nСанта-Лючия\nСпуститесь от площади Плебишито к морю. У замка Кастель-дель-Ово открывается вид на Везувий.",
+  "Spaccanapoli\nPercorri i vicoli del centro, visita il chiostro di Santa Chiara e le botteghe di San Gregorio Armeno.\n\nSanta Lucia\nDa piazza del Plebiscito scendi al mare e ammira il Vesuvio dal lungomare vicino a Castel dell’Ovo."
+ ],
+ "tours.plan-1.title": [
+  "A weekend in Verona",
+  "Выходные в Вероне",
+  "Weekend a Verona"
+ ],
+ "tours.plan-1.body": [
+  "Arena and old town\nWalk around the amphitheatre in Piazza Bra and take Via Mazzini to the market stalls in Piazza delle Erbe.\n\nAlong the Adige\nCross Ponte Pietra and look over the red roofs from the terrace of Castel San Pietro.",
+  "Арена и старый город\nОбойдите амфитеатр на площади Бра и по улице Мадзини пройдите к рынку на площади Эрбе.\n\nБерега Адидже\nПерейдите мост Понте-Пьетра и посмотрите на красные крыши с террасы Кастель-Сан-Пьетро.",
+  "Arena e centro storico\nFai il giro dell’anfiteatro in piazza Bra e segui via Mazzini fino al mercato di piazza delle Erbe.\n\nLungo l’Adige\nAttraversa Ponte Pietra e ammira i tetti rossi dalla terrazza di Castel San Pietro."
+ ],
+ "tours.plan-2.title": [
+  "Bologna’s porticoes and markets",
+  "Портики и рынки Болоньи",
+  "Portici e mercati di Bologna"
+ ],
+ "tours.plan-2.body": [
+  "Piazza Maggiore\nWalk from San Petronio to the shops of the Quadrilatero and try local tagliatelle at lunch.\n\nUniversity quarter\nFollow the porticoes on Via Zamboni. In the Archiginnasio courtyard, look for the coats of arms of former students.",
+  "Пьяцца Маджоре\nОт базилики Сан-Петронио дойдите до лавок Квадрилатеро. На обед попробуйте местные тальятелле.\n\nУниверситетский квартал\nПройдите под портиками улицы Дзамбони. Во дворе Архигимназии рассмотрите гербы бывших студентов.",
+  "Piazza Maggiore\nDa San Petronio raggiungi le botteghe del Quadrilatero e prova le tagliatelle a pranzo.\n\nQuartiere universitario\nSegui i portici di via Zamboni. Nel cortile dell’Archiginnasio cerca gli stemmi degli antichi studenti."
+ ],
+ "tours.plan-3.title": [
+  "Florence for art lovers",
+  "Флоренция для ценителей искусства",
+  "Firenze per chi ama l’arte"
+ ],
+ "tours.plan-3.body": [
+  "Uffizi\nPlan a morning visit to the gallery, then explore the sculptures of Piazza della Signoria.\n\nOltrarno\nCross Ponte Vecchio, pass Palazzo Pitti and explore the workshops around Piazza Santo Spirito.",
+  "Уффици\nПосетите галерею утром, а затем осмотрите скульптуры на площади Синьории.\n\nОльтрарно\nПерейдите Понте-Веккьо, пройдите мимо дворца Питти и загляните в мастерские у площади Санто-Спирито.",
+  "Uffizi\nVisita la galleria al mattino e poi soffermati sulle sculture di piazza della Signoria.\n\nOltrarno\nAttraversa Ponte Vecchio, passa davanti a Palazzo Pitti ed esplora le botteghe intorno a piazza Santo Spirito."
+ ],
+ "tours.plan-4.title": [
+  "The colourful villages of Cinque Terre",
+  "Яркие деревни Чинкве-Терре",
+  "I borghi colorati delle Cinque Terre"
+ ],
+ "tours.plan-4.body": [
+  "Riomaggiore and Manarola\nTake the train from La Spezia to Riomaggiore, explore the harbour and continue to Manarola for the evening.\n\nVernazza and Monterosso\nStart by the bay in Vernazza. Walk to Monterosso if the trail is open and the weather allows, or take the train.",
+  "Риомаджоре и Манарола\nИз Специи на поезде доберитесь до Риомаджоре, осмотрите гавань и проведите вечер в Манароле.\n\nВернацца и Монтероссо\nНачните утро в бухте Вернаццы. В хорошую погоду пройдите до Монтероссо пешком, если тропа открыта, или сядьте на поезд.",
+  "Riomaggiore e Manarola\nPrendi il treno da La Spezia a Riomaggiore, visita il porticciolo e prosegui verso Manarola per la sera.\n\nVernazza e Monterosso\nInizia la mattina nella baia di Vernazza. Se il meteo e l’apertura del sentiero lo consentono, raggiungi Monterosso a piedi, altrimenti in treno."
+ ],
+ "tours.plan-5.title": [
+  "Varenna and lakeside gardens",
+  "Варенна и сады у озера",
+  "Varenna e i giardini sul lago"
+ ],
+ "tours.plan-5.body": [
+  "Varenna waterfront\nHead down from the station to the lake. Follow the red railing to the old fishing harbour.\n\nVilla Monastero\nTake the lakeside path from the centre and explore the garden terraces when open.",
+  "Набережная Варенны\nОт станции спуститесь к озеру и идите по дорожке с красными перилами к старой рыбацкой гавани.\n\nВилла Монастеро\nПройдите вдоль берега от центра посёлка и осмотрите террасы сада, если он открыт.",
+  "Lungolago di Varenna\nDalla stazione scendi verso il lago e segui la passerella dalla ringhiera rossa fino al porto dei pescatori.\n\nVilla Monastero\nPasseggia lungo il lago dal centro del borgo e visita le terrazze del giardino se aperto."
+ ],
+ "tours.plan-6.title": [
+  "Venice by vaporetto",
+  "Венеция на вапоретто",
+  "Venezia in vaporetto"
+ ],
+ "tours.plan-6.body": [
+  "Grand Canal\nBoard the water bus near Santa Lucia and admire the palaces from the water on the way to Rialto.\n\nSalute\nLook towards St Mark’s from the basilica steps, then follow the Zattere waterfront along the Giudecca Canal.",
+  "Большой канал\nСядьте на вапоретто у вокзала Санта-Лючия и полюбуйтесь фасадами дворцов по пути к Риальто.\n\nСалюте\nПосмотрите на Сан-Марко со ступеней базилики, затем прогуляйтесь по набережной Дзаттере вдоль канала Джудекка.",
+  "Canal Grande\nSali sul vaporetto vicino a Santa Lucia e guarda le facciate dei palazzi dall’acqua fino a Rialto.\n\nSalute\nGuarda verso San Marco dalla scalinata della basilica e prosegui sulle Zattere lungo il canale della Giudecca."
+ ],
+ "tours.plan-7.title": [
+  "A day by the sea in Positano",
+  "День у моря в Позитано",
+  "Una giornata al mare a Positano"
+ ],
+ "tours.plan-7.body": [
+  "Positano harbour\nFollow the path to Fornillo and spend the morning on its small pebble beach.\n\nFrom the water\nWalk back along the shore. If the sea is calm, we can arrange a boat trip.",
+  "Порт Позитано\nПройдите по тропе к Форнилло и проведите утро на небольшом галечном пляже.\n\nВид с моря\nВернитесь вдоль берега. В тихую погоду можно запланировать прогулку на лодке.",
+  "Porto di Positano\nSegui il sentiero verso Fornillo e trascorri la mattina sulla piccola spiaggia di ciottoli.\n\nLa costa dal mare\nTorna lungo la costa. Se il mare è calmo possiamo organizzare un giro in barca."
+ ],
+ "tours.plan-8.title": [
+  "The secret door on the Aventine",
+  "Тайная дверь Авентина",
+  "La porta segreta dell’Aventino"
+ ],
+ "tours.plan-8.body": [
+  "Mouth of Truth\nSee the marble mask in the portico of Santa Maria in Cosmedin, then climb the Aventine Hill.\n\nOrange Garden\nLook out across the Tiber, then find St Peter’s dome through the green door’s keyhole in Piazza dei Cavalieri di Malta.",
+  "Уста истины\nОсмотрите мраморную маску в портике Санта-Мария-ин-Космедин и поднимитесь на Авентин.\n\nАпельсиновый сад\nПолюбуйтесь Тибром, а затем на площади Мальтийских рыцарей загляните в замочную скважину зелёных ворот, чтобы увидеть купол Святого Петра.",
+  "Bocca della Verità\nGuarda la maschera di marmo sotto il portico di Santa Maria in Cosmedin e sali sull’Aventino.\n\nGiardino degli Aranci\nAmmira il Tevere e cerca la cupola di San Pietro attraverso il buco della serratura in piazza dei Cavalieri di Malta."
+ ],
+ "tours.plan-9.title": [
+  "The Vatican and Ponte Sant’Angelo",
+  "Ватикан и мост Святого Ангела",
+  "Il Vaticano e Ponte Sant’Angelo"
+ ],
+ "tours.plan-9.body": [
+  "St Peter’s Square\nWalk among Bernini’s colonnades and look at the columns from the circles marked on the paving.\n\nPassetto di Borgo\nFollow the old papal passage from the Vatican towards the fortress and the Tiber.",
+  "Площадь Святого Петра\nПройдите между колоннадами Бернини и посмотрите на колонны с отмеченных на площади кругов.\n\nПассетто-ди-Борго\nОт Ватикана пройдите вдоль старого папского коридора к замку и Тибру.",
+  "Piazza San Pietro\nPasseggia tra i colonnati del Bernini e osserva le colonne dai cerchi segnati sulla pavimentazione.\n\nPassetto di Borgo\nDal Vaticano segui l’antico corridoio papale verso il castello e il Tevere."
+ ],
+ "tours.plan-10.title": [
+  "Trevi and the Pantheon",
+  "Треви и Пантеон",
+  "Trevi e il Pantheon"
+ ],
+ "tours.plan-10.body": [
+  "Trevi Fountain\nArrive early to see the figure of Oceanus and the horses at the centre of the fountain.\n\nPantheon\nCross Via del Corso, pause at the columns of Hadrian’s Temple and take the lanes to Piazza della Rotonda.",
+  "Фонтан Треви\nПриходите рано утром, чтобы рассмотреть фигуру Океана и коней в центре фонтана.\n\nПантеон\nПерейдите Виа-дель-Корсо, остановитесь у колонн храма Адриана и пройдите к площади Ротонды.",
+  "Fontana di Trevi\nArriva presto e osserva la figura di Oceano e i cavalli al centro della fontana.\n\nPantheon\nAttraversa via del Corso, fermati alle colonne del tempio di Adriano e segui i vicoli verso piazza della Rotonda."
+ ],
+ "tours.plan-11.title": [
+  "Walking through ancient Rome",
+  "Дорогами древнего Рима",
+  "Sulle strade di Roma antica"
+ ],
+ "tours.plan-11.body": [
+  "St John Lateran\nSee the statues of the twelve apostles in the nave and follow Via di San Giovanni in Laterano to the Colosseum.\n\nRoman Forum\nWalk alongside the ancient forum towards the Capitoline Hill and stop at the Vittoriano in Piazza Venezia.",
+  "Латеранская базилика\nПосмотрите на статуи двенадцати апостолов и по улице Сан-Джованни-ин-Латерано пройдите к Колизею.\n\nРимский форум\nИдите вдоль античного форума к Капитолию и остановитесь у Витториано на площади Венеции.",
+  "San Giovanni in Laterano\nOsserva le statue dei dodici apostoli nella navata e percorri via di San Giovanni in Laterano fino al Colosseo.\n\nForo Romano\nCosteggia il Foro verso il Campidoglio e fermati al Vittoriano in piazza Venezia."
+ ],
+ "tours.plan-12.title": [
+  "Rome, Florence and Pisa",
+  "Рим, Флоренция и Пиза",
+  "Roma, Firenze e Pisa"
+ ],
+ "tours.plan-12.body": [
+  "Rome\nJoin the Colosseum, Roman Forum and Trastevere in one walk.\n\nFlorence\nTake the morning train to Tuscany and spend the afternoon at the Duomo and along the Arno.\n\nPisa\nTravel by train to Pisa. Explore Piazza dei Miracoli and the old university quarter.",
+  "Рим\nОбъединим Колизей, Римский форум и Трастевере в одну прогулку.\n\nФлоренция\nУтром поедем на поезде в Тоскану, днём увидим площадь Дуомо и берега Арно.\n\nПиза\nНа поезде доберёмся до Пизы. После площади Чудес посетим университетский квартал.",
+  "Roma\nUniamo il Colosseo, il Foro Romano e Trastevere in una passeggiata.\n\nFirenze\nPartiamo in treno per la Toscana al mattino e nel pomeriggio visitiamo piazza del Duomo e i lungarni.\n\nPisa\nRaggiungiamo Pisa in treno e visitiamo piazza dei Miracoli e l’antico quartiere universitario."
+ ],
+ "tours.plan-13.title": [
+  "Milan to Lake Como",
+  "Из Милана на озеро Комо",
+  "Da Milano al lago di Como"
+ ],
+ "tours.plan-13.body": [
+  "Milan\nVisit the Duomo and the Galleria before an evening beside the Navigli canals.\n\nVarenna and Bellagio\nTake the train from Milano Centrale to the lake. Check the return timetable before boarding the ferry.",
+  "Милан\nПосле посещения Дуомо и Галереи проведём вечер у каналов Навильи.\n\nВаренна и Белладжо\nОт Центрального вокзала Милана отправимся к озеру. Перед посадкой на паром проверим обратное расписание.",
+  "Milano\nDopo la visita al Duomo e alla Galleria trascorriamo la serata sui Navigli.\n\nVarenna e Bellagio\nPartiamo da Milano Centrale verso il lago. Prima di salire sul traghetto controlliamo gli orari di rientro."
+ ],
+ "tours.plan-14.title": [
+  "Venice to Verona",
+  "Из Венеции в Верону",
+  "Da Venezia a Verona"
+ ],
+ "tours.plan-14.body": [
+  "Venice\nWalk from St Mark’s to the Accademia Bridge. At sunset take a vaporetto along the Grand Canal.\n\nVerona\nWalk from Porta Nuova station to the Arena and finish at the panoramic terrace across the river.",
+  "Венеция\nПройдём от Сан-Марко до моста Академии, а на закате прокатимся на вапоретто по Большому каналу.\n\nВерона\nОт вокзала Порта-Нуова направимся к Арене. Вечером поднимемся на смотровую площадку за рекой.",
+  "Venezia\nDa San Marco raggiungiamo il ponte dell’Accademia. Al tramonto percorriamo il Canal Grande in vaporetto.\n\nVerona\nDalla stazione di Porta Nuova raggiungiamo l’Arena e concludiamo la giornata sulla terrazza panoramica oltre il fiume."
+ ],
+ "tours.plan-15.title": [
+  "Naples and the Amalfi Coast",
+  "Неаполь и Амальфитанское побережье",
+  "Napoli e la Costiera Amalfitana"
+ ],
+ "tours.plan-15.body": [
+  "Naples\nExplore the historic centre on foot and stop at a local pizzeria for lunch.\n\nPositano\nHead to the coast via Sorrento. Continue by road or ferry depending on the season and weather.\n\nAmalfi\nWalk the old streets from Piazza Duomo and plan your return transport in advance.",
+  "Неаполь\nПройдём по историческому центру и пообедаем в местной пиццерии.\n\nПозитано\nЧерез Сорренто отправимся к побережью. В зависимости от сезона и погоды продолжим путь по дороге или на пароме.\n\nАмальфи\nОт площади Дуомо прогуляемся по старым улицам и заранее уточним время обратного транспорта.",
+  "Napoli\nVisitiamo a piedi il centro storico e ci fermiamo in una pizzeria locale per pranzo.\n\nPositano\nVerso la costa passando da Sorrento. Proseguiamo su strada o in traghetto secondo la stagione e il meteo.\n\nAmalfi\nDa piazza Duomo percorriamo le stradine antiche e verifichiamo in anticipo gli orari di ritorno."
+ ],
+ "posts.aventino.title": [
+  "Rome through a keyhole",
+  "Рим сквозь замочную скважину",
+  "Roma dal buco della serratura"
+ ],
+ "posts.aventino.body": [
+  "An ordinary-looking door\nOn the Aventine Hill, look for the tall green gate in Piazza dei Cavalieri di Malta. The little keyhole is the reason people queue here. Look through it and the dome of St Peter’s appears at the end of a leafy arch.\n\nWho designed the view?\nIn the 18th century, Italian architect Giovanni Battista Piranesi worked on the square and gate. The garden avenue and the distant dome fit in a single tiny frame.\n\nGetting there\nStart at the Mouth of Truth. Follow Via di Santa Sabina and rest in the Orange Garden, above the Tiber. The square is a few minutes further. For a photo through the keyhole, turn off the flash and focus on the brightly lit dome.",
+  "Обычные на вид ворота\nНа Авентинском холме, на площади Мальтийских рыцарей, вы увидите высокие зелёные ворота. Причина очереди перед ними — маленькая замочная скважина. Загляните в неё, и за зелёной аркой покажется купол собора Святого Петра.\n\nКто придумал этот вид?\nВ XVIII веке над площадью и воротами работал итальянский архитектор Джованни Баттиста Пиранези. Садовая аллея и далёкий купол помещаются в одной крошечной рамке.\n\nКак добраться\nОт Уст истины поднимитесь по улице Санта-Сабина и отдохните в Апельсиновом саду с видом на Тибр. До площади останется несколько минут. Для снимка выключите вспышку и сфокусируйтесь на освещённом куполе.",
+  "Una porta apparentemente normale\nSull’Aventino, in piazza dei Cavalieri di Malta, vedrai un grande portone verde. Il motivo della fila è una piccola serratura. Guarda attraverso il foro e vedrai la cupola di San Pietro incorniciata da un arco di foglie.\n\nChi ha creato questa vista?\nNel Settecento l’architetto italiano Giovanni Battista Piranesi lavorò alla piazza e al portone. Il viale del giardino e la cupola lontana entrano in una sola minuscola cornice.\n\nCome arrivare\nParti dalla Bocca della Verità, sali lungo via di Santa Sabina e fermati al Giardino degli Aranci per la vista sul Tevere. La piazza è a pochi minuti. Per la foto spegni il flash e metti a fuoco la cupola illuminata."
+ ],
+ "posts.angelo.title": [
+  "From St Peter’s Square to Castel Sant’Angelo",
+  "От площади Святого Петра до замка Святого Ангела",
+  "Da piazza San Pietro a Castel Sant’Angelo"
+ ],
+ "posts.angelo.body": [
+  "Two landmarks, one passage\nWalk between the colonnades of St Peter’s Square and head from the Vatican towards the Tiber. The round fortress at the end of the road is Castel Sant’Angelo.\n\nHow did a mausoleum become a fortress?\nBuilt as Emperor Hadrian’s mausoleum, the building later served as a fortress, papal refuge and prison. The fortified Passetto di Borgo still links the Vatican and the castle.\n\nA view from the bridge\nCross Ponte Sant’Angelo and turn around. The statues and round castle line up in a single view. Continue on foot to Piazza Navona.",
+  "Два места и один коридор\nПройдите между колоннадами площади Святого Петра и направляйтесь от Ватикана к Тибру. В конце дороги покажется круглая крепость — замок Святого Ангела.\n\nКак мавзолей стал крепостью?\nЗдание возвели как мавзолей императора Адриана. Затем оно служило крепостью, убежищем пап и тюрьмой. Укреплённый коридор Пассетто-ди-Борго до сих пор соединяет замок с Ватиканом.\n\nВид с моста\nПерейдите мост Святого Ангела и обернитесь. Статуи и круглая крепость окажутся в одном кадре. Отсюда можно дойти пешком до площади Навона.",
+  "Due luoghi e un corridoio\nPassa tra i colonnati di piazza San Pietro e dal Vaticano dirigiti verso il Tevere. Alla fine della strada vedrai una fortezza rotonda, Castel Sant’Angelo.\n\nCome è diventato una fortezza?\nNato come mausoleo dell’imperatore Adriano, l’edificio fu poi fortezza, rifugio dei papi e prigione. Il corridoio fortificato del Passetto di Borgo collega ancora il castello al Vaticano.\n\nLa vista dal ponte\nAttraversa Ponte Sant’Angelo e voltati. Le statue e il castello si trovano in una sola inquadratura. Da qui puoi continuare a piedi fino a piazza Navona."
+ ],
+ "posts.rome-walk.title": [
+  "First time in Rome · A day on foot",
+  "Впервые в Риме · Один день пешком",
+  "Prima volta a Roma · Un giorno a piedi"
+ ],
+ "posts.rome-walk.body": [
+  "Start at the Colosseum\nFor a longer walk, start at St John Lateran to see the papal cathedra and the twelve apostles. Follow Via di San Giovanni in Laterano to the Colosseum. For a shorter walk, start at Colosseo metro station. Follow Via dei Fori Imperiali to Piazza Venezia, planning around your Colosseum entry time.\n\nAn afternoon in the historic centre\nHead for the Pantheon. Look for the small stone elephant in Piazza della Minerva. Stop for coffee behind the Pantheon and walk on to Piazza Navona.\n\nAn evening across the Tiber\nFrom Campo de’ Fiori follow Via Giulia to Ponte Sisto and cross into Trastevere. If you still have energy, climb the Janiculum for a view across the domes of Rome.",
+  "Начните с Колизея\nЕсли есть время, начните с Латеранской базилики, где находятся папская кафедра и статуи апостолов. По улице Сан-Джованни-ин-Латерано дойдите до Колизея. Более короткий путь начинается у метро Colosseo. Идите по Виа-деи-Фори-Империали до площади Венеции. Заранее проверьте время входа в Колизей.\n\nДнём в старом центре\nНаправляйтесь к Пантеону через площадь Минервы, где стоит каменный слоник. Выпейте кофе за Пантеоном и прогуляйтесь до площади Навона.\n\nВечер за Тибром\nОт Кампо-деи-Фьори по улице Джулия дойдите до моста Систо и перейдите в Трастевере. Если останутся силы, поднимитесь на Яникул и полюбуйтесь куполами Рима.",
+  "Parti dal Colosseo\nPer un percorso più lungo inizia da San Giovanni in Laterano, con la cattedra papale e le statue dei dodici apostoli. Segui via di San Giovanni in Laterano fino al Colosseo. Per un giro più breve parti dalla metro Colosseo e percorri via dei Fori Imperiali fino a piazza Venezia. Controlla prima l’orario d’ingresso al Colosseo.\n\nPomeriggio in centro\nRaggiungi il Pantheon passando per l’elefantino di pietra in piazza della Minerva. Prendi un caffè nei vicoli dietro al Pantheon e prosegui verso piazza Navona.\n\nSera oltre il Tevere\nDa Campo de’ Fiori segui via Giulia e attraversa Ponte Sisto per entrare a Trastevere. Se hai ancora energie sali al Gianicolo per ammirare le cupole di Roma."
+ ],
+ "posts.venice-water.title": [
+  "Getting around Venice by water",
+  "Как передвигаться по Венеции по воде",
+  "Come muoversi a Venezia sull’acqua"
+ ],
+ "posts.venice-water.body": [
+  "Your first stop\nIf you arrive by train, check that your ticket says Venezia Santa Lucia. It’s directly on the Grand Canal. Venezia Mestre is on the mainland.\n\nVaporetto or gondola?\nThe vaporetto is public transport. Check the line number and final stop for the right direction. Line 1 stops often on the Grand Canal and is good for admiring the palaces. A gondola ride is a separate experience. Agree on its duration and price before boarding.\n\nGetting back\nYou can walk from St Mark’s Square to the station. Follow the yellow signs for Ferrovia and allow extra time before your train, especially with luggage.",
+  "Первая остановка\nЕсли едете на поезде, проверьте, что в билете указано Venezia Santa Lucia. Этот вокзал находится у Большого канала, а Venezia Mestre — на материке.\n\nВапоретто или гондола?\nВапоретто — общественный водный транспорт. На остановке проверьте номер линии и конечную станцию. Маршрут № 1 часто останавливается на Большом канале, и с борта удобно рассматривать дворцы. О продолжительности и цене отдельной прогулки на гондоле договоритесь до посадки.\n\nОбратный путь\nОт Сан-Марко можно дойти до вокзала пешком по жёлтым указателям Ferrovia. Оставьте запас времени до поезда, особенно если вы с багажом.",
+  "La prima fermata\nSe arrivi in treno controlla che il biglietto indichi Venezia Santa Lucia. La stazione è sul Canal Grande. Venezia Mestre si trova sulla terraferma.\n\nVaporetto o gondola?\nIl vaporetto è un mezzo pubblico. Controlla il numero della linea e il capolinea per scegliere la direzione. La linea 1 effettua molte fermate sul Canal Grande ed è ideale per ammirare i palazzi. Per un giro in gondola concorda durata e prezzo prima di salire.\n\nIl ritorno\nDa San Marco puoi tornare a piedi in stazione. Segui i cartelli gialli per Ferrovia e tieni un po’ di tempo extra prima del treno, soprattutto con le valigie."
+ ],
+ "posts.tuscany-route.title": [
+  "Two days in Tuscany · City and countryside",
+  "Два дня в Тоскане · Город и деревня",
+  "Due giorni in Toscana · Città e campagna"
+ ],
+ "posts.tuscany-route.body": [
+  "Day one in Florence\nWalk from Piazza del Duomo to Piazza della Signoria. Pick either the Uffizi or the Accademia to leave time for the other side of the Arno. Cross Ponte Vecchio and explore the workshops of the Oltrarno.\n\nDay two in Chianti\nHead south to Greve in Chianti. Pause in the square, then walk the stone streets of Montefioralle. If driving, watch for ZTL signs limiting access to historic centres.\n\nBefore you go\nBuses run less frequently in villages than in cities. Check the last return service or arrange a pick-up with your driver.",
+  "Первый день во Флоренции\nОт площади Дуомо пройдите до площади Синьории. Выберите одну галерею — Уффици или Академию, чтобы осталось время на другой берег Арно. За Понте-Веккьо загляните в мастерские Ольтрарно.\n\nВторой день в Кьянти\nПоезжайте на юг до Греве-ин-Кьянти. Отдохните на площади и прогуляйтесь по каменным улочкам Монтефьоралле. Если вы за рулём, следите за знаками ZTL, ограничивающими въезд в центр.\n\nЧто учесть\nАвтобусы в деревнях ходят реже, чем в городах. Уточните время последнего рейса или договоритесь с водителем о встрече.",
+  "Primo giorno a Firenze\nDa piazza del Duomo raggiungi piazza della Signoria. Scegli tra gli Uffizi e la Galleria dell’Accademia per avere tempo anche per l’altra riva dell’Arno. Attraversa Ponte Vecchio e visita le botteghe dell’Oltrarno.\n\nSecondo giorno nel Chianti\nVai verso sud fino a Greve in Chianti. Fermati in piazza e poi percorri le stradine in pietra di Montefioralle. In auto fai attenzione ai cartelli ZTL che limitano l’accesso ai centri storici.\n\nCosa tenere a mente\nNei borghi gli autobus passano meno spesso che in città. Controlla l’ultima corsa di ritorno o concorda l’orario con l’autista."
+ ],
+ "tours.stay-rome.title": [
+  "Rome · Monti",
+  "Рим · Монти",
+  "Roma · Monti"
+ ],
+ "tours.stay-rome.overview": [
+  "Look near Cavour metro station to stay close to the Colosseum. If arriving late, confirm reception hours.",
+  "Ищите жильё у метро Cavour, чтобы жить рядом с Колизеем. При позднем приезде уточните часы работы стойки регистрации.",
+  "Per stare vicino al Colosseo cerca nelle vie intorno alla metro Cavour. Se arrivi tardi verifica gli orari della reception."
+ ],
+ "tours.stay-venice.title": [
+  "Venice · Cannaregio",
+  "Венеция · Каннареджо",
+  "Venezia · Cannaregio"
+ ],
+ "tours.stay-venice.overview": [
+  "Staying near Santa Lucia station makes it easier to manage luggage. Check how many bridges you’ll need to cross.",
+  "С багажом удобнее остановиться у вокзала Санта-Лючия. Уточните, сколько мостов придётся перейти до отеля.",
+  "Alloggiare vicino alla stazione di Santa Lucia è comodo con le valigie. Controlla quanti ponti dovrai attraversare."
+ ],
+ "tours.stay-florence.title": [
+  "Florence · Santa Maria Novella",
+  "Флоренция · Санта-Мария-Новелла",
+  "Firenze · Santa Maria Novella"
+ ],
+ "tours.stay-florence.overview": [
+  "For day trips by train, choose a hotel between the station and the historic centre.",
+  "Для однодневных поездок на поезде удобнее выбрать отель между вокзалом и историческим центром.",
+  "Per le gite in giornata in treno scegli un hotel tra la stazione e il centro storico."
+ ],
+ "tours.stay-milan.title": [
+  "Milan · Central Station",
+  "Милан · Центральный вокзал",
+  "Milano · Stazione Centrale"
+ ],
+ "tours.stay-milan.overview": [
+  "For an early flight, stay near the airport shuttle stop. Ask whether you can leave bags at reception.",
+  "Для раннего вылета удобен отель у остановки автобуса в аэропорт. Спросите о хранении багажа.",
+  "Se hai un volo al mattino presto, scegli un alloggio vicino alla navetta aeroportuale e informati sul deposito bagagli."
+ ],
+ "tours.stay-como.title": [
+  "Lake Como · Varenna",
+  "Озеро Комо · Варенна",
+  "Lago di Como · Varenna"
+ ],
+ "tours.stay-como.overview": [
+  "The upper streets offer lake views. If you’re travelling by ferry, consider the steps down to the harbour.",
+  "С верхних улиц открывается вид на озеро. Если часто ездите на пароме, учитывайте лестницы до причала.",
+  "Le vie alte offrono una vista sul lago. Se prendi il traghetto considera i gradini per arrivare al porto."
+ ],
+ "tours.stay-positano.title": [
+  "Positano · Spiaggia Grande",
+  "Позитано · Спьяджа Гранде",
+  "Positano · Spiaggia Grande"
+ ],
+ "tours.stay-positano.overview": [
+  "Staying near the beach works well for families. Check where taxis stop and how to reach your room.",
+  "С детьми удобно жить рядом с пляжем. Узнайте, где остановится такси и как добраться до номера.",
+  "Vicino alla spiaggia è più comodo con i bambini. Chiedi dove si ferma il taxi e come raggiungere la camera."
+ ],
+ "tours.stay-naples.title": [
+  "Naples · Chiaia",
+  "Неаполь · Кьяйя",
+  "Napoli · Chiaia"
+ ],
+ "tours.stay-naples.overview": [
+  "For seaside walks, look near the waterfront. Check the journey to the port if you plan a day on the islands.",
+  "Для морских прогулок выберите жильё рядом с набережной. Если поедете на острова, проверьте путь до порта.",
+  "Per passeggiare sul mare cerca un alloggio vicino al lungomare. Se vuoi visitare le isole controlla il percorso fino al porto."
+ ],
+ "tours.stay-bologna.title": [
+  "Bologna · Historic centre",
+  "Болонья · Старый город",
+  "Bologna · Centro storico"
+ ],
+ "tours.stay-bologna.overview": [
+  "From Piazza Maggiore you can walk to the main sights. If driving, check parking and restricted traffic zones.",
+  "От площади Маджоре до главных достопримечательностей можно дойти пешком. Если вы на машине, уточните правила парковки и въезда в центр.",
+  "Da piazza Maggiore raggiungi a piedi le attrazioni principali. In auto verifica i parcheggi e le regole della zona a traffico limitato."
+ ],
+ "lodging": [
+  "Types of accommodation\nWe’ll look for a hotel or family-run B&B based on your dates, group size and budget.\n\nChoosing a room\nTell us how many beds you need and whether you’d like breakfast and free cancellation. We’ll check availability and confirm rates before you book.",
+  "Варианты проживания\nПодберём отель или семейный гостевой дом с учётом дат, количества гостей и бюджета.\n\nВыбор номера\nУкажите количество кроватей, нужен ли завтрак и бесплатная отмена. Перед бронированием проверим наличие мест и окончательную цену.",
+  "Tipi di alloggio\nCerchiamo un hotel o un B&B a conduzione familiare in base alle date, al numero di ospiti e al budget.\n\nScelta della camera\nIndicaci quanti letti ti servono e se desideri colazione e cancellazione gratuita. Verifichiamo disponibilità e prezzo prima della prenotazione."
+ ],
+ "settings.firstLine": [
+  "Discover",
+  "Откройте",
+  "Scopri"
+ ],
+ "settings.secondLine": [
+  "Italy",
+  "Италию",
+  "l’Italia"
+ ],
+ "settings.popularHeading": [
+  "Popular tours",
+  "Популярные туры",
+  "Tour popolari"
+ ],
+ "settings.blogHeading": [
+  "Travel blog",
+  "Блог о путешествиях",
+  "Diario di viaggio"
+ ],
+ "settings.aboutHeading": [
+  "About us",
+  "О нас",
+  "Chi siamo"
+ ],
+ "settings.servicesHeading": [
+  "Our services",
+  "Наши услуги",
+  "I nostri servizi"
+ ],
+ "settings.faqHeading": [
+  "Frequently asked questions",
+  "Частые вопросы",
+  "Domande frequenti"
+ ],
+ "settings.address": [
+  "Rome, Italy",
+  "Рим, Италия",
+  "Roma, Italia"
+ ],
+ "settings.slogan": [
+  "Plan your trip with Gocha",
+  "Спланируйте поездку вместе с Гочей",
+  "Organizza il tuo viaggio con Gocha"
+ ],
+ "settings.location": [
+  "Positano, Italy",
+  "Позитано, Италия",
+  "Positano, Italia"
+ ],
+ "tours.rome.city": [
+  "Rome",
+  "Рим",
+  "Roma"
+ ],
+ "tours.rome.region": [
+  "Lazio",
+  "Лацио",
+  "Lazio"
+ ],
+ "tours.venice.city": [
+  "Venice",
+  "Венеция",
+  "Venezia"
+ ],
+ "tours.venice.region": [
+  "Veneto",
+  "Венето",
+  "Veneto"
+ ],
+ "tours.florence.city": [
+  "Florence",
+  "Флоренция",
+  "Firenze"
+ ],
+ "tours.florence.region": [
+  "Tuscany",
+  "Тоскана",
+  "Toscana"
+ ],
+ "tours.como.city": [
+  "Lake Como",
+  "Озеро Комо",
+  "Lago di Como"
+ ],
+ "tours.como.region": [
+  "Lombardy",
+  "Ломбардия",
+  "Lombardia"
+ ],
+ "tours.positano.city": [
+  "Positano",
+  "Позитано",
+  "Positano"
+ ],
+ "tours.positano.region": [
+  "Campania",
+  "Кампания",
+  "Campania"
+ ],
+ "tours.milan.city": [
+  "Milan",
+  "Милан",
+  "Milano"
+ ],
+ "tours.milan.region": [
+  "Lombardy",
+  "Ломбардия",
+  "Lombardia"
+ ],
+ "tours.pisa.city": [
+  "Pisa",
+  "Пиза",
+  "Pisa"
+ ],
+ "tours.pisa.region": [
+  "Tuscany",
+  "Тоскана",
+  "Toscana"
+ ],
+ "tours.tuscany.city": [
+  "Tuscany",
+  "Тоскана",
+  "Toscana"
+ ],
+ "tours.tuscany.region": [
+  "Tuscany",
+  "Тоскана",
+  "Toscana"
+ ],
+ "tours.plan-0.city": [
+  "Naples",
+  "Неаполь",
+  "Napoli"
+ ],
+ "tours.plan-0.region": [
+  "Campania",
+  "Кампания",
+  "Campania"
+ ],
+ "tours.plan-1.city": [
+  "Verona",
+  "Верона",
+  "Verona"
+ ],
+ "tours.plan-1.region": [
+  "Veneto",
+  "Венето",
+  "Veneto"
+ ],
+ "tours.plan-2.city": [
+  "Bologna",
+  "Болонья",
+  "Bologna"
+ ],
+ "tours.plan-2.region": [
+  "Emilia-Romagna",
+  "Эмилия-Романья",
+  "Emilia-Romagna"
+ ],
+ "tours.plan-3.city": [
+  "Florence",
+  "Флоренция",
+  "Firenze"
+ ],
+ "tours.plan-3.region": [
+  "Tuscany",
+  "Тоскана",
+  "Toscana"
+ ],
+ "tours.plan-4.city": [
+  "Cinque Terre",
+  "Чинкве-Терре",
+  "Cinque Terre"
+ ],
+ "tours.plan-4.region": [
+  "Liguria",
+  "Лигурия",
+  "Liguria"
+ ],
+ "tours.plan-5.city": [
+  "Lake Como",
+  "Озеро Комо",
+  "Lago di Como"
+ ],
+ "tours.plan-5.region": [
+  "Lombardy",
+  "Ломбардия",
+  "Lombardia"
+ ],
+ "tours.plan-6.city": [
+  "Venice",
+  "Венеция",
+  "Venezia"
+ ],
+ "tours.plan-6.region": [
+  "Veneto",
+  "Венето",
+  "Veneto"
+ ],
+ "tours.plan-7.city": [
+  "Positano",
+  "Позитано",
+  "Positano"
+ ],
+ "tours.plan-7.region": [
+  "Campania",
+  "Кампания",
+  "Campania"
+ ],
+ "tours.plan-8.city": [
+  "Rome",
+  "Рим",
+  "Roma"
+ ],
+ "tours.plan-8.region": [
+  "Lazio",
+  "Лацио",
+  "Lazio"
+ ],
+ "tours.plan-9.city": [
+  "Rome",
+  "Рим",
+  "Roma"
+ ],
+ "tours.plan-9.region": [
+  "Lazio",
+  "Лацио",
+  "Lazio"
+ ],
+ "tours.plan-10.city": [
+  "Rome",
+  "Рим",
+  "Roma"
+ ],
+ "tours.plan-10.region": [
+  "Lazio",
+  "Лацио",
+  "Lazio"
+ ],
+ "tours.plan-11.city": [
+  "Rome",
+  "Рим",
+  "Roma"
+ ],
+ "tours.plan-11.region": [
+  "Lazio",
+  "Лацио",
+  "Lazio"
+ ],
+ "tours.plan-12.city": [
+  "Rome",
+  "Рим",
+  "Roma"
+ ],
+ "tours.plan-12.region": [
+  "Lazio",
+  "Лацио",
+  "Lazio"
+ ],
+ "tours.plan-13.city": [
+  "Milan",
+  "Милан",
+  "Milano"
+ ],
+ "tours.plan-13.region": [
+  "Lombardy",
+  "Ломбардия",
+  "Lombardia"
+ ],
+ "tours.plan-14.city": [
+  "Venice",
+  "Венеция",
+  "Venezia"
+ ],
+ "tours.plan-14.region": [
+  "Veneto",
+  "Венето",
+  "Veneto"
+ ],
+ "tours.plan-15.city": [
+  "Naples",
+  "Неаполь",
+  "Napoli"
+ ],
+ "tours.plan-15.region": [
+  "Campania",
+  "Кампания",
+  "Campania"
+ ],
+ "tours.stay-rome.city": [
+  "Rome",
+  "Рим",
+  "Roma"
+ ],
+ "tours.stay-rome.region": [
+  "Lazio",
+  "Лацио",
+  "Lazio"
+ ],
+ "tours.stay-venice.city": [
+  "Venice",
+  "Венеция",
+  "Venezia"
+ ],
+ "tours.stay-venice.region": [
+  "Veneto",
+  "Венето",
+  "Veneto"
+ ],
+ "tours.stay-florence.city": [
+  "Florence",
+  "Флоренция",
+  "Firenze"
+ ],
+ "tours.stay-florence.region": [
+  "Tuscany",
+  "Тоскана",
+  "Toscana"
+ ],
+ "tours.stay-milan.city": [
+  "Milan",
+  "Милан",
+  "Milano"
+ ],
+ "tours.stay-milan.region": [
+  "Lombardy",
+  "Ломбардия",
+  "Lombardia"
+ ],
+ "tours.stay-como.city": [
+  "Lake Como",
+  "Озеро Комо",
+  "Lago di Como"
+ ],
+ "tours.stay-como.region": [
+  "Lombardy",
+  "Ломбардия",
+  "Lombardia"
+ ],
+ "tours.stay-positano.city": [
+  "Positano",
+  "Позитано",
+  "Positano"
+ ],
+ "tours.stay-positano.region": [
+  "Campania",
+  "Кампания",
+  "Campania"
+ ],
+ "tours.stay-naples.city": [
+  "Naples",
+  "Неаполь",
+  "Napoli"
+ ],
+ "tours.stay-naples.region": [
+  "Campania",
+  "Кампания",
+  "Campania"
+ ],
+ "tours.stay-bologna.city": [
+  "Bologna",
+  "Болонья",
+  "Bologna"
+ ],
+ "tours.stay-bologna.region": [
+  "Emilia-Romagna",
+  "Эмилия-Романья",
+  "Emilia-Romagna"
+ ],
+ "posts.aventino.category": [
+  "Gocha’s notes",
+  "Заметки Гочи",
+  "Appunti di Gocha"
+ ],
+ "posts.angelo.category": [
+  "Gocha’s notes",
+  "Заметки Гочи",
+  "Appunti di Gocha"
+ ],
+ "posts.rome-walk.category": [
+  "Itinerary",
+  "Маршрут",
+  "Itinerario"
+ ],
+ "posts.venice-water.category": [
+  "Travel tips",
+  "Советы",
+  "Consigli"
+ ],
+ "posts.tuscany-route.category": [
+  "Travel guide",
+  "Путеводитель",
+  "Guida"
+ ],
+ "services.tours.title": [
+  "Tours and excursions",
+  "Туры и экскурсии",
+  "Tour ed escursioni"
+ ],
+ "services.plane.title": [
+  "Flights",
+  "Авиабилеты",
+  "Voli"
+ ],
+ "services.hotel.title": [
+  "Hotels",
+  "Отели",
+  "Hotel"
+ ],
+ "services.car.title": [
+  "Transfers",
+  "Трансфер",
+  "Transfer"
+ ],
+ "slides.amalfi.title": [
+  "Positano, Italy",
+  "Позитано, Италия",
+  "Positano, Italia"
+ ],
+ "slides.roma.title": [
+  "Rome, Italy",
+  "Рим, Италия",
+  "Roma, Italia"
+ ],
+ "slides.it1.title": [
+  "Vatican City, Rome",
+  "Ватикан, Рим",
+  "Vaticano, Roma"
+ ]
+}

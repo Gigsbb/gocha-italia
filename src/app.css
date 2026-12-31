@@ -520,3 +520,41 @@ dialog .quote{border:0;box-shadow:none;padding:0}
  .serviceBar{padding-block:16px}
  .sectionHead{margin-bottom:18px}
 }
+.language{position:relative;display:flex;align-items:center;justify-content:center;gap:5px;cursor:pointer;font-size:.88rem;font-weight:600;padding:0 8px;min-height:40px;border:1px solid #fff3;border-radius:22px;color:#fff;margin-right:7px}
+.language svg:first-child{color:var(--gold)}
+.language select{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;padding:0}
+.language:focus-within,.language:hover{border-color:var(--gold);color:var(--gold)}
+:lang(ru) .tabs>*{font-size:.74rem}
+@media(min-width:1241px) and (max-width:1320px){.top nav{gap:22px}.top{gap:16px}}
+@media(min-width:991px) and (max-width:1130px){
+ .top nav{font-size:.875rem;gap:13px}
+ .tools .quick{display:none}
+ .language{margin-right:2px;padding:0 6px;gap:3px}
+}
+@media(min-width:991px) and (max-width:1035px){
+ .top{gap:8px}
+ .top .brand{width:108px}
+ .language svg:first-child{display:none}
+}
+@media(max-width:767px){
+ .language{min-height:36px;gap:4px;padding-inline:7px;margin-right:3px}
+ :lang(ru) .serviceBar a,:lang(it) .serviceBar a{font-size:clamp(.71rem,3vw,.88rem)}
+ :lang(ru) .contactRow a,:lang(ru) .contactRow button{padding-inline:9px}
+}
+@media(max-width:430px){
+ .language svg:first-child{display:none}
+ .top{gap:3px}
+ .tools .topChat{margin-left:4px;padding-inline:11px}
+ :lang(ru) .sectionHead h2{font-size:1.09rem}
+ :lang(ru) .sectionHead .more{font-size:.77rem}
+ :lang(ru) .sectionHead .more svg{display:none}
+}
+@media(max-width:365px){
+ .tools .topChat{font-size:0;gap:0;min-height:36px;padding-inline:9px}
+ .topChat svg{width:20px}
+ .language svg:first-child{display:block}
+}
+@font-face{font-family:FiraGO;src:url(/fonts/cyrillic-400.woff2) format('woff2');font-weight:400;font-display:swap;unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:FiraGO;src:url(/fonts/cyrillic-500.woff2) format('woff2');font-weight:500;font-display:swap;unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:FiraGO;src:url(/fonts/cyrillic-600.woff2) format('woff2');font-weight:600;font-display:swap;unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:FiraGO;src:url(/fonts/cyrillic-700.woff2) format('woff2');font-weight:700;font-display:swap;unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}

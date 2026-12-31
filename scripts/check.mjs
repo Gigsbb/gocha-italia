@@ -51,6 +51,43 @@ test('Images, fonts and application assets available and intact',async()=>{
  assert.doesNotMatch(script,/ADMIN_EMAIL|@gmail|mailto:/)
  assert.doesNotMatch(script,/react-dom|react.production|ReactDOM/);assert.match(script,/data-search/)
 })
+test('All published pages render in all four languages, with localised links and WhatsApp messages',async()=>{
+ const {data}=await read()
+ const urls=['/','/tours','/tours?group=stay','/blog','/saved','/services','/about','/contact','/destinations',
+  ...data.tours.map(t=>'/tours/'+t.id),...data.posts.map(t=>'/blog/'+t.id),...data.services.map(t=>'/services/'+t.id)]
+ for(const [lang,title,hello] of [['ka','აღმოაჩინე','გამარჯობა'],['ru','Откройте','Здравствуйте'],['it','Scopri','Buongiorno'],['en','Discover','Hello']]){
+  for(const url of urls){
+   const res=await get(url+(url.includes('?')?'&':'?')+'lang='+lang)
+   assert.equal(res.status,200,url)
+   const html=(await res.text()).split('<script')[0]
+   assert.ok(html.includes('<html lang="'+lang+'">'),url)
+   assert.ok(html.includes('value="'+lang+'" selected'),url)
+   if(url==='/')assert.ok(html.includes('<h1>'+title+' '),lang)
+   if(lang!=='ka'){
+    assert.equal(/[ა-ჰ]/.test(html.replace('ქართული','')),false,lang+url)
+    for(const [,link] of html.matchAll(/href="(\/[^"]*)"/g)){
+     if(!link.includes('.'))assert.ok(link.includes('lang='+lang),link)
+    }
+   }
+   const message=html.match(/class="waLink floatChat" href="([^"]+)"/)[1]
+   assert.ok(new URL(message).searchParams.get('text').startsWith(hello),lang+url)
+  }
+ }
+ const cookie=await (await get('/blog',{cookie:'gocha_lang=it'})).text()
+ assert.ok(cookie.includes('lang="it"'))
+ const explicit=await (await get('/?lang=ka',{cookie:'gocha_lang=en'})).text()
+ assert.ok(explicit.includes('lang="ka"'))
+})
+test('Catalogue retains filters across languages and uses local plurals',async()=>{
+ const page=async q=>(await (await get('/tours?'+q)).text()).split('<script')[0]
+ const ru=await page('lang=ru&city=Rome&people=22')
+ assert.ok(ru.includes('22 участника')&&ru.includes('Рим и Трастевере')&&!ru.includes('Венеция и Верона'))
+ const en=await page('lang=en&q=Флоренция&people=1')
+ assert.ok(en.includes('Historic Florence')&&en.includes('1 traveller'))
+ const it=await page('lang=it&city=ვენეცია&people=4')
+ assert.ok(it.includes('I canali di Venezia')&&it.includes('4 persone'))
+})
+
 test('Unauthenticated users, foreign origins and non-owners cannot edit',async()=>{
  assert.match(await (await get('/admin')).text(),/signin-with-chatgpt/)
  const guest={...owner,'oai-authenticated-user-email':'visitor@example.test'}
@@ -227,4 +264,18 @@ test('Offline export is self-contained and contains no owner code',()=>{
  assert.match(html,/id="assets"/)
  assert.match(html,/data:font\/woff2;base64,/)
  assert.match(html,/data:image\/webp;base64,/)
+})
+test('Translations edited by the owner stay separate, cannot change protected fields, and safely fall back',async()=>{
+ const doc=await read()
+ const tour=doc.data.tours[0]
+ tour.translations.en.title='Custom tour title'
+ tour.translations.it.title=''
+ tour.translations.ru.image='bad'
+ assert.equal((await save(doc)).status,400)
+ delete tour.translations.ru.image
+ assert.equal((await save(doc)).status,200)
+ for(const [code,title] of [['ka',tour.title],['en','Custom tour title'],['it',tour.title],['ru',tour.translations.ru.title]]){
+  const html=await (await get('/tours/'+tour.id+'?lang='+code)).text()
+  assert.ok(html.includes('<h1>'+title+'</h1>'),code)
+ }
 })

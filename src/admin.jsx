@@ -1,3 +1,4 @@
+import {languages,fields} from './locales.js';
 import {groups,units} from './italy';
 import React,{useState,useEffect,useRef} from 'react';
 import {Pencil,Plus,Save,Check,Trash2,Settings2,Newspaper,MapPinned,ImagePlus,Eye,EyeOff,X,BriefcaseBusiness,Images,MessageCircleQuestion,Search,ChevronUp,ChevronDown,Phone,LayoutTemplate,Copy,Undo2,Image as Picture} from 'lucide-react';
@@ -89,8 +90,17 @@ function Editor({kind,item,data,onSave,onClose,busy}){
   window.addEventListener('beforeunload',warn);return()=>window.removeEventListener('beforeunload',warn);
  },[dirty]);
  const update=patch=>set(v=>({...v,...patch}));
+ const [locale,changeLocale]=useState('ka');
+ const translate=(name,text)=>{
+  const map=value.translations||{};
+  update({translations:{...map,[locale]:{...map[locale],[name]:text}}});
+ };
  const field=(name,label,more={})=>{
+  const localized=locale!=='ka'&&fields[kind]?.includes(name);
   const Tag=more.rows?'textarea':'input';
+  if(localized)return <label>{label} · {languages[locale]}<Tag lang={locale} {...more} required={false}
+   maxLength={more.rows?more.maxLength:240} value={value.translations?.[locale]?.[name]||''}
+   placeholder={value[name]||label} onChange={e=>translate(name,e.target.value)}/></label>;
   return <label>{label}<Tag value={value[name]??''} required maxLength={collection?160:80} {...more} onChange={e=>update({[name]:e.target.value})}/></label>
  };
  const toggle=(name,label)=><label className="check"><input type="checkbox" checked={value[name]} onChange={e=>update({[name]:e.target.checked})}/>{label}</label>;
@@ -103,6 +113,9 @@ function Editor({kind,item,data,onSave,onClose,busy}){
   if(busy||uploading)return;
   showError('');
   const copy=Object.fromEntries(Object.entries(value).map(([k,v])=>[k,typeof v==='string'?v.trim():v]));
+  if(locale!=='ka'&&fields[kind].some(k=>!['overview','included','excluded'].includes(k)&&!copy[k]?.trim())){
+   changeLocale('ka');return showError('ჯერ შეავსე სავალდებულო ველები ქართულად. თარგმანები შენარჩუნებულია.');
+  }
   if(kind==='contacts'){
    const digits=copy.whatsapp.replace(/[ ()-]/g,'').replace(/^00/,'+');
    copy.whatsapp=digits&&!digits.startsWith('+')?'+'+digits:digits;
@@ -113,9 +126,14 @@ function Editor({kind,item,data,onSave,onClose,busy}){
   if(slide&&!copy.image)return showError('აირჩიე ან ატვირთე ფოტო.');
   try{await onSave(copy)}catch(err){showError(err.message)}
  }
+ const display=locale==='ka'?value:{...value,...value.translations?.[locale]};
  const close=()=>{if(!busy&&!uploading&&(!dirty||confirm('დახურო ცვლილებების შენახვის გარეშე?')))onClose()};
  return <dialog ref={ref} className="editor" onCancel={e=>{e.preventDefault();close()}}><form onSubmit={submit}>
  <div className="row editorTop"><h2>{isNew?pages[kind][2]:pages[kind][0]}</h2><button type="button" onClick={close} aria-label="დახურვა"><X/></button></div>
+ {fields[kind]&&<div className="languageEditor">
+  <div role="group" aria-label="ტექსტის ენა">{Object.entries(languages).map(([code,label])=><button type="button" key={code} aria-pressed={locale===code} onClick={()=>changeLocale(code)}>{label}</button>)}</div>
+  {locale!=='ka'&&<p>ცარიელ ველში ქართული ტექსტი გამოჩნდება. ფასი და ფოტოები ყველა ენისთვის საერთოა.</p>}
+ </div>}
  {kind==='contacts'&&<>
   {field('whatsapp','WhatsApp ნომერი ქვეყნის კოდით',{type:'tel',required:false,maxLength:24,placeholder:'+39 …'})}
   <p>ცარიელი ველის შემთხვევაში WhatsApp-ის ნაცვლად სტუმრები Messenger-ით დაგიკავშირდებიან.</p>
@@ -127,7 +145,7 @@ function Editor({kind,item,data,onSave,onClose,busy}){
   {field('welcome','მისალმება',{maxLength:45})}
   <div className="pair">{field('firstLine','სათაურის პირველი ხაზი',{maxLength:12})}{field('secondLine','მეორე ხაზი',{maxLength:12})}</div>
   {field('slogan','ქვესათაური',{maxLength:130})}
-  <div className="slidePreview"><img src={data.slides.find(x=>x.visible).image} alt=""/><div><span>{value.welcome}</span><b>{value.firstLine} <em>{value.secondLine}</em></b>{value.slogan}</div></div>
+  <div className="slidePreview"><img src={data.slides.find(x=>x.visible).image} alt=""/><div><span>{display.welcome}</span><b>{display.firstLine} <em>{display.secondLine}</em></b>{display.slogan}</div></div>
   {toggle('auto','სლაიდების ავტომატური ცვლა')}{value.auto&&field('interval','ცვლის ინტერვალი წამებში (4–30)',{type:'number',min:4,max:30})}
   {toggle('motion','აიქონების მოძრაობა')}
   <details className="moreEdit"><summary>განყოფილებების სათაურები</summary>

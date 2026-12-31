@@ -143,3 +143,7 @@ body:has(dialog[open]){overflow:hidden}
  .admin .tools button{width:30px}
  .admin .tools .editItem svg{display:none}
 }
+.languageEditor>div{display:flex;gap:4px;flex-wrap:wrap;border-radius:12px;background:var(--wash);padding:4px}
+.languageEditor button{flex:1;font-size:.94rem;padding:9px 11px;border-radius:9px}
+.languageEditor button[aria-pressed=true]{color:white;background:var(--navy)}
+.languageEditor p{margin-top:10px}

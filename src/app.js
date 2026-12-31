@@ -1,3 +1,4 @@
+import {language,translator,countText} from './locales.js';
 import {portal,icon,action,total,today} from './view.js';
 import {slideIndex,swipeStep} from './catalog.js';
 
@@ -21,14 +22,46 @@ const media=matchMedia('(prefers-reduced-motion: reduce)');
 const keys=new Set([...tours.map(x=>x.id),...posts.map(x=>'blog:'+x.id)]);
 let saved=[];
 try{saved=JSON.parse(store('saved')||'[]').filter(k=>keys.has(k))}catch{}
-let viewGroup;
+let viewGroup,renderedURL;
 let paused=media.matches||store('pause-motion')==='true',slide=0,photo=0,timer,toast,view,gesture,lastForm;
 const href=()=>offline?new URL(location.hash.slice(1)||'/','https://offline.local/'):new URL(location.href);
 const markup=html=>offline?html.replace(/src="(\/img\/[^"]+)"/g,(_,p)=>'src="'+localImage(p)+'"').replace(/href="\/(?!\/)/g,'href="#/'):html;
 const dialog=()=>$('#overlay');
 const values=form=>Object.fromEntries(new FormData(form));
 const dataURL=(path,params)=>path+'?'+new URLSearchParams(Object.entries(params).filter(([,v])=>v));
-const localURL=addr=>offline?'#'+addr:addr;
+let lang=language(href().searchParams.get('lang')||store('gocha-language')||model.lang);
+const T=key=>translator(lang)(key);
+function memorizeLanguage(value){
+ lang=language(value);
+ store('gocha-language',lang);
+ if(!offline)document.cookie='gocha_lang='+lang+'; Path=/; SameSite=Lax; Max-Age=31536000; Secure';
+}
+const localURL=addr=>{
+ const dest=new URL(addr,'https://gocha.local/');
+ if(lang!=='ka'||dest.searchParams.has('lang'))dest.searchParams.set('lang',lang);
+ return (offline?'#':'')+dest.pathname+dest.search;
+};
+function changeLanguage(code){
+ if(code===lang)return;
+ remember();
+ const snapshot={...history.state,slide,scroll:scrollY,stay:$('.chips [aria-pressed=true]')?.dataset.city};
+ const drafts=Array.from(document.querySelectorAll('.hero form,#booking,#request'),form=>[form.id,values(form)]);
+ memorizeLanguage(code);
+ const url=href();
+ url.searchParams.set('lang',lang);
+ try{history.replaceState(snapshot,'',localURL(url.pathname+url.search))}
+ catch{location.href=localURL(url.pathname+url.search);if(!offline)return}
+ load(true,snapshot);
+ for(const [id,inputs] of drafts){
+  const form=$(id?'#'+id:'.hero form');
+  if(!form)continue;
+  for(const [key,value] of Object.entries(inputs))if(form.elements[key])form.elements[key].value=value;
+  if(!id&&inputs.date)$('output',form).textContent=inputs.date.split('-').reverse().join('.');
+  updateBill(form);
+ }
+ $('#language')?.focus({preventScroll:true});
+}
+document.addEventListener('change',event=>{if(event.target.id==='language')changeLanguage(event.target.value)});
 const reduced=()=>paused||media.matches;
 const open=()=>dialog()?.open;
 
@@ -41,21 +74,25 @@ function remember(){
  const state=history.state||{};
  try{history.replaceState({...state,scroll:scrollY,stay:$('.chips [aria-pressed=true]')?.dataset.city||'',slide},'')}catch{}
 }
-function load(restore=false){
+function load(restore=false,state=history.state||{}){
+ renderedURL=location.href;
  clearInterval(timer);
- view=portal(model,href(),saved);
+ const requested=href().searchParams.get('lang');
+ if(requested)memorizeLanguage(requested);
+ view=portal({...model,lang},href(),saved);
  if(dialog()?.open)dialog().close();
- if(offline||restore)root.innerHTML=markup(view.render());
- if(restore)document.title=view.title+' | '+settings.brand;
+ const changed=document.documentElement.lang!==lang;
+ if(offline||restore||changed)root.innerHTML=markup(view.render());
+ document.documentElement.lang=lang;
+ if(restore||offline||changed)document.title=view.title+' | '+settings.brand;
  theme(store('mode')==='dark');
  viewGroup=$('#filters select[name=group]')?.value;
  refreshSaved();
- const state=history.state||{};
  if($('#booking'))updateBill($('#booking'));
  if($('.hero')){
   slide=state.slide||0;
   showSlide(slide);
-  if(state.stay)setStay(state.stay);
+  if(state.stay)setStay(view.area('city',state.stay));
  }
  if(restore){
   root.getAnimations?.().forEach(a=>a.cancel());
@@ -79,7 +116,7 @@ function toggleSave(key){
  saved=saved.includes(key)?saved.filter(k=>k!==key):[...saved,key];
  store('saved',JSON.stringify(saved));
  if(view.path==='/saved'){remember();load(true)}
- else{view=portal(model,href(),saved);refreshSaved()}
+ else{view=portal({...model,lang},href(),saved);refreshSaved()}
 }
 function setStay(city){
  each('[data-action=stay]',b=>b.setAttribute('aria-pressed',String(b.dataset.city===city)));
@@ -90,21 +127,21 @@ function showSlide(i){
  slide=slideIndex(0,i,slides.length);
  each('.scene',(x,j)=>x.setAttribute('aria-hidden',String(j!==slide)));
  each('.dot',(x,j)=>x.setAttribute('aria-pressed',String(j===slide)));
- $('.sceneTools b').textContent=slides[slide].title;
+ $('.sceneTools b').textContent=view.data.slides[slide].title;
  document.documentElement.classList.toggle('paused',paused);
  const pause=$('.pause');
  if(!pause)return;
- pause.setAttribute('aria-label',paused?'გაგრძელება':'შეჩერება');
+ pause.setAttribute('aria-label',paused?T('გაგრძელება'):T('შეჩერება'));
  pause.title=pause.getAttribute('aria-label');
  pause.innerHTML=icon(paused?'Play':'Pause',15);
  if(!paused)timer=setInterval(()=>{
   if(!document.hidden&&!open()&&!$('.searchBox:focus-within'))showSlide(slide+1);
  },settings.interval*1000);
 }
-function modal(body,cls='',title='დამატებითი ინფორმაცია'){
+function modal(body,cls='',title=T('დამატებითი ინფორმაცია')){
  const d=dialog();
  d.className=cls;d.setAttribute('aria-label',title);
- d.innerHTML=markup((cls==='viewer'?'':action('close','დახურვა','X','round close'))+body);
+ d.innerHTML=markup((cls==='viewer'?'':action('close',T('დახურვა'),'X','round close'))+body);
  if(!d.open)d.showModal();
  d.scrollTop=0;
  if(cls==='finder')$('input',d).focus();
@@ -112,7 +149,7 @@ function modal(body,cls='',title='დამატებითი ინფორ
 }
 function light(i){
  photo=slideIndex(0,i,view.gallery(view.current).length);
- modal(view.lightbox(photo),'viewer','ფოტოგალერეა');
+ modal(view.lightbox(photo),'viewer',T('ფოტოგალერეა'));
  $('.thumbnails [aria-pressed=true]')?.scrollIntoView?.({inline:'center',block:'nearest'});
 }
 function turn(step){
@@ -132,7 +169,7 @@ function updateBill(form){
  const sum=$('[data-total]',form);
  if(sum)sum.textContent=total(view.current,v.people,v.nights);
  const direct=$('.booking .options a[aria-label="WhatsApp"]');
- if(direct&&form.id==='booking')direct.href=view.chat(view.current.title+(v.nights?' · '+v.nights+' ღამე':''),v.date,v.people);
+ if(direct&&form.id==='booking')direct.href=view.chat(view.current.title+(v.nights?' · '+countText(lang,v.nights,'night'):''),v.date,v.people);
  if(form.elements.returnDate)form.elements.returnDate.min=v.date||today();
 }
 function increment(b,step){
@@ -141,7 +178,7 @@ function increment(b,step){
  updateBill(form);
 }
 function ask(){
- modal(view.quote(view.current,view.service,$('#booking')?values($('#booking')):{}),'','მოთხოვნა');
+ modal(view.quote(view.current,view.service,$('#booking')?values($('#booking')):{}),'',T('მოთხოვნა'));
 }
 function suggest(input){
  const panel=$('.suggest',input.form);
@@ -159,12 +196,13 @@ function filter(form){
  }
  $('#results').innerHTML=markup(view.results(q));$('#catTitle').textContent=view.catTitle(q);
  const u=dataURL('/tours',q);
- try{history.replaceState(history.state,'',localURL(u))}catch{}
+ try{history.replaceState(history.state,'',localURL(u))}catch{if(offline)location.hash=localURL(u)}
+ renderedURL=location.href;
 }
 function confirmMessage(form){
  const v=values(form);
  lastForm={v,inline:!form.closest('dialog')};
- modal(view.message(v),'','შეტყობინება მზადაა');
+ modal(view.message(v),'',T('შეტყობინება მზადაა'));
 }
 document.addEventListener('submit',ev=>{
  const form=ev.target;
@@ -182,7 +220,7 @@ document.addEventListener('input',ev=>{
  if(!form)return;
  if(form.id==='filters')filter(form);
  else if(input.name==='q')suggest(input);
- else if(form.hasAttribute('data-search')&&input.name==='date')$('output',form).textContent=input.value?input.value.split('-').reverse().join('.'):'აირჩიე თარიღი';
+ else if(form.hasAttribute('data-search')&&input.name==='date')$('output',form).textContent=input.value?input.value.split('-').reverse().join('.'):T('აირჩიე თარიღი');
  else updateBill(form);
 });
 document.addEventListener('focusin',ev=>{
@@ -216,8 +254,8 @@ document.addEventListener('click',async ev=>{
  if(!b)return;
  switch(b.dataset.action){
   case 'theme':theme(document.documentElement.dataset.theme!=='dark');store('mode',document.documentElement.dataset.theme);break;
-  case 'menu':modal('<h2>მენიუ</h2>'+view.menu(),'','მენიუ');break;
-  case 'search':modal('<h2>ძებნა</h2>'+view.searchBox(true),'finder','ძებნა');break;
+  case 'menu':modal('<h2>'+T('მენიუ')+'</h2>'+view.menu(),'',T('მენიუ'));break;
+  case 'search':modal('<h2>'+T('ძებნა')+'</h2>'+view.searchBox(true),'finder',T('ძებნა'));break;
   case 'close':dialog().close();break;
   case 'next':turn(1);break;
   case 'prev':turn(-1);break;
@@ -233,12 +271,12 @@ document.addEventListener('click',async ev=>{
    ask();
    for(const [k,v] of Object.entries(lastForm.v))if($('#request').elements[k])$('#request').elements[k].value=v;
    updateBill($('#request'));break;
-  case 'copy':b.textContent=await copy($('.confirm textarea').value)?'დაკოპირდა':'მონიშნე ტექსტი';break;
+  case 'copy':b.textContent=await copy($('.confirm textarea').value)?T('დაკოპირდა'):T('მონიშნე ტექსტი');break;
   case 'share':
    try{
     if(navigator.share&&!offline)await navigator.share({title:view.title,url:location.href});
-    else alertUser(await copy(offline?view.title:location.href)?'დაკოპირდა':'კოპირება ვერ მოხერხდა');
-   }catch(error){if(error.name!=='AbortError')alertUser('გაზიარება ვერ მოხერხდა')}
+    else alertUser(await copy(offline?view.title:location.href)?T('დაკოპირდა'):T('კოპირება ვერ მოხერხდა'));
+   }catch(error){if(error.name!=='AbortError')alertUser(T('გაზიარება ვერ მოხერხდა'))}
    break;
  }
 });
@@ -271,7 +309,17 @@ document.addEventListener('error',ev=>{
 },true);
 media.addEventListener?.('change',()=>{paused=media.matches||store('pause-motion')==='true';if($('.hero'))showSlide(slide)});
 if('scrollRestoration'in history)history.scrollRestoration='manual';
-window.addEventListener('popstate',()=>load(true));
+window.addEventListener('popstate',()=>{
+ if(offline&&renderedURL===location.href)return;
+ const next=href();
+ // Back and forward should restore the route without undoing the language choice.
+ if(next.searchParams.get('lang')!==lang){
+  const address=localURL(next.pathname+next.search);
+  try{history.replaceState(history.state,'',address)}
+  catch{if(offline)location.replace(address)}
+ }
+ load(true);
+});
 window.addEventListener('pagehide',remember);
 load(false);
 if(view.path==='/saved'&&saved.length&&!offline)load(true);
