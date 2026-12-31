@@ -375,3 +375,39 @@ window.addEventListener('pagehide',remember);
 load(false);
 if(view.path==='/saved'&&saved.length&&!offline)load(true);
 each('img',img=>{if(img.complete&&!img.naturalWidth)img.dispatchEvent(new Event('error'))});
+
+// Keep the complete inquiry, including dates and party size, for either recipient.
+document.addEventListener('click',event=>{
+ const link=event.target.closest('a[href^="https://wa.me/"]');
+ if(!link||!settings.whatsapp2||link.hasAttribute('data-secondary')||link.closest('.recipientPicker'))return;
+ event.preventDefault();
+ event.stopPropagation();
+ const picker=document.createElement('dialog');
+ picker.className='recipientPicker';
+ picker.setAttribute('aria-label','WhatsApp');
+ const heading=document.createElement('h2');
+ heading.textContent='WhatsApp';
+ const cancel=document.createElement('button');
+ cancel.type='button';
+ cancel.textContent='×';
+ cancel.setAttribute('aria-label',T('დახურვა'));
+ cancel.onclick=()=>picker.close();
+ picker.append(heading,cancel);
+ const labels={ka:['მთავარი','მეორე ნომერი'],it:['Principale','Alternativo'],ru:['Основной','Дополнительный'],en:['Primary','Alternative']};
+ [settings.whatsapp,settings.whatsapp2].forEach((num,i)=>{
+  const choice=document.createElement('a');
+  const dest=new URL(link.href);
+  dest.pathname='/'+num.slice(1);
+  choice.href=dest.href;
+  choice.target='_blank';
+  choice.rel='noopener noreferrer';
+  choice.className=i?'btn outline':'btn';
+  choice.textContent=(labels[lang]||labels.en)[i]+' · '+num.replace(/^(\+39)(\d{3})(\d{3})(\d{4})$/,'$1 $2 $3 $4');
+  choice.onclick=()=>setTimeout(()=>picker.close(),0);
+  picker.append(choice);
+ });
+ picker.onclose=()=>picker.remove();
+ document.body.append(picker);
+ picker.showModal();
+ picker.querySelector('a').focus();
+},true);

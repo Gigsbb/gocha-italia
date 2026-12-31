@@ -59,7 +59,9 @@ export function portal(model,url,saved=[]){
  const all=[...tours,...posts];
  const current=all.find(x=>pathOf(x)===path);
  const service=services.find(x=>path==='/services/'+x.id);
- const number=s.whatsapp==='+393298156081'?'+39 329 815 6081':s.whatsapp;
+ const formatPhone=n=>n?.replace(/^(\+39)(\d{3})(\d{3})(\d{4})$/,'$1 $2 $3 $4');
+ const number=formatPhone(s.whatsapp);
+ const secondary=s.whatsapp2?`<a href="tel:${s.whatsapp2}">${icon('Phone')}${formatPhone(s.whatsapp2)}</a><a href="https://wa.me/${s.whatsapp2.slice(1)}" data-secondary ${ext}>${icon('wa')}WhatsApp · ${formatPhone(s.whatsapp2)}</a>`:'';
  const msg=number?'WhatsApp':'Messenger', mark=number?'wa':'ms';
  const cities=uniq(tours.map(x=>x.city));
  const shortlist=saved.map(key=>all.find(x=>saveKey(x)===key)).filter(Boolean);
@@ -108,7 +110,7 @@ export function portal(model,url,saved=[]){
   return `<footer><div class="wrap"><div class="footGrid"><div>${pic(s.logo,s.brand)}<p>${T('იტალიის ტურები, ექსკურსიები და ტრანსფერები ქართულად.')}</p><div class="flex">${social()}</div></div>
    <div><h3>${T('მოგზაურობა')}</h3><a href="/tours">${T('იტალიის ტურები')}</a><a href="/tours?group=walk">${T('ექსკურსიები')}</a><a href="/destinations">${T('მიმართულებები')}</a><a href="/saved">${T('რჩეულები')}</a></div>
    <div><h3>${e(s.brand)}</h3>${navItems.slice(2).map(([p,l])=>`<a href="${p}">${e(l)}</a>`).join('')}${adminLink()}</div>
-   <div><h3>${T('დაგვიკავშირდი')}</h3><p>${icon('MapPin')}${e(s.address)}</p>${phone()}<a href="${e(baseChat)}" ${ext}>${icon(mark)}${msg}</a>${request()}</div></div>
+   <div><h3>${T('დაგვიკავშირდი')}</h3><p>${icon('MapPin')}${e(s.address)}</p>${phone()}<a href="${e(baseChat)}" ${ext}>${icon(mark)}${msg}</a>${secondary}${request()}</div></div>
    <div class="copyright">© ${new Date().getFullYear()} ${e(s.brand)}<span class="flag"></span></div></div></footer>
    ${contact('waLink floatChat','') }${bar()}<dialog id="overlay" aria-label="${T('დამატებითი ინფორმაცია')}"></dialog><div role="status" id="notice"></div>`;
  }
@@ -371,7 +373,7 @@ export function portal(model,url,saved=[]){
    case '/saved':return heading(T('რჩეულები'))+`<h1>${T('რჩეულები')}</h1>`+(shortlist.length?`<div class="stayCall"><p>${T('გაუგზავნე გოჩას შენი რჩეულების სია და ერთად დაგეგმეთ მოგზაურობა.')}</p>${request(T('სიის გაგზავნა'))}</div>`+grid(shortlist):empty(true));
    case '/services':return heading(s.servicesHeading)+'<h1>'+e(s.servicesHeading)+'</h1><div class="grid services">'+services.map(x=>`<a href="${serviceURL(x)}">${icon(svcIcon[x.icon])}<h3>${e(x.title)}</h3><p>${e(x.body)}</p><strong>${e(x.price)}</strong></a>`).join('')+'</div>'+questions();
    case '/about':return `${heading(s.aboutHeading)}<div class="pair about">${pic(s.aboutImage,s.aboutHeading)}<div><h1>${e(s.aboutHeading)}</h1><p>${e(s.about)}</p>${contact('btn',T('დაგვიკავშირდი'))}</div></div>${questions()}`;
-   case '/contact':return `${heading(T('კონტაქტი'))}<div class="pair inquiry"><div class="contact"><h1>${T('დაგვიკავშირდი')}</h1><p>${e(s.brand)} · ${e(s.address)}</p>${phone()}${contact('btn')}<div class="flex">${social()}</div></div>${quote()}</div>${questions()}`;
+   case '/contact':return `${heading(T('კონტაქტი'))}<div class="pair inquiry"><div class="contact"><h1>${T('დაგვიკავშირდი')}</h1><p>${e(s.brand)} · ${e(s.address)}</p>${phone()}${contact('btn')}${secondary}<div class="flex">${social()}</div></div>${quote()}</div>${questions()}`;
    default:return `<h1>${T('გვერდი ვერ მოიძებნა')}</h1><a class="btn" href="/">${T('მთავარზე დაბრუნება')}</a>`;
   }
  }
@@ -379,5 +381,5 @@ export function portal(model,url,saved=[]){
  function render(){return header()+`<main class="${path==='/'?'home':'wrap inner'}">${path==='/'?home():inner()}</main>`+footer()}
  const links=renderFragment=>(...args)=>languageLinks(renderFragment(...args),lang);
  return {title,lang,data,path,service,current,shortlist,chat,catTitle,gallery,lightbox,message,quote,area,
-  render:links(render),menu:links(menu),suggestions:links(suggestions),searchBox:links(searchBox),stayGrid:links(stayGrid),results:links(results)};
+  previewCard:()=>`<main class="wrap block">${grid([current])}</main>`,render:links(render),menu:links(menu),suggestions:links(suggestions),searchBox:links(searchBox),stayGrid:links(stayGrid),results:links(results)};
 }

@@ -1,3 +1,5 @@
+import {portal} from './view.js';
+import {published} from './catalog.js';
 import {flagImages} from './flags.js';
 import {languages,fields} from './locales.js';
 import {groups,units} from './italy';
@@ -79,9 +81,41 @@ function Media({kind,field,title,value,update,library,taken,busy,setUpload,showE
  <label className="upload"><ImagePlus size={18}/>{busy===field?'იტვირთება…':'ფოტოს ატვირთვა'}<input type="file" disabled={!!busy} accept="image/jpeg,image/png,image/webp" onChange={upload}/></label>
  <p>JPG, PNG ან WebP · მაქსიმუმ 6 მბ</p></fieldset>
 }
+function DraftPreview({kind,value,data,locale,dismiss}){
+ const dialog=useRef(),box=useRef();
+ const [mobile,setMobile]=useState(true),[width,setWidth]=useState(0);
+ const [card,setCard]=useState(false);
+ useEffect(()=>{
+  const node=dialog.current;
+  node.showModal();
+  const observer=new ResizeObserver(([entry])=>setWidth(entry.contentRect.width));
+  observer.observe(box.current);
+  return ()=>{observer.disconnect();node.close()};
+ },[]);
+ const slide=kind==='slides';
+ const draft={...value,visible:true,days:Number(value.days)||1};
+ const model=published({...data,[kind]:[draft,...data[kind].filter(x=>x.id!==draft.id)]});
+ const route=slide?'/':(kind==='posts'?'/blog/':'/tours/')+draft.id;
+ const view=portal({data:model,lang:locale},new URL(route,location.origin));
+ const content=card?view.previewCard():view.render();
+ const size=mobile?390:1280;
+ const scale=Math.min(1,width/size);
+ const doc='<!doctype html><html lang="'+locale+'"><head><link rel="stylesheet" href="/app.css"><style>body{pointer-events:none}*{animation:none!important;transition:none!important}</style></head><body><div id="root" inert>'+content+'</div></body></html>';
+ return <dialog ref={dialog} className="draftPreview" aria-label="წინასწარი ნახვა" onCancel={e=>{e.preventDefault();e.stopPropagation();dismiss()}}>
+ <div className="previewBar">
+ <button type="button" aria-pressed={mobile} onClick={()=>setMobile(true)}>ტელეფონი</button>
+ <button type="button" aria-pressed={!mobile} onClick={()=>setMobile(false)}>კომპიუტერი</button>
+ {!slide&&<button type="button" onClick={()=>setCard(!card)}>{card?'სრული გვერდი':'ბარათი'}</button>}
+ <button type="button" onClick={dismiss}>დახურვა ×</button>
+ </div>
+ <div ref={box} className="previewBox">{width>0&&<iframe key={String(mobile)+card} title="წინასწარი ნახვა" sandbox="allow-same-origin" srcDoc={doc} style={{width:size,height:box.current.clientHeight/scale,transform:'scale('+scale+')'}}/>}</div>
+ </dialog>
+}
+
 function Editor({kind,item,data,onSave,onClose,busy}){
  const [value,set]=useState(item),[uploading,upload]=useState(''),[error,showError]=useState('');
  const ref=useRef(),collection=sections.includes(kind),tour=kind==='tours',postItem=kind==='posts',service=kind==='services',faq=kind==='faq',slide=kind==='slides';
+ const [preview,setPreview]=useState(false);
  const isNew=collection&&!data[kind].some(x=>x.id===item.id);
  const dirty=JSON.stringify(item)!==JSON.stringify(value);
  useEffect(()=>{const dialog=ref.current;dialog.showModal();return()=>dialog.close()},[]);
@@ -118,6 +152,9 @@ function Editor({kind,item,data,onSave,onClose,busy}){
    changeLocale('ka');return showError('ჯერ შეავსე სავალდებულო ველები ქართულად. თარგმანები შენარჩუნებულია.');
   }
   if(kind==='contacts'){
+   copy.whatsapp2=copy.whatsapp2.replace(/[ ()-]/g,'').replace(/^00/,'+');
+   if(copy.whatsapp2&&!copy.whatsapp2.startsWith('+'))copy.whatsapp2='+'+copy.whatsapp2;
+   if(copy.whatsapp2&&!/^\+[1-9][0-9]{7,14}$/.test(copy.whatsapp2))return showError('მეორე ნომერი ქვეყნის კოდით მიუთითე.');
    const digits=copy.whatsapp.replace(/[ ()-]/g,'').replace(/^00/,'+');
    copy.whatsapp=digits&&!digits.startsWith('+')?'+'+digits:digits;
    if(copy.whatsapp&&!/^\+[1-9][0-9]{7,14}$/.test(copy.whatsapp))return showError('მიუთითე ნომერი ქვეყნის კოდით, მაგალითად +39 და სრული ნომერი.');
@@ -136,7 +173,8 @@ function Editor({kind,item,data,onSave,onClose,busy}){
   {locale!=='ka'&&<p>ცარიელ ველში ქართული ტექსტი გამოჩნდება. ფასი და ფოტოები ყველა ენისთვის საერთოა.</p>}
  </div>}
  {kind==='contacts'&&<>
-  {field('whatsapp','WhatsApp ნომერი ქვეყნის კოდით',{type:'tel',required:false,maxLength:24,placeholder:'+39 …'})}
+  {field('whatsapp2','მეორე ნომერი · WhatsApp და ზარები',{type:'tel',required:false,maxLength:24})}
+  {field('whatsapp','მთავარი ნომერი · WhatsApp და ზარები',{type:'tel',required:false,maxLength:24,placeholder:'+39 …'})}
   <p>ცარიელი ველის შემთხვევაში WhatsApp-ის ნაცვლად სტუმრები Messenger-ით დაგიკავშირდებიან.</p>
   {field('address','ქალაქი და ქვეყანა')}
   {field('facebook','Facebook',{type:'url',maxLength:500})}{field('messenger','Messenger (m.me)',{type:'url',maxLength:500})}
@@ -187,7 +225,8 @@ function Editor({kind,item,data,onSave,onClose,busy}){
   </>}
   {toggle('visible','გამოჩნდეს საიტზე')}
  </>}
- <div className="editorFoot">{error&&<div className="warning" role="alert">{error}</div>}<div className="row"><button type="button" onClick={close}>გაუქმება</button><button type="submit" disabled={busy||!!uploading} className="btn"><Save size={18}/>{busy?'ინახება…':'შენახვა'}</button></div></div>
+ {preview&&<DraftPreview kind={kind} value={value} data={data} locale={locale} dismiss={()=>setPreview(false)}/>}
+ <div className="editorFoot">{(tour||postItem||slide)&&<button type="button" disabled={!value.image||!!uploading} onClick={()=>setPreview(true)}><Eye size={18}/>წინასწარი ნახვა</button>}{error&&<div className="warning" role="alert">{error}</div>}<div className="row"><button type="button" onClick={close}>გაუქმება</button><button type="submit" disabled={busy||!!uploading} className="btn"><Save size={18}/>{busy?'ინახება…':'შენახვა'}</button></div></div>
  </form></dialog>
 }
 const summaries={

@@ -38,6 +38,10 @@ export function upgrade(data){
   guideTitle:'გაიცანი გოჩა — შენი გიდი იტალიაში',
   guideIntro:'რომში ვცხოვრობ და სტუმრებს ამ ქალაქის ამბებს ქართულად ვუყვები. კოლიზეუმის შემდეგ შეგვიძლია ავენტინზე ავიდეთ და გასაღების ჭუჭრუტანიდან წმინდა პეტრეს გუმბათს გავხედოთ. მომწერე, რისი ნახვა გინდა და რამდენი დრო გაქვს. მარშრუტს ერთად შევადგენთ.',
   ...data.settings};
+ if(settings.whatsapp2===undefined){
+  if(settings.whatsapp==='+393298156081')settings.whatsapp='+393274154620';
+  settings.whatsapp2='+393298156081';
+ }
  const slides=data.slides??legacySlides(settings);
  const cover=slides.find(x=>x.visible);
  return {...data,settings:{...settings,cover:cover.image,location:cover.title},slides,

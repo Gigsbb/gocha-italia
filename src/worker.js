@@ -24,6 +24,7 @@ function valid(data){
   if(typeof initial==='string'&&!hasText(s[key],key==='logo'||key==='aboutImage'?300:80))return false;
  }
  if(!hasText(s.firstLine,12)||!hasText(s.secondLine,12))return false;
+ if(typeof s.whatsapp2!=='string'||(s.whatsapp2&&(!/^\+[1-9][0-9]{7,14}$/.test(s.whatsapp2)||s.whatsapp2===s.whatsapp)))return false;
  if(s.whatsapp!==''&&!/^\+[1-9][0-9]{7,14}$/.test(s.whatsapp))return false;
  if(!validLink(s.facebook,'facebook.com')||!validLink(s.messenger,'m.me')||(s.instagram&&!validLink(s.instagram,'instagram.com'))||(s.tiktok&&!validLink(s.tiktok,'tiktok.com')))return false;
  for(const k of sections){

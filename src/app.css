@@ -766,3 +766,6 @@ dialog.finder[open]{display:flex;flex-direction:column;overflow:hidden;max-heigh
  .finder .modalSearch{margin-top:8px}
  .finder .close{top:3px}
 }
+.recipientPicker{margin:auto;padding:24px;width:min(94vw,390px)}
+.recipientPicker button{position:absolute;right:12px;top:12px;font-size:26px;width:44px;height:44px}
+.recipientPicker a{display:flex;width:100%;margin-top:14px;white-space:normal}

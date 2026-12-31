@@ -23,7 +23,7 @@ test('All public routes and internal links render in Georgian',async()=>{
   assert.equal(res.status,200,url)
   const text=await res.text()
   assert.match(text,/<html lang="ka">/)
-  assert.match(text,/href="https:\/\/wa.me\/393298156081"/)
+  assert.match(text,/href="https:\/\/wa.me\/393274154620"/)
   assert.doesNotMatch(text,/mailto:|owner@example|@gmail|undefined/)
   assert.match(text,/<main/)
   for (const [,href] of text.matchAll(/href="(\/[^"]*)"/g)){
@@ -245,10 +245,13 @@ test('Legacy duplicate Positano cover is corrected with no loss of other edits',
  data.settings.cover='/img/roma.webp'
  data.settings.location='პოზიტანო, იტალია'
  data.settings.whatsapp='+393298156081'
+ delete data.settings.whatsapp2
  data.tours[0].price='140 €'
  db.prepare('UPDATE site_content SET body=? WHERE id=1').run(JSON.stringify(data))
  const doc=await read()
  assert.equal(doc.data.tours[0].price,'140 €')
+ assert.equal(doc.data.settings.whatsapp,'+393274154620')
+ assert.equal(doc.data.settings.whatsapp2,'+393298156081')
  assert.equal(doc.data.settings.cover,'/img/amalfi.webp')
  assert.deepEqual(doc.data.slides.map(x=>x.image),['/img/amalfi.webp','/img/roma.webp','/img/it1.webp'])
  const home=await (await get('/')).text()
@@ -281,7 +284,8 @@ test('Rejects duplicates and empty sliders, supports new slides, galleries and h
 test('Every visitor page has a WhatsApp link with the selected trip context',async()=>{
  for(const url of ['/','/tours','/blog','/blog/angelo','/tours/rome','/saved']){
   const html=await (await get(url)).text()
-  assert.match(html,/class="waLink floatChat" href="https:\/\/wa.me\/393298156081\?text=/)
+  assert.ok(html.includes('href="tel:+393298156081"')&&html.includes('href="https://wa.me/393298156081"'))
+  assert.match(html,/class="waLink floatChat" href="https:\/\/wa.me\/393274154620\?text=/)
  }
  const link=chatLink('+393298156081','რომი და ტრასტევერე','21.04.2031',4)
  const text=new URL(link).searchParams.get('text')

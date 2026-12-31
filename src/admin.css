@@ -161,3 +161,10 @@ select{padding-right:38px;min-height:48px}
  .editor{max-height:92dvh}
  .editorTop{top:-1px}
 }
+.draftPreview{margin:auto;width:min(96vw,1340px);height:94dvh;max-width:none;max-height:none;padding:0;border:0;border-radius:16px}
+.draftPreview[open]{display:flex;flex-direction:column}
+.previewBar{display:flex;gap:6px;padding:10px;flex-wrap:wrap;justify-content:center}
+.previewBar button[aria-pressed=true]{background:#041933;color:white}
+.previewBox{flex:1;min-height:0;overflow:hidden;background:#dae2ed;display:flex;justify-content:center}
+.previewBox iframe{border:none;flex:none;max-width:none;transform-origin:top center;background:white}
+.editorFoot>button{margin-bottom:8px}

@@ -2,7 +2,7 @@ import tours from './tours.json';
 
 export default {
  settings: {
-   whatsapp: '+393298156081', facebook:'https://www.facebook.com/profile.php?id=61592921765873',
+   whatsapp: '+393274154620', whatsapp2: '+393298156081', facebook:'https://www.facebook.com/profile.php?id=61592921765873',
    instagram:'',tiktok:'',messenger:'https://m.me/61592921765873',
    slogan:'დაგეგმე მოგზაურობა გოჩასთან ერთად',
    cover:'/img/amalfi.webp',location:'პოზიტანო, იტალია',
