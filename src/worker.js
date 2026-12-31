@@ -1,6 +1,5 @@
-import {renderToString} from 'react-dom/server.edge';
-import {createElement} from 'react';
-import {makeView} from './view';
+import {portal} from './view.js';
+import {groups,units} from './italy.js';
 import defaults from './content.js';
 import {upgrade,published,sections,listIssue,serviceIcons,labels} from './catalog.js';
 import assets from 'embedded:assets';
@@ -33,7 +32,7 @@ function valid(data){
  if(!services.every(x=>Object.hasOwn(serviceIcons,x.icon)&&['catalog','contact'].includes(x.action)&&(!x.price||hasText(x.price,55))))return false;
  if(![...tours,...posts].every(x=>imagePath(x.image)&&x.gallery.every(imagePath)))return false;
  if(!posts.every(x=>hasText(x.category,60)&&(!x.source||validLink(x.source,'facebook.com'))))return false;
- return tours.every(x=>hasText(x.city,80)&&hasText(x.region,80)&&Number.isInteger(x.days)&&x.days>0&&x.days<=365&&typeof x.price==='string'&&x.price.length<=55);
+ return tours.every(x=>Object.hasOwn(groups,x.group)&&Object.hasOwn(units,x.unit)&&['overview','included','excluded'].every(k=>x[k]===undefined||typeof x[k]==='string'&&x[k].length<=1500)&&hasText(x.city,80)&&hasText(x.region,80)&&Number.isInteger(x.days)&&x.days>0&&x.days<=365&&typeof x.price==='string'&&x.price.length<=55);
 }
 const getData=async env=>{
  const record=await env.DB.prepare('SELECT revision,body FROM site_content WHERE id = 1').first();
@@ -47,7 +46,7 @@ async function save(req,env){
  try{
   d=JSON.parse(raw);
   if(!Number.isSafeInteger(d.revision)||d.revision<0)throw Error();
-  if(!d.data.slides)return json({error:'განაახლე გვერდი და თავიდან სცადე.'},409);
+  if(!d.data.slides||d.data.edition!==4)return json({error:'განაახლე გვერდი და თავიდან სცადე.'},409);
   const issue=listIssue(d.data);
   if(issue)return json({error:issue},400);
   if(!valid(d.data))throw Error();
@@ -74,9 +73,9 @@ function page(model,path,url,status=200){
  const {data}=model;
  const bundle=model.admin?'editor':'app';
  const entry=path.startsWith('/tours/')?data.tours.find(item=>path==='/tours/'+item.id):data.posts.find(item=>path==='/blog/'+item.id);
- const title=escape((entry?.title||({'/tours':'ტურები','/blog':'ბლოგი','/saved':'რჩეული ტურები','/admin':'მართვის პანელი'})[path]||'იტალიის ტურები ქართულად')+' | '+data.settings.brand);
+ const title=escape((entry?.title||({'/tours':'ტურები','/blog':'ბლოგი','/services':'სერვისები','/contact':'კონტაქტი','/about':'ჩვენ შესახებ','/destinations':'მიმართულებები','/saved':'რჩეული ტურები','/admin':'მართვის პანელი'})[path]||'იტალიის ტურები ქართულად')+' | '+data.settings.brand);
  const descr=escape(entry?.body.slice(0,160)||data.settings.about.split('\n')[0]);
- return response(`<!doctype html><html lang="ka"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${title}</title><meta name="theme-color" content="#041933"><link rel="icon" href="${escape(data.settings.logo)}"><meta name="description" content="${descr}"><meta property="og:title" content="${title}"><meta property="og:description" content="${descr}"><meta property="og:image" content="${escape(new URL(entry?.image||data.settings.cover,url).href)}">${path==='/'?'<link rel="preload" as="image" href="'+escape(data.settings.cover)+'">':''}<link rel="preload" href="/fonts/ka.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/${bundle}.css"></head><body><div id="root">${model.admin?'':renderToString(createElement(makeView(model,url)))}</div><script id="state" type="application/json">${JSON.stringify(model).replaceAll('<','\\u003c')}</script><script src="/${bundle}.js" defer></script></body></html>`,status,'text/html; charset=utf-8');
+ return response(`<!doctype html><html lang="ka"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${title}</title><meta name="theme-color" content="#041933"><link rel="icon" href="${escape(data.settings.logo)}"><meta name="description" content="${descr}"><meta property="og:title" content="${title}"><meta property="og:description" content="${descr}"><meta property="og:image" content="${escape(new URL(entry?.image||data.settings.cover,url).href)}">${path==='/'?'<link rel="preload" as="image" href="'+escape(data.settings.cover)+'">':''}<link rel="preload" href="/fonts/${model.admin?'ka':'georgian-700'}.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/${bundle}.css"></head><body><div id="root">${model.admin?'':portal(model,url).render()}</div><script id="state" type="application/json">${JSON.stringify(model).replaceAll('<','\\u003c')}</script><script src="/${bundle}.js" defer></script></body></html>`,status,'text/html; charset=utf-8');
 }
 async function handle(req,env){
  const url=new URL(req.url), path=url.pathname.replace(/\/+$/,'')||'/';
@@ -105,7 +104,7 @@ async function handle(req,env){
  const {data,revision}=await getData(env);
  if(admin)return page({data,revision,admin:true},path,url);
  const pub=published(data);
- const found=['/','/tours','/blog','/saved'].includes(path)||pub.tours.some(t=>path==='/tours/'+t.id)||pub.posts.some(p=>path==='/blog/'+p.id);
+ const found=['/','/tours','/blog','/saved','/services','/contact','/about','/destinations'].includes(path)||pub.services.some(x=>path==='/services/'+x.id)||pub.tours.some(t=>path==='/tours/'+t.id)||pub.posts.some(p=>path==='/blog/'+p.id);
  return page({data:pub,adminPath:owner?'/admin':undefined,found},path,url,found?200:404);
 }
 export default {async fetch(req,env){try{return await handle(req,env)}catch(e){console.error(e.message);return response('სცადეთ ხელახლა',500)}}};

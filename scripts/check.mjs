@@ -15,9 +15,9 @@ const save=(data,auth=owner)=>request('/api/content',JSON.stringify(data),auth)
 const read=async()=>JSON.parse((await (await get('/admin',owner)).text()).match(/id="state" type="application\/json">(.+?)<\/script>/)[1])
 test('All public routes and internal links render in Georgian',async()=>{
  let {data}=await read()
- assert.equal(data.tours.length,8)
+ assert.equal(data.tours.length,32)
  assert.equal(data.posts.length,5)
- const urls=new Set(['/','/saved','/tours','/blog',...data.tours.map(t=>'/tours/'+t.id),...data.posts.map(t=>'/blog/'+t.id)])
+ const urls=new Set(['/','/about','/services','/contact','/destinations',...data.services.map(x=>'/services/'+x.id),'/saved','/tours','/blog',...data.tours.map(t=>'/tours/'+t.id),...data.posts.map(t=>'/blog/'+t.id)])
  for(const url of urls){
   const res=await get(url)
   assert.equal(res.status,200,url)
@@ -41,15 +41,15 @@ test('Search filters by city and carries the requested date and passenger count'
 })
 test('Images, fonts and application assets available and intact',async()=>{
  for(const name of fs.readdirSync('public',{recursive:true})){
-  if(!fs.statSync('public/'+name).isFile())continue;
+  if(name.startsWith('icons/')||!fs.statSync('public/'+name).isFile())continue;
   const r=await get('/'+name)
   assert.equal(r.status,200)
   assert.deepEqual(Buffer.from(await r.arrayBuffer()),fs.readFileSync('public/'+name))
  }
- assert.match(await (await get('/app.css')).text(),/max-width:700px/)
+ assert.match(await (await get('/app.css')).text(),/max-width:767px/)
  const script=await (await get('/app.js')).text()
  assert.doesNotMatch(script,/ADMIN_EMAIL|@gmail|mailto:/)
- assert.ok(script.length>120000)
+ assert.doesNotMatch(script,/react-dom|react.production|ReactDOM/);assert.match(script,/data-search/)
 })
 test('Unauthenticated users, foreign origins and non-owners cannot edit',async()=>{
  assert.match(await (await get('/admin')).text(),/signin-with-chatgpt/)
@@ -106,7 +106,7 @@ test('Header highlights the right destination without drawing over its text',asy
   const html=await (await get(path)).text()
   const header=html.match(/<header[^>]*>(.*?)<\/header>/s)[1]
   const menu=header.match(/<nav[^>]*>(.*?)<\/nav>/s)[1]
-  assert.equal((menu.match(/<svg /g)||[]).length,6)
+  assert.equal((menu.match(/<a /g)||[]).length,6)
   assert.equal((header.match(/aria-current="page"/g)||[]).length,1)
   const selected=header.match(/<a [^>]*aria-current="page"[^>]*>/)[0]
   assert.ok(selected.includes('href="'+target+'"'))
@@ -114,19 +114,22 @@ test('Header highlights the right destination without drawing over its text',asy
  const styles=await (await get('/app.css')).text()
  assert.doesNotMatch(styles,/(?:#menu|nav)\s+a[^{}]*::?(?:before|after)/)
 })
-test('City illustrations and travel artwork resolve on the published routes',async()=>{
- const html=await (await get('/tours')).text()
- const icons=Array.from(html.matchAll(/src="(\/icons\/[^"]+\.webp)"/g),m=>m[1])
- assert.equal(new Set(icons).size,8)
+test('Eight inline SVG services, every itinerary has at least five distinct local photos',async()=>{
  const home=await (await get('/')).text()
- assert.match(home,/src="\/icons\/airplane.webp"/)
- assert.match(home,/src="\/icons\/suitcase.webp"/)
- for(const icon of new Set(icons)){
-  const r=await get(icon)
-  assert.equal(r.headers.get('content-type'),'image/webp')
+ const strip=home.match(/class="serviceBar"[^>]*>(.*?)<\/div>/s)[1]
+ assert.equal((strip.match(/<svg /g)||[]).length,8)
+ const {data}=await read()
+ assert.equal(new Set(data.tours.map(x=>x.city)).size,12)
+ for(const item of [...data.tours,...data.posts]){
+  const images=[item.image,...item.gallery]
+  assert.equal(images.length,new Set(images).size)
+  assert.ok(images.length>=5,item.title)
+  for(const path of images)assert.ok(fs.existsSync('public'+path),path)
  }
+ assert.equal(data.tours.filter(x=>x.group==='stay').length,8)
+ const page=await (await get('/tours?group=stay&city=რომი')).text()
+ assert.equal((page.match(/class="offer-card"/g)||[]).length,1)
 })
-
 import {swipeStep,slideIndex,reorder,chatLink} from '../src/catalog.js'
 test('Owner sees the private controls, visitors never receive the editor',async()=>{
  const visitor={'oai-authenticated-user-id':'other','oai-authenticated-user-email':'other@example.test'}
@@ -201,4 +204,27 @@ test('Every visitor page has a WhatsApp link with the selected trip context',asy
  const link=chatLink('+393298156081','რომი და ტრასტევერე','21.04.2031',4)
  const text=new URL(link).searchParams.get('text')
  assert.ok(text.includes('რომი და ტრასტევერე')&&text.includes('21.04.2031')&&text.includes('4'))
+})
+test('Catalog migration preserves prices and does not restore deleted records or cleared photos',async()=>{
+ const doc=await read()
+ const list=doc.data.tours
+ const key=list.find(x=>x.group==='stay').id
+ const first=list.find(x=>x.group==='tour')
+ first.price='111 €'
+ first.gallery=[]
+ doc.data.tours=list.filter(x=>x.id!==key)
+ assert.equal((await save(doc)).status,200)
+ const after=(await read()).data.tours
+ assert.equal(after.some(x=>x.id===key),false)
+ assert.equal(after.find(x=>x.id===first.id).gallery.length,0)
+ const html=await (await get('/tours/'+first.id+'?people=3')).text()
+ assert.match(html,/data-total>333 €/)
+ assert.equal((await get('/tours/'+key)).status,404)
+})
+test('Offline export is self-contained and contains no owner code',()=>{
+ const html=fs.readFileSync('dist/index.html','utf8')
+ assert.doesNotMatch(html,/<script src=|<link rel="stylesheet"|url\(\/?fonts|ADMIN_EMAIL|\/api\/content|mailto:/)
+ assert.match(html,/id="assets"/)
+ assert.match(html,/data:font\/woff2;base64,/)
+ assert.match(html,/data:image\/webp;base64,/)
 })

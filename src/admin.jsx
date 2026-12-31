@@ -1,10 +1,11 @@
+import {groups,units} from './italy';
 import React,{useState,useEffect,useRef} from 'react';
 import {Pencil,Plus,Save,Check,Trash2,Settings2,Newspaper,MapPinned,ImagePlus,Eye,EyeOff,X,BriefcaseBusiness,Images,MessageCircleQuestion,Search,ChevronUp,ChevronDown,Phone,LayoutTemplate,Copy,Undo2,Image as Picture} from 'lucide-react';
 import {photos,sections,serviceIcons,listIssue,reorder,upgrade} from './catalog';
 
 const pages={
- tours:['ტურები',MapPinned,'ახალი ტური','პირველი ოთხი გამოქვეყნებული ტური მთავარ გვერდზეც ჩანს.'],
- posts:['ბლოგი',Newspaper,'ახალი სტატია','პირველი სამი გამოქვეყნებული სტატია მთავარ გვერდზეც ჩანს.'],
+ tours:['ტურები',MapPinned,'ახალი ტური','შეარჩიე კატეგორია, დაამატე პროგრამა, ფოტოები და ფასი. რიგითობა განსაზღვრავს მთავარ გვერდზე გამოჩენას.'],
+ posts:['ბლოგი',Newspaper,'ახალი სტატია','პირველი ოთხი გამოქვეყნებული სტატია მთავარ გვერდზეც ჩანს.'],
  slides:['სლაიდები',Images,'ახალი სლაიდი','პირველი ხილული ფოტო საიტის გახსნისას გამოჩნდება.'],
  services:['სერვისები',BriefcaseBusiness,'ახალი სერვისი','თითოეულ სერვისს შეგიძლია ფასი და შესაბამისი აიქონი დაუმატო.'],
  faq:['კითხვები და პასუხები',MessageCircleQuestion,'ახალი კითხვა','მთავარი გვერდის ბოლოს ხშირად დასმული კითხვები გამოჩნდება.'],
@@ -29,7 +30,7 @@ function newItem(kind,data){
  const article={...base,image:photos[0].image,gallery:[]};
  return {
   slides:{id,visible,title:photo?.title||'',image:photo?.image||''},
-  tours:{...article,city:'',region:'',days:1,price:''},
+  tours:{...article,group:'tour',unit:'person',city:'',region:'',days:1,price:''},
   posts:{...article,category:'რჩევები',source:''},
   services:{...base,icon:'guide',action:'contact',price:''},
   faq:base
@@ -137,15 +138,24 @@ function Editor({kind,item,data,onSave,onClose,busy}){
  {collection&&<>
   {slide&&<>{media('image','სლაიდის ფოტო')}<p>უკვე გამოყენებული ფოტოები დაბინდულია. ახალი ფოტოს ატვირთვისას მიუთითე შესაბამისი ადგილი.</p></>}
   {field('title',slide?'ადგილის დასახელება':faq?'კითხვა':'სათაური',{maxLength:slide?80:160})}
+  {tour&&dropdown('group','განყოფილება',groups)}
   {tour&&<div className="pair">{field('city','მიმართულება',{maxLength:80})}{field('region','რეგიონი',{maxLength:80})}</div>}
-  {service&&<div className="pair">{dropdown('icon','აიქონი',serviceIcons)}{dropdown('action','დაჭერისას გაიხსნას',{contact:'მოთხოვნის ფორმა',catalog:'ტურების სია'})}</div>}
-  {(tour||service)&&<><div className={tour?'pair':''}>{tour&&field('days','დღეების რაოდენობა',{type:'number',min:1,max:365})}{field('price','ფასი ვალუტით',{maxLength:55,required:false,placeholder:'მაგ. 90 € / ადამიანი'})}</div>
-  {tour&&<p>თუ ფასს არ მიუთითებ, გამოჩნდება „ფასი შეთანხმებით“.</p>}</>}
+  {service&&<div className="pair">{dropdown('icon','აიქონი',serviceIcons)}{dropdown('action','დაჭერისას გაიხსნას',{contact:item.id==='hotel'?'განთავსება და მოთხოვნის ფორმა':'მოთხოვნის ფორმა',catalog:'ტურების სია'})}</div>}
+  {(tour||service)&&<><div className={tour?'pair':''}>{tour&&field('days',value.group==='stay'?'ღამეების რაოდენობა':'დღეების რაოდენობა',{type:'number',min:1,max:365})}{field('price','ფასი ვალუტით',{maxLength:55,required:false,placeholder:'მაგ. 90 € / ადამიანი'})}</div>
+  {tour&&<>
+    {dropdown('unit','ფასის ერთეული',units)}
+    <p>ჯამის დასათვლელად ჩაწერე ერთი თანხა, მაგალითად 90 €. ცარიელი ველი ნიშნავს, რომ ფასი შეთანხმებითაა.</p>
+    {field('overview','მოკლე აღწერა',{rows:3,required:false,maxLength:1000})}
+    <details className="moreEdit"><summary>რა შედის ფასში</summary>
+     {field('included','შედის · თითო პუნქტი ახალ ხაზზე',{rows:3,maxLength:1500,required:false})}
+     {field('excluded','არ შედის · თითო პუნქტი ახალ ხაზზე',{rows:3,maxLength:1500,required:false})}
+    </details>
+  </>}</>}
   {postItem&&field('category','კატეგორია',{maxLength:60})}
   {postItem&&field('source','Facebook პოსტის ბმული',{type:'url',required:false,maxLength:600})}
   {!slide&&field('body',tour?'მარშრუტი':service?'მოკლე აღწერა':faq?'პასუხი':'სტატიის ტექსტი',{rows:service||faq?4:8,maxLength:40000})}
   {(tour||postItem)&&<>
-   <p>სათაურის შემდეგ ტექსტი ახალი ხაზიდან დაიწყე. აბზაცები ცარიელი ხაზით გამოყავი.</p>
+   <p>მრავალდღიან ტურზე თითო დღე ცალკე აბზაცში აღწერე. სათაურის შემდეგ ტექსტი ახალი ხაზიდან დაიწყე. აბზაცები ცარიელი ხაზით გამოყავი.</p>
    {media('image','მთავარი ფოტო')}
    <details className="moreEdit" open={value.gallery.length>0||undefined}><summary>ფოტოგალერეა · {value.gallery.length} / 12</summary>{media('gallery','დამატებითი ფოტოები')}</details>
   </>}
@@ -159,11 +169,11 @@ const summaries={
 };
 export default function Admin({model}){
  const [data,set]=useState(model.data),[rev,setRev]=useState(model.revision),[kind,tab]=useState('tours'),[item,edit]=useState(null),[busy,lock]=useState(false),[msg,notify]=useState(''),[error,warn]=useState('');
- const [query,search]=useState(''),[undo,back]=useState(null);
+ const [group,pickGroup]=useState(''),[query,search]=useState(''),[undo,back]=useState(null);
  const collection=sections.includes(kind),items=collection?data[kind]:[],tour=kind==='tours',setting=data.settings;
- const list=items.filter(x=>[x.title,x.city,x.region,x.category].join(' ').toLowerCase().includes(query.trim().toLowerCase()));
+ const list=items.filter(x=>!tour||!group||group===x.group).filter(x=>[x.title,x.city,x.region,x.category].join(' ').toLowerCase().includes(query.trim().toLowerCase()));
  const [label,Icon,createLabel,help]=pages[kind];
- function choose(k){tab(k);warn('');notify('');search('')}
+ function choose(k){pickGroup('');tab(k);warn('');notify('');search('')}
  async function commit(next,restoring=false){
   if(busy)return;
   const issue=listIssue(next);
@@ -180,7 +190,7 @@ export default function Admin({model}){
   const existing=items.some(i=>i.id===value.id);
   const next=existing?items.map(i=>i.id===value.id?value:i):kind==='slides'?[...items,value]:[value,...items];
   await commit({...data,[kind]:next});
-  if(!existing)search('');
+  if(!existing)search('');if(tour&&group&&group!==value.group)pickGroup('');
  }
  function change(items){commit({...data,[kind]:items}).catch(e=>warn(e.message))}
  function remove(x){if(confirm('წაიშალოს „'+x.title+'“?'))change(items.filter(y=>y.id!==x.id))}
@@ -199,12 +209,13 @@ export default function Admin({model}){
  {kind==='home'&&<button onClick={()=>choose('slides')}><Images size={18}/>სლაიდები</button>}</div>
  </div>:<>
  <p className="help">{help}</p>
+ {tour&&<select aria-label="ტურის კატეგორია" value={group} onChange={e=>pickGroup(e.target.value)}><option value="">ყველა კატეგორია</option>{Object.entries(groups).map(([k,g])=><option key={k} value={k}>{g}</option>)}</select>}
  <div className="filterBar"><label><Search size={19}/><input placeholder="ძებნა" type="search" value={query} onChange={e=>search(e.target.value)} aria-label="ჩანაწერების ძებნა"/></label><span>{items.filter(x=>x.visible).length} ხილული · {items.filter(x=>!x.visible).length} დამალული</span></div>
  {list.map(x=>{
   const index=items.indexOf(x);
   return <article key={x.id} className={!x.visible?'draft':''}>
    {x.image?<img src={x.image} alt=""/>:<div className="itemIcon"><Icon/></div>}
-   <div className="description"><h3>{x.title}</h3><span>{tour?x.days+' დღე · '+(x.price||'ფასი შეთანხმებით'):kind==='slides'?(data.slides.find(y=>y.visible)?.id===x.id?'მთავარი ფოტო':'სლაიდი '+(index+1)):x.category||x.price||x.body}</span>{!x.visible&&<span className="hidden"><EyeOff size={14}/>დამალულია</span>}</div>
+   <div className="description"><h3>{x.title}</h3><span>{tour?groups[x.group]+' · '+x.days+(x.group==='stay'?' ღამე · ':' დღე · ')+(x.price||'ფასი შეთანხმებით'):kind==='slides'?(data.slides.find(y=>y.visible)?.id===x.id?'მთავარი ფოტო':'სლაიდი '+(index+1)):x.category||x.price||x.body}</span>{!x.visible&&<span className="hidden"><EyeOff size={14}/>დამალულია</span>}</div>
    <div className="tools">
     <button className="editItem" disabled={busy} onClick={()=>edit(x)}><Pencil size={16}/>შეცვლა</button>
     <button aria-label={x.visible?'დამალვა':'გამოჩენა'} title={x.visible?'დამალვა':'გამოჩენა'} disabled={busy} onClick={()=>save({...x,visible:!x.visible}).catch(e=>warn(e.message))}>{x.visible?<Eye size={18}/>:<EyeOff size={18}/>}</button>

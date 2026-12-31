@@ -1,0 +1,278 @@
+import {portal,icon,action,total,today} from './view.js';
+import {slideIndex,swipeStep} from './catalog.js';
+
+const $=(s,root=document)=>root.querySelector(s);
+const each=(s,fn,root=document)=>root.querySelectorAll(s).forEach(fn);
+const root=$('#root'),model=JSON.parse($('#state').textContent),{settings,slides,tours,posts}=model.data;
+const offline=!!model.offline,assets=offline?JSON.parse($('#assets').textContent):{};
+// Keep the single-file export small in memory when a photo appears in multiple sections.
+const localImages=new Map();
+function localImage(path){
+ if(!URL.createObjectURL||!assets[path])return assets[path];
+ if(!localImages.has(path)){
+  const [meta,encoded]=assets[path].split(',');
+  const bytes=Uint8Array.from(atob(encoded),c=>c.charCodeAt(0));
+  localImages.set(path,URL.createObjectURL(new Blob([bytes],{type:meta.slice(5,-7)})));
+ }
+ return localImages.get(path);
+}
+const store=(key,value)=>{try{if(value===undefined)return localStorage.getItem(key);localStorage.setItem(key,value)}catch{}};
+const media=matchMedia('(prefers-reduced-motion: reduce)');
+const keys=new Set([...tours.map(x=>x.id),...posts.map(x=>'blog:'+x.id)]);
+let saved=[];
+try{saved=JSON.parse(store('saved')||'[]').filter(k=>keys.has(k))}catch{}
+let viewGroup;
+let paused=media.matches||store('pause-motion')==='true',slide=0,photo=0,timer,toast,view,gesture,lastForm;
+const href=()=>offline?new URL(location.hash.slice(1)||'/','https://offline.local/'):new URL(location.href);
+const markup=html=>offline?html.replace(/src="(\/img\/[^"]+)"/g,(_,p)=>'src="'+localImage(p)+'"').replace(/href="\/(?!\/)/g,'href="#/'):html;
+const dialog=()=>$('#overlay');
+const values=form=>Object.fromEntries(new FormData(form));
+const dataURL=(path,params)=>path+'?'+new URLSearchParams(Object.entries(params).filter(([,v])=>v));
+const localURL=addr=>offline?'#'+addr:addr;
+const reduced=()=>paused||media.matches;
+const open=()=>dialog()?.open;
+
+function theme(dark){
+ document.documentElement.dataset.theme=dark?'dark':'light';
+ const button=$('[data-action=theme]');
+ if(button){button.innerHTML=icon(dark?'Sun':'Moon');button.setAttribute('aria-pressed',String(dark))}
+}
+function remember(){
+ const state=history.state||{};
+ try{history.replaceState({...state,scroll:scrollY,stay:$('.chips [aria-pressed=true]')?.dataset.city||'',slide},'')}catch{}
+}
+function load(restore=false){
+ clearInterval(timer);
+ view=portal(model,href(),saved);
+ if(dialog()?.open)dialog().close();
+ if(offline||restore)root.innerHTML=markup(view.render());
+ if(restore)document.title=view.title+' | '+settings.brand;
+ theme(store('mode')==='dark');
+ viewGroup=$('#filters select[name=group]')?.value;
+ refreshSaved();
+ const state=history.state||{};
+ if($('#booking'))updateBill($('#booking'));
+ if($('.hero')){
+  slide=state.slide||0;
+  showSlide(slide);
+  if(state.stay)setStay(state.stay);
+ }
+ if(restore){
+  root.getAnimations?.().forEach(a=>a.cancel());
+  if(!reduced())$('main').animate?.([{opacity:.65},{opacity:1}],{duration:220});
+  scrollTo({top:state.scroll||0,behavior:'instant'});
+ }
+}
+function go(addr,replace=false){
+ if(!addr.startsWith('/')||addr.startsWith('//'))return;
+ if(!replace)remember();
+ try{history[replace?'replaceState':'pushState']({depth:(history.state?.depth||0)+(replace?0:1),scroll:0},'',localURL(addr))}
+ catch{location.href=localURL(addr);if(offline)load(true);return}
+ load(true);
+}
+function refreshSaved(){
+ const n=$('[data-count]');
+ n.hidden=!saved.length;n.textContent=saved.length;
+ each('[data-key]',b=>b.setAttribute('aria-pressed',String(saved.includes(b.dataset.key))));
+}
+function toggleSave(key){
+ saved=saved.includes(key)?saved.filter(k=>k!==key):[...saved,key];
+ store('saved',JSON.stringify(saved));
+ if(view.path==='/saved'){remember();load(true)}
+ else{view=portal(model,href(),saved);refreshSaved()}
+}
+function setStay(city){
+ each('[data-action=stay]',b=>b.setAttribute('aria-pressed',String(b.dataset.city===city)));
+ $('#stays').innerHTML=markup(view.stayGrid(city));
+}
+function showSlide(i){
+ clearInterval(timer);
+ slide=slideIndex(0,i,slides.length);
+ each('.scene',(x,j)=>x.setAttribute('aria-hidden',String(j!==slide)));
+ each('.dot',(x,j)=>x.setAttribute('aria-pressed',String(j===slide)));
+ $('.sceneTools b').textContent=slides[slide].title;
+ document.documentElement.classList.toggle('paused',paused);
+ const pause=$('.pause');
+ if(!pause)return;
+ pause.setAttribute('aria-label',paused?'გაგრძელება':'შეჩერება');
+ pause.title=pause.getAttribute('aria-label');
+ pause.innerHTML=icon(paused?'Play':'Pause',15);
+ if(!paused)timer=setInterval(()=>{
+  if(!document.hidden&&!open()&&!$('.searchBox:focus-within'))showSlide(slide+1);
+ },settings.interval*1000);
+}
+function modal(body,cls='',title='დამატებითი ინფორმაცია'){
+ const d=dialog();
+ d.className=cls;d.setAttribute('aria-label',title);
+ d.innerHTML=markup((cls==='viewer'?'':action('close','დახურვა','X','round close'))+body);
+ if(!d.open)d.showModal();
+ d.scrollTop=0;
+ if(cls==='finder')$('input',d).focus();
+ else $('button',d)?.focus({preventScroll:true});
+}
+function light(i){
+ photo=slideIndex(0,i,view.gallery(view.current).length);
+ modal(view.lightbox(photo),'viewer','ფოტოგალერეა');
+ $('.thumbnails [aria-pressed=true]')?.scrollIntoView?.({inline:'center',block:'nearest'});
+}
+function turn(step){
+ if(open()&&$('.light'))light(photo+step);
+ else if(!open()&&$('.hero'))showSlide(slide+step);
+}
+function alertUser(text){
+ const n=$('#notice');n.textContent=text;
+ clearTimeout(toast);toast=setTimeout(()=>{n.textContent=''},2300);
+}
+async function copy(text){
+ try{await navigator.clipboard.writeText(text);return true}
+ catch{const field=document.createElement('textarea');field.value=text;(open()?dialog():document.body).append(field);field.select();const done=document.execCommand?.('copy');field.remove();return done}
+}
+function updateBill(form){
+ const v=values(form);
+ const sum=$('[data-total]',form);
+ if(sum)sum.textContent=total(view.current,v.people,v.nights);
+ const direct=$('.booking .options a[aria-label="WhatsApp"]');
+ if(direct&&form.id==='booking')direct.href=view.chat(view.current.title+(v.nights?' · '+v.nights+' ღამე':''),v.date,v.people);
+ if(form.elements.returnDate)form.elements.returnDate.min=v.date||today();
+}
+function increment(b,step){
+ const field=$('input',b.parentElement),form=field.form;
+ field.value=Math.min(field.name==='people'?50:365,Math.max(1,+field.value+step));
+ updateBill(form);
+}
+function ask(){
+ modal(view.quote(view.current,view.service,$('#booking')?values($('#booking')):{}),'','მოთხოვნა');
+}
+function suggest(input){
+ const panel=$('.suggest',input.form);
+ panel.innerHTML=markup(view.suggestions(input.value));panel.hidden=false;input.setAttribute('aria-expanded','true');
+}
+function hideSuggest(){
+ const panel=$('.hero .suggest');
+ if(panel){panel.hidden=true;$('.hero input[type=search]').setAttribute('aria-expanded','false')}
+}
+function filter(form){
+ const q=values(form);
+ if(q.group!==viewGroup){
+  viewGroup=q.group;
+  go(dataURL('/tours',q),true);return;
+ }
+ $('#results').innerHTML=markup(view.results(q));$('#catTitle').textContent=view.catTitle(q);
+ const u=dataURL('/tours',q);
+ try{history.replaceState(history.state,'',localURL(u))}catch{}
+}
+function confirmMessage(form){
+ const v=values(form);
+ lastForm={v,inline:!form.closest('dialog')};
+ modal(view.message(v),'','შეტყობინება მზადაა');
+}
+document.addEventListener('submit',ev=>{
+ const form=ev.target;
+ ev.preventDefault();
+ if(form.hasAttribute('data-search')){
+  const v=values(form);v.q=v.q.trim();
+  if(v.q)v.group='all';
+  go(dataURL('/tours',v));
+ }else if(form.id==='filters')filter(form);
+ else if(form.id==='booking')ask();
+ else if(form.id==='request')confirmMessage(form);
+});
+document.addEventListener('input',ev=>{
+ const input=ev.target,form=input.form;
+ if(!form)return;
+ if(form.id==='filters')filter(form);
+ else if(input.name==='q')suggest(input);
+ else if(form.hasAttribute('data-search')&&input.name==='date')$('output',form).textContent=input.value?input.value.split('-').reverse().join('.'):'აირჩიე თარიღი';
+ else updateBill(form);
+});
+document.addEventListener('focusin',ev=>{
+ const t=ev.target;
+ if(t.name==='q'&&t.closest('[data-search]'))suggest(t);
+ else if(!t.closest('.suggest'))hideSuggest();
+});
+document.addEventListener('click',async ev=>{
+ const target=ev.target;
+ if(!target.closest('.searchBox'))hideSuggest();
+ if(target.closest('.when input')){try{target.showPicker?.()}catch{}}
+ if(target===dialog()){dialog().close();return}
+ const a=target.closest('a');
+ if(a){
+  if(ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.altKey||ev.button||a.target)return;
+  let h=a.getAttribute('href');
+  if(offline)h=h.slice(1);
+  if(!h.startsWith('/')||h.startsWith('//')||h===model.adminPath)return;
+  ev.preventDefault();
+  if(a.closest('.suggest')&&a.closest('.hero')){
+   const {date,people}=values(a.closest('form'));
+   const u=new URL(h,'https://local.invalid/');
+   if(date)u.searchParams.set('date',date);
+   u.searchParams.set('people',people);h=u.pathname+u.search;
+  }
+  go(h);return;
+ }
+ const thumb=target.closest('[data-photo]');
+ if(thumb){light(+thumb.dataset.photo);return}
+ const b=target.closest('[data-action]');
+ if(!b)return;
+ switch(b.dataset.action){
+  case 'theme':theme(document.documentElement.dataset.theme!=='dark');store('mode',document.documentElement.dataset.theme);break;
+  case 'menu':modal('<h2>მენიუ</h2>'+view.menu(),'','მენიუ');break;
+  case 'search':modal('<h2>ძებნა</h2>'+view.searchBox(true),'finder','ძებნა');break;
+  case 'close':dialog().close();break;
+  case 'next':turn(1);break;
+  case 'prev':turn(-1);break;
+  case 'slide':showSlide(+b.dataset.index);break;
+  case 'pause':paused=!paused;store('pause-motion',String(paused));showSlide(slide);break;
+  case 'stay':setStay(b.dataset.city);break;
+  case 'save':toggleSave(b.dataset.key);break;
+  case 'back':if(history.state?.depth)history.back();else go(view.current?view.current.group?'/tours':'/blog':'/',true);break;
+  case 'quote':ask();break;
+  case 'plus':case 'minus':increment(b,b.dataset.action==='plus'?1:-1);break;
+  case 'edit':
+   if(lastForm.inline){dialog().close();break}
+   ask();
+   for(const [k,v] of Object.entries(lastForm.v))if($('#request').elements[k])$('#request').elements[k].value=v;
+   updateBill($('#request'));break;
+  case 'copy':b.textContent=await copy($('.confirm textarea').value)?'დაკოპირდა':'მონიშნე ტექსტი';break;
+  case 'share':
+   try{
+    if(navigator.share&&!offline)await navigator.share({title:view.title,url:location.href});
+    else alertUser(await copy(offline?view.title:location.href)?'დაკოპირდა':'კოპირება ვერ მოხერხდა');
+   }catch(error){if(error.name!=='AbortError')alertUser('გაზიარება ვერ მოხერხდა')}
+   break;
+ }
+});
+document.addEventListener('keydown',ev=>{
+ const t=ev.target.closest?ev.target:document.activeElement;
+ if(ev.key==='Escape'){hideSuggest();return}
+ if(t.closest('[data-search]')&&['ArrowDown','ArrowUp'].includes(ev.key)){
+  ev.preventDefault();const form=t.closest('form'),entries=[$('input[name=q]',form),...form.querySelectorAll('.suggest a')];
+  entries[slideIndex(entries.indexOf(t),ev.key==='ArrowDown'?1:-1,entries.length)].focus();return;
+ }
+ if(t.closest('input,textarea,select')||!['ArrowLeft','ArrowRight'].includes(ev.key))return;
+ if($('.light')||t.closest('.hero')){ev.preventDefault();turn(ev.key==='ArrowRight'?1:-1)}
+});
+document.addEventListener('pointerdown',ev=>{
+ const area=ev.target.closest('.hero,.light section');
+ if(!area||!ev.isPrimary||ev.target.closest('a,button,input,select,label'))return;
+ gesture={id:ev.pointerId,x:ev.clientX,y:ev.clientY,width:area.clientWidth};
+});
+document.addEventListener('pointercancel',()=>gesture=null);
+document.addEventListener('pointerup',ev=>{
+ if(!gesture||gesture.id!==ev.pointerId)return;
+ const step=swipeStep(ev.clientX-gesture.x,ev.clientY-gesture.y,gesture.width);
+ gesture=null;
+ if(step)turn(step);
+});
+document.addEventListener('error',ev=>{
+ const img=ev.target;
+ if(img.tagName!=='IMG'||img.dataset.failed)return;
+ img.dataset.failed='1';img.src=assets['/img/roma.webp']||'/img/roma.webp';
+},true);
+media.addEventListener?.('change',()=>{paused=media.matches||store('pause-motion')==='true';if($('.hero'))showSlide(slide)});
+if('scrollRestoration'in history)history.scrollRestoration='manual';
+window.addEventListener('popstate',()=>load(true));
+window.addEventListener('pagehide',remember);
+load(false);
+if(view.path==='/saved'&&saved.length&&!offline)load(true);
+each('img',img=>{if(img.complete&&!img.naturalWidth)img.dispatchEvent(new Event('error'))});

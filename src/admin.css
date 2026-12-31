@@ -1,3 +1,34 @@
+@font-face{font-family:GeorgiaSans;src:url(/fonts/ka.woff2) format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+10A0-10FF,U+1C90-1CBF,U+2D00-2D2F}
+@font-face{font-family:GeorgiaSans;src:url(/fonts/latin.woff2) format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0100-024F,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:Vibes;src:url(/fonts/script.woff2) format('woff2');font-display:swap}
+:root{--navy:#031831;--ink:#0a213d;--gold:#f6bd59;--darkgold:#c38521;--muted:#586576;--line:#e0e5eb;--wash:#f5f7fa;--wide:1260px;color:var(--ink);font:16px/1.6 GeorgiaSans,Arial,sans-serif;scroll-behavior:smooth}
+*{box-sizing:border-box}
+body,h1,h2,h3,p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer;background:none;border:0;padding:0}
+button:disabled{opacity:.42;cursor:default}
+a:focus-visible,button:focus-visible{outline:3px solid #d99219;outline-offset:5px}
+input,textarea,select{min-width:0;padding:11px 13px;border:1px solid #cfd7e1;border-radius:10px;display:block;width:100%;background:#fff}
+input:focus,textarea:focus,select:focus{outline:2px solid #2175a3}
+textarea{resize:vertical}
+img,svg{display:block;flex-shrink:0}
+img{max-width:100%}
+h1,h2,h3{line-height:1.35;letter-spacing:-.027em;overflow-wrap:anywhere}
+h1{font-size:clamp(2rem,3vw,3rem);font-weight:800}
+h2{font-size:clamp(1.7rem,2.32vw,2.25rem);font-weight:780}
+h3{font-size:1.22rem}
+.shell{width:min(88%,var(--wide));margin-inline:auto}
+.btn,.row,.admin button{display:inline-flex;align-items:center;justify-content:center;gap:10px}
+.btn{font-size:1rem;font-weight:730;border-radius:12px;background:var(--gold);color:var(--navy);padding:14px 25px;line-height:1.5;min-height:50px;transition:background-color .2s,transform .2s}
+.btn:hover{background:#ffd178;}
+.row{justify-content:space-between;width:100%}
+header{background:var(--navy);color:#fff}
+header{position:relative;z-index:10;border-bottom:1px solid #ffffff18}
+dialog{color:var(--ink);border:0;border-radius:22px;max-width:min(510px,94vw);max-height:92dvh;padding:0;width:100%}
+dialog::backdrop{background:#02132dc7;}
+body:has(dialog[open]){overflow:hidden}
+.admin .actions{display:flex;gap:10px;flex-wrap:wrap}.picker{max-height:252px;overflow:auto}.admin .filterBar+article{margin-top:16px}
 .admin{min-height:100vh;background:var(--wash);padding-bottom:80px}
 .admin header .row{display:flex;width:min(90%,var(--wide));gap:20px;padding-block:14px}
 .admin header img{object-fit:contain;border-radius:50%}

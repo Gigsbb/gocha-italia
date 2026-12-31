@@ -1,6 +1,5 @@
 import {createRoot} from 'react-dom/client';
 import Admin from './admin';
-import './app.css';
 import './admin.css';
 
 const model=JSON.parse(document.getElementById('state').textContent);

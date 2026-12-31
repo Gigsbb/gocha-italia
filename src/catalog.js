@@ -1,9 +1,10 @@
+import {enrich,photoLibrary} from './italy.js';
 export const photos = [
  ['amalfi','პოზიტანო, იტალია'],['roma','რომი, იტალია'],['it1','ვატიკანი, რომი'],
  ['aventino','ავენტინი, რომი'],['it3','ტოსკანა, იტალია'],['it4','კოლიზეუმი, რომი'],
  ['it5','ვენეცია, იტალია'],['it6','ფლორენცია, იტალია'],['it7','კომოს ტბა, იტალია'],
  ['it8','პოზიტანოს სანაპირო'],['it9','მილანი, იტალია'],['it10','პიზა, იტალია']
-].map(([id,title])=>({id,title,image:'/img/'+id+'.webp'}));
+].map(([id,title])=>({id,title,image:'/img/'+id+'.webp'})).concat(photoLibrary);
 
 export const sections=['tours','posts','slides','services','faq'];
 export const serviceIcons={tours:'კომპასი',plane:'თვითმფრინავი',car:'ავტომობილი',hotel:'განთავსება',ticket:'ბილეთი',food:'რესტორანი',wine:'ღვინო',guide:'გიდი',photo:'ფოტო',map:'რუკა'};
@@ -30,6 +31,7 @@ function legacySlides(settings){
  return [{id:'lead',image:cover,title:location,visible:true},...base.slice(1)];
 }
 export function upgrade(data){
+ data=enrich(data);
  const settings={...labels,...data.settings};
  const slides=data.slides??legacySlides(settings);
  const cover=slides.find(x=>x.visible);
