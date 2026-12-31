@@ -1,34 +1,11 @@
-@import '@fontsource/plus-jakarta-sans/latin-500.css';
-@import '@fontsource/plus-jakarta-sans/latin-600.css';
-@import '@fontsource/plus-jakarta-sans/latin-700.css';
-@import '@fontsource/plus-jakarta-sans/latin-ext-500.css';
-@import '@fontsource/plus-jakarta-sans/latin-ext-600.css';
-@import '@fontsource/plus-jakarta-sans/latin-ext-700.css';
-@import '@fontsource/firago/georgian-400.css';
-@import '@fontsource/firago/georgian-500.css';
-@import '@fontsource/firago/georgian-600.css';
-@import '@fontsource/firago/georgian-700.css';
-@import '@fontsource/firago/cyrillic-400.css';
-@import '@fontsource/firago/cyrillic-500.css';
-@import '@fontsource/firago/cyrillic-600.css';
-@import '@fontsource/firago/cyrillic-700.css';
-
-/* FiraGO's Georgian subset ends at U+10FF. Only Mtavruli needs a second face. */
-@font-face{
- font-family:'Noto Sans Georgian';
- src:url(/fonts/ka.woff2) format('woff2');
- font-weight:100 900;
- font-display:swap;
- unicode-range:U+1C90-1CBF;
-}
-:root{--font-sans: 'Plus Jakarta Sans', 'FiraGO', sans-serif}
-h1,h2,h3{font-weight:700;letter-spacing:-0.025em}
-:lang(ka):is(.top nav a,.menuLinks a,.tabs>*,.admin aside button,.loc,.category,.chip){
- font-family:'Noto Sans Georgian',var(--font-sans);
- text-transform:uppercase;
- font-feature-settings:"case" 1;
- letter-spacing:0.05em;
-}
+@font-face{font-family:GeorgiaSans;src:url(/fonts/ka.woff2) format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+10A0-10FF,U+1C90-1CBF,U+2D00-2D2F}
+@font-face{font-family:GeorgiaSans;src:url(/fonts/latin.woff2) format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0100-024F,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:Vibes;src:url(/fonts/script.woff2) format('woff2');font-display:swap}
+:root{--font-sans:GeorgiaSans,Arial,sans-serif}
+h1,h2,h3{line-height:1.35;letter-spacing:-.027em}
+h1{font-weight:800}
+h2{font-weight:780}
+h3{font-weight:700}
 .cost,.sum,.booking h2,.services strong,.quote>strong,select[name=max],
 .admin .description span,.editor input[name=price]{font-variant-numeric:tabular-nums}
 

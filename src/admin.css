@@ -101,7 +101,7 @@ select{padding-right:38px;min-height:48px}
 .slidePreview{position:relative;isolation:isolate;overflow:hidden;border-radius:12px;background:var(--ink);color:white}
 .slidePreview img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;opacity:.62}
 .slidePreview div{background:linear-gradient(90deg,#031831ae,transparent);padding:22px;font-size:.86rem;display:grid;gap:8px;overflow-wrap:anywhere}
-.slidePreview span{color:var(--gold);font:600 1.12rem/1.4 var(--font-sans)}
+.slidePreview span{color:var(--gold);font:400 1.9rem/1.12 Vibes,cursive}
 .slidePreview b{font-size:1.5rem}
 .slidePreview em{color:var(--gold);font-style:normal}
 @media(max-width:1190px){

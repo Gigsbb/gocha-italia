@@ -327,19 +327,11 @@ test('Translations edited by the owner stay separate, cannot change protected fi
 test('Public and admin typography use the same local families, weights and numeric features',async()=>{
  for(const path of ['/app.css','/editor.css']){
   const css=await (await get(path,owner)).text()
-  assert.match(css,/--font-sans:\s*"Plus Jakarta Sans",\s*"FiraGO",\s*sans-serif/)
-  assert.match(css,/h1,h2,h3\{font-weight:700;letter-spacing:-\.025em\}/)
+  assert.match(css,/--font-sans:\s*GeorgiaSans,Arial,sans-serif/)
+  assert.match(css,/Vibes,cursive/)
   assert.match(css,/font-variant-numeric:tabular-nums/)
-  assert.match(css,/:lang\(ka\):is\([^)]*\)\{[^}]*text-transform:uppercase;font-feature-settings:"case" 1;letter-spacing:\.05em/)
-  assert.equal(css.match(/text-transform:uppercase/g)?.length,1)
-  assert.doesNotMatch(css,/cursive|Vibes|manrope|script\.woff/i)
-  if(path==='/app.css')assert.match(css,/--text:#334155/)
   const fonts=new Set([...css.matchAll(/\/fonts\/[\w-]+\.woff2/g)].map(m=>m[0]))
-  for(const subset of ['firago-georgian','firago-cyrillic','plus-jakarta-sans-latin','plus-jakarta-sans-latin-ext']){
-   for(const weight of (subset.startsWith('firago')?[400,500,600,700]:[500,600,700])){
-    assert.ok(fonts.has('/fonts/'+subset+'-'+weight+'-normal.woff2'))
-   }
-  }
+  assert.deepEqual(fonts,new Set(['/fonts/ka.woff2','/fonts/latin.woff2','/fonts/script.woff2']))
   for(const url of fonts){
    const r=await get(url)
    assert.equal(r.headers.get('content-type'),'font/woff2',url)

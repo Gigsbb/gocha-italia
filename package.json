@@ -8,7 +8,7 @@
  },
  "dependencies": {
    "lucide-react":"^0.545.0","react":"19.2.3","react-dom":"19.2.3",
-   "@fontsource/firago":"6.0.1","@fontsource/plus-jakarta-sans":"6.0.2",
+   "@fontsource-variable/noto-sans-georgian":"^5.2.5","@fontsource/great-vibes":"^5.2.5",
    "drizzle-orm":"0.45.2"
  },
  "devDependencies": {"drizzle-kit":"0.31.10","esbuild":"0.25.12"}
