@@ -7,10 +7,11 @@ a{color:inherit;text-decoration:none}
 button{cursor:pointer;background:none;border:0;padding:0}
 button:disabled{opacity:.42;cursor:default}
 a:focus-visible,button:focus-visible{outline:3px solid #d99219;outline-offset:5px}
-input,textarea,select{min-width:0;padding:11px 13px;border:1px solid #cfd7e1;border-radius:10px;display:block;width:100%;background:#fff}
+input,textarea,select{min-width:0;padding:11px 13px;border:1px solid #cfd7e1;border-radius:10px;display:block;width:100%;background-color:#fff}
 input:focus,textarea:focus,select:focus{outline:2px solid #2175a3}
 textarea{resize:vertical}
 img,svg{display:block;flex-shrink:0}
+svg.lucide{width:18px;height:18px;stroke-width:1.75}
 img{max-width:100%}
 h1,h2,h3{line-height:1.35;overflow-wrap:anywhere}
 h1{font-size:clamp(2rem,3vw,3rem)}
@@ -80,7 +81,7 @@ body:has(dialog[open]){overflow:hidden}
 .editorFoot .warning{margin-bottom:10px}
 .editor label,.editor legend{font-size:.95rem;font-weight:600}
 .editor input,.editor textarea,.editor select{margin-top:7px;font-size:1rem;font-weight:400}
-.editor select{appearance:none;background:white url("data:image/svg+xml,%3Csvg viewBox='0 0 16 16' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M3 6l5 5 5-5' fill='none' stroke='%23031831' stroke-width='1.7'/%3E%3C/svg%3E") no-repeat right 14px center/15px;padding-right:38px}
+select{padding-right:38px;min-height:48px}
 .editor p{margin-top:-7px}
 .editor .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
 .editor .check,.editor .upload{gap:9px}
@@ -91,7 +92,7 @@ body:has(dialog[open]){overflow:hidden}
 .picker button,.galleryList button{position:relative;border-radius:8px}
 .picker img,.galleryList img{width:57px;height:49px;object-fit:cover;border-radius:8px}
 .picker button[aria-pressed=true]{outline:2px solid #d9a323;outline-offset:2px}
-.picker button svg,.galleryList button svg{position:absolute;top:3px;right:3px;background:var(--navy);color:white;padding:2px;border-radius:50%}
+.picker button svg,.galleryList button svg{position:absolute;top:3px;right:3px;background:var(--navy);color:white;border-radius:50%}
 .editor .upload{cursor:pointer;color:#835509;margin-bottom:15px;position:relative;width:max-content}
 .editor .upload input{position:absolute;opacity:0;inset:0;cursor:pointer;padding:0}
 .editor .upload:focus-within{outline:2px solid var(--gold);outline-offset:3px}
@@ -121,7 +122,6 @@ body:has(dialog[open]){overflow:hidden}
 @media(max-width:650px){
  .admin aside{grid-template-columns:repeat(2,minmax(0,1fr));padding:6px}
  .admin aside button{font-size:.83rem;gap:7px;padding:10px 7px}
- .admin aside button svg{width:17px}
  .admin aside span{display:none}
  .admin header img{width:42px;height:42px}
  .admin header h1{font-size:1rem}

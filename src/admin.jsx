@@ -68,15 +68,15 @@ function Media({kind,field,title,value,update,library,taken,busy,setUpload,showE
   }catch(err){showError(err.message)}finally{setUpload('')}
  }
  return <fieldset className="mediaPicker"><legend>{title}</legend>
- {gallery?<div className="galleryList">{selection.map((src,i)=><button type="button" key={src} onClick={()=>choose({image:src})} aria-label={'ფოტოს ამოღება '+(i+1)}><img src={src} alt=""/><X size={16}/></button>)}</div>:value[field]&&<img className={'selectedPhoto '+(kind==='brand'?'logoPhoto':'')} src={value[field]} alt="არჩეული ფოტო"/>}
+ {gallery?<div className="galleryList">{selection.map((src,i)=><button type="button" key={src} onClick={()=>choose({image:src})} aria-label={'ფოტოს ამოღება '+(i+1)}><img src={src} alt=""/><X size={18}/></button>)}</div>:value[field]&&<img className={'selectedPhoto '+(kind==='brand'?'logoPhoto':'')} src={value[field]} alt="არჩეული ფოტო"/>}
  <div className="picker">{options.map(({image,title},i)=>{
   const disabled=taken.includes(image)||gallery&&value.image===image;
   const name=(title||'ატვირთული ფოტო '+(i+1))+(disabled?' · უკვე გამოყენებულია':'');
   return <button key={image} type="button" title={name} aria-label={name} disabled={disabled||!!busy} aria-pressed={selected(image)} onClick={()=>choose({image,title})}>
-   <img src={image} alt="" loading="lazy"/>{selected(image)&&<Check size={16}/>}
+   <img src={image} alt="" loading="lazy"/>{selected(image)&&<Check size={18}/>}
   </button>
  })}</div>
- <label className="upload"><ImagePlus size={19}/>{busy===field?'იტვირთება…':'ფოტოს ატვირთვა'}<input type="file" disabled={!!busy} accept="image/jpeg,image/png,image/webp" onChange={upload}/></label>
+ <label className="upload"><ImagePlus size={18}/>{busy===field?'იტვირთება…':'ფოტოს ატვირთვა'}<input type="file" disabled={!!busy} accept="image/jpeg,image/png,image/webp" onChange={upload}/></label>
  <p>JPG, PNG ან WebP · მაქსიმუმ 6 მბ</p></fieldset>
 }
 function Editor({kind,item,data,onSave,onClose,busy}){
@@ -130,7 +130,7 @@ function Editor({kind,item,data,onSave,onClose,busy}){
  const display=locale==='ka'?value:{...value,...value.translations?.[locale]};
  const close=()=>{if(!busy&&!uploading&&(!dirty||confirm('დახურო ცვლილებების შენახვის გარეშე?')))onClose()};
  return <dialog ref={ref} className="editor" onCancel={e=>{e.preventDefault();close()}}><form onSubmit={submit}>
- <div className="row editorTop"><h2>{isNew?pages[kind][2]:pages[kind][0]}</h2><button type="button" onClick={close} aria-label="დახურვა"><X/></button></div>
+ <div className="row editorTop"><h2>{isNew?pages[kind][2]:pages[kind][0]}</h2><button type="button" onClick={close} aria-label="დახურვა"><X size={18}/></button></div>
  {fields[kind]&&<div className="languageEditor">
   <div role="group" aria-label="ტექსტის ენა">{Object.entries(languages).map(([code,label])=><button type="button" key={code} aria-pressed={locale===code} onClick={()=>changeLocale(code)} lang={code}><img src={flagImages[code]} alt="" width="21" height="14"/>{label}</button>)}</div>
   {locale!=='ka'&&<p>ცარიელ ველში ქართული ტექსტი გამოჩნდება. ფასი და ფოტოები ყველა ენისთვის საერთოა.</p>}
@@ -148,7 +148,6 @@ function Editor({kind,item,data,onSave,onClose,busy}){
   {field('slogan','ქვესათაური',{maxLength:130})}
   <div className="slidePreview"><img src={data.slides.find(x=>x.visible).image} alt=""/><div><span>{display.welcome}</span><b>{display.firstLine} <em>{display.secondLine}</em></b>{display.slogan}</div></div>
   {toggle('auto','სლაიდების ავტომატური ცვლა')}{value.auto&&field('interval','ცვლის ინტერვალი წამებში (4–30)',{type:'number',min:4,max:30})}
-  {toggle('motion','აიქონების მოძრაობა')}
   <details className="moreEdit"><summary>განყოფილებების სათაურები</summary>
    {field('popularHeading','ტურები')}{field('servicesHeading','სერვისები')}{field('blogHeading','ბლოგი')}{field('faqHeading','კითხვები და პასუხები')}
   </details></>}
@@ -223,33 +222,33 @@ export default function Admin({model}){
  function remove(x){if(confirm('წაიშალოს „'+x.title+'“?'))change(items.filter(y=>y.id!==x.id))}
  function duplicate(x){edit({...x,id:crypto.randomUUID(),title:(x.title+' (ასლი)').slice(0,160),visible:false})}
  const settingImage={brand:setting.logo,home:setting.cover,about:setting.aboutImage}[kind];
- return <div className="admin"><header><div className="shell row"><img width="58" height="58" src={setting.logo} alt={setting.brand}/><h1>მართვის პანელი</h1><a href="/" target="_blank" rel="noreferrer"><Eye size={19}/>საიტის ნახვა</a></div></header>
- <main className="shell"><aside>{Object.entries(pages).map(([k,[label,Symbol]])=><button key={k} aria-pressed={k===kind} disabled={busy} onClick={()=>choose(k)}><Symbol size={19}/>{label}{sections.includes(k)&&<span>{data[k].length}</span>}</button>)}</aside>
- <section><div className="row pageTitle"><h2>{label}</h2>{collection&&<button className="btn" disabled={busy} onClick={()=>edit(newItem(kind,data))}><Plus size={19}/>{createLabel}</button>}</div>
+ return <div className="admin"><header><div className="shell row"><img width="58" height="58" src={setting.logo} alt={setting.brand}/><h1>მართვის პანელი</h1><a href="/" target="_blank" rel="noreferrer"><Eye size={18}/>საიტის ნახვა</a></div></header>
+ <main className="shell"><aside>{Object.entries(pages).map(([k,[label,Symbol]])=><button key={k} aria-pressed={k===kind} disabled={busy} onClick={()=>choose(k)}><Symbol size={18}/>{label}{sections.includes(k)&&<span>{data[k].length}</span>}</button>)}</aside>
+ <section><div className="row pageTitle"><h2>{label}</h2>{collection&&<button className="btn" disabled={busy} onClick={()=>edit(newItem(kind,data))}><Plus size={18}/>{createLabel}</button>}</div>
  {error&&<p role="alert" className="warning">{error}</p>}
  {(msg||undo)&&<div className="status">{msg&&<span role="status" className="success"><Check size={18}/>{msg}</span>}
- {undo&&<button disabled={busy} onClick={()=>commit(undo,true).catch(e=>warn(e.message))}><Undo2 size={16}/>ბოლო ცვლილების გაუქმება</button>}</div>}
+ {undo&&<button disabled={busy} onClick={()=>commit(undo,true).catch(e=>warn(e.message))}><Undo2 size={18}/>ბოლო ცვლილების გაუქმება</button>}</div>}
  {!collection?<div className="options">
- {settingImage?<img className={kind==='brand'?'logoPhoto':''} src={settingImage} alt=""/>:<Icon size={32}/>}
+ {settingImage?<img className={kind==='brand'?'logoPhoto':''} src={settingImage} alt=""/>:<Icon size={18}/>}
  <h3>{summaries[kind](setting)}</h3><p>{kind==='home'?setting.slogan:kind==='contacts'?setting.address:kind==='about'?setting.about:'ლოგო და ბიზნესის სახელი'}</p>
  <div className="actions"><button className="btn" disabled={busy} onClick={()=>edit(setting)}><Pencil size={18}/>რედაქტირება</button>
  {kind==='home'&&<button onClick={()=>choose('slides')}><Images size={18}/>სლაიდები</button>}</div>
  </div>:<>
  <p className="help">{help}</p>
  {tour&&<select aria-label="ტურის კატეგორია" value={group} onChange={e=>pickGroup(e.target.value)}><option value="">ყველა კატეგორია</option>{Object.entries(groups).map(([k,g])=><option key={k} value={k}>{g}</option>)}</select>}
- <div className="filterBar"><label><Search size={19}/><input placeholder="ძებნა" type="search" value={query} onChange={e=>search(e.target.value)} aria-label="ჩანაწერების ძებნა"/></label><span>{items.filter(x=>x.visible).length} ხილული · {items.filter(x=>!x.visible).length} დამალული</span></div>
+ <div className="filterBar"><label><Search size={18}/><input placeholder="ძებნა" type="search" value={query} onChange={e=>search(e.target.value)} aria-label="ჩანაწერების ძებნა"/></label><span>{items.filter(x=>x.visible).length} ხილული · {items.filter(x=>!x.visible).length} დამალული</span></div>
  {list.map(x=>{
   const index=items.indexOf(x);
   return <article key={x.id} className={!x.visible?'draft':''}>
-   {x.image?<img src={x.image} alt=""/>:<div className="itemIcon"><Icon/></div>}
-   <div className="description"><h3>{x.title}</h3><span>{tour?groups[x.group]+' · '+x.days+(x.group==='stay'?' ღამე · ':' დღე · ')+(x.price||'ფასი შეთანხმებით'):kind==='slides'?(data.slides.find(y=>y.visible)?.id===x.id?'მთავარი ფოტო':'სლაიდი '+(index+1)):x.category||x.price||x.body}</span>{!x.visible&&<span className="hidden"><EyeOff size={14}/>დამალულია</span>}</div>
+   {x.image?<img src={x.image} alt=""/>:<div className="itemIcon"><Icon size={18}/></div>}
+   <div className="description"><h3>{x.title}</h3><span>{tour?groups[x.group]+' · '+x.days+(x.group==='stay'?' ღამე · ':' დღე · ')+(x.price||'ფასი შეთანხმებით'):kind==='slides'?(data.slides.find(y=>y.visible)?.id===x.id?'მთავარი ფოტო':'სლაიდი '+(index+1)):x.category||x.price||x.body}</span>{!x.visible&&<span className="hidden"><EyeOff size={18}/>დამალულია</span>}</div>
    <div className="tools">
-    <button className="editItem" disabled={busy} onClick={()=>edit(x)}><Pencil size={16}/>შეცვლა</button>
+    <button className="editItem" disabled={busy} onClick={()=>edit(x)}><Pencil size={18}/>შეცვლა</button>
     <button aria-label={x.visible?'დამალვა':'გამოჩენა'} title={x.visible?'დამალვა':'გამოჩენა'} disabled={busy} onClick={()=>save({...x,visible:!x.visible}).catch(e=>warn(e.message))}>{x.visible?<Eye size={18}/>:<EyeOff size={18}/>}</button>
-    <button aria-label="ზემოთ გადატანა" title="ზემოთ გადატანა" disabled={busy||!index||!!query} onClick={()=>change(reorder(items,x.id,-1))}><ChevronUp size={19}/></button>
-    <button aria-label="ქვემოთ გადატანა" title="ქვემოთ გადატანა" disabled={busy||index===items.length-1||!!query} onClick={()=>change(reorder(items,x.id,1))}><ChevronDown size={19}/></button>
-    {kind!=='slides'&&<button aria-label="ასლის შექმნა" title="ასლის შექმნა" disabled={busy} onClick={()=>duplicate(x)}><Copy size={17}/></button>}
-    <button className="danger" aria-label="წაშლა" title="წაშლა" disabled={busy} onClick={()=>remove(x)}><Trash2 size={17}/></button>
+    <button aria-label="ზემოთ გადატანა" title="ზემოთ გადატანა" disabled={busy||!index||!!query} onClick={()=>change(reorder(items,x.id,-1))}><ChevronUp size={18}/></button>
+    <button aria-label="ქვემოთ გადატანა" title="ქვემოთ გადატანა" disabled={busy||index===items.length-1||!!query} onClick={()=>change(reorder(items,x.id,1))}><ChevronDown size={18}/></button>
+    {kind!=='slides'&&<button aria-label="ასლის შექმნა" title="ასლის შექმნა" disabled={busy} onClick={()=>duplicate(x)}><Copy size={18}/></button>}
+    <button className="danger" aria-label="წაშლა" title="წაშლა" disabled={busy} onClick={()=>remove(x)}><Trash2 size={18}/></button>
    </div>
   </article>
  })}

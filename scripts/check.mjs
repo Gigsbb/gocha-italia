@@ -60,6 +60,9 @@ test('All published pages render in all four languages, with localised links and
    const res=await get(url+(url.includes('?')?'&':'?')+'lang='+lang)
    assert.equal(res.status,200,url)
    const html=(await res.text()).split('<script')[0]
+   for(const [tag] of html.matchAll(/<svg [^>]+>/g)){
+    assert.match(tag,/width="(16|18|28)" height="\1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"/,url)
+   }
    assert.ok(html.includes('<html lang="'+lang+'">'),url)
    assert.ok(html.includes('data-locale="'+lang+'" lang="'+lang+'" aria-pressed="true"'),url)
    assert.equal((html.match(/class="countryFlag"/g)||[]).length,5,url)
@@ -187,8 +190,16 @@ test('Header highlights the right destination without drawing over its text',asy
 })
 test('Eight inline SVG services, every itinerary has at least five distinct local photos',async()=>{
  const home=await (await get('/')).text()
+ const css=await (await get('/app.css')).text()
+ assert.doesNotMatch(css,/drift|\.serviceBar svg :last-child|\.serviceBar a:nth-child\(2\) svg|clip-path:polygon/)
+ assert.match(css,/@container\s*\(max-width:235px\)/)
+ assert.doesNotMatch(home,/--delay:|<path stroke="none" fill="currentColor"/)
+ for(const [,row] of home.matchAll(/class="metadata">(.*?)<\/div>/gs)){
+  assert.doesNotMatch(row,/<svg (?![^>]*width="16" height="16")/)
+ }
  const strip=home.match(/class="serviceBar"[^>]*>(.*?)<\/div>/s)[1]
  assert.equal((strip.match(/<svg /g)||[]).length,8)
+ assert.equal((strip.match(/width="28" height="28"/g)||[]).length,8)
  const {data}=await read()
  assert.equal(new Set(data.tours.map(x=>x.city)).size,12)
  for(const item of [...data.tours,...data.posts]){

@@ -160,7 +160,7 @@ function showSlide(i){
  if(!pause)return;
  pause.setAttribute('aria-label',paused?T('გაგრძელება'):T('შეჩერება'));
  pause.title=pause.getAttribute('aria-label');
- pause.innerHTML=icon(paused?'Play':'Pause',15);
+ pause.innerHTML=icon(paused?'Play':'Pause');
  if(!paused)timer=setInterval(()=>{
   if(!document.hidden&&!open()&&$('#languageList').hidden&&!$('.searchBox:focus-within'))showSlide(slide+1);
  },settings.interval*1000);

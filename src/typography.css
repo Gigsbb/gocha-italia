@@ -31,3 +31,11 @@ h1,h2,h3{font-weight:700;letter-spacing:-0.025em}
 }
 .cost,.sum,.booking h2,.services strong,.quote>strong,select[name=max],
 .admin .description span,.editor input[name=price]{font-variant-numeric:tabular-nums}
+
+/* Keep strokes at the same physical thickness at each icon size. */
+svg[viewBox="0 0 24 24"] > *{vector-effect:non-scaling-stroke}
+select{
+ -webkit-appearance:none;appearance:none;height:24px;line-height:1.5;white-space:nowrap;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6' stroke='%23758597' stroke-width='1.75' vector-effect='non-scaling-stroke' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+ background-repeat:no-repeat;background-size:18px;background-position:right 11px center;
+}
