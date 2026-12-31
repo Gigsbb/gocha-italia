@@ -216,6 +216,7 @@ footer{padding:50px 0 24px;background:var(--deep);color:white}
 .organizer img{width:44px;height:44px;border-radius:50%}
 .organizer button{border:1px solid var(--line);background:var(--surface)}
 .facts,.checks{border:1px solid var(--line);padding:20px;margin:0 0 30px;border-radius:14px;background:var(--surface);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.facts{grid-template-columns:repeat(3,minmax(0,1fr))}
 .facts span{justify-content:center;font-size:.94rem;overflow-wrap:anywhere}
 .detail h2{margin-bottom:12px;font-size:1.48rem}
 .detail p{line-height:1.85}
@@ -313,6 +314,7 @@ dialog .quote{border:0;box-shadow:none;padding:0}
  .filters{grid-template-columns:repeat(3,minmax(0,1fr))}
  .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
  .facts span{justify-content:flex-start}
+ .facts span:last-child{grid-column:1/-1}
  .checks{grid-template-columns:1fr}
  .showcase{grid-template-columns:1fr 1.4fr}
  .showcase .btn{padding-inline:12px;font-size:.94rem}
@@ -739,7 +741,6 @@ dialog.finder[open]{display:flex;flex-direction:column;overflow:hidden;max-heigh
 .cardBody .metadata{margin-top:auto;padding-top:12px;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:9px}
 .cardBody .metadata span{overflow-wrap:normal;word-break:normal;line-height:1.45}
 .cardBody .metadata .regionName{grid-column:1/-1;white-space:nowrap}
-.regionName+span{grid-column:1/-1}
 .cardBody .cost{margin-top:0;gap:7px;flex-wrap:wrap}
 @container(max-width:270px){
  .offer-card .cardBody h3{font-size:1rem}

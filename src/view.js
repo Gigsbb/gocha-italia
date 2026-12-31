@@ -151,7 +151,7 @@ export function portal(model,url,saved=[]){
  const heart=x=>action('save',T('რჩეული'),'Heart','round like','',`data-key="${e(saveKey(x))}" aria-pressed="${saved.includes(saveKey(x))}"`);
  function card(x,params={}){
   const article=!x.group,stay=isStay(x);
-  const meta=article?[]:stay?[['BedDouble',T('ნომერი')],['CalendarDays',T('თარიღი შეთანხმებით')]]:[['Clock3',duration(x)],['CalendarDays',T('თარიღი შეთანხმებით')],['Map',x.region],['Languages',T('დაგეგმვა ქართულად')]];
+  const meta=article?[]:stay?[['BedDouble',T('ნომერი')],['CalendarDays',T('თარიღი შეთანხმებით')]]:[['Clock3',duration(x)],['CalendarDays',T('თარიღი შეთანხმებით')],['Map',x.region]];
   const url=pathOf(x)+carry(params);
   return `<article class="offer-card${article?' article':''}">
     <a href="${e(url)}"><div class="photo">${pic(x.image,x.title)}
@@ -323,7 +323,7 @@ export function portal(model,url,saved=[]){
    <div class="detail"><article>
     <div class="organizer"><a href="/about">${pic(s.logo,s.brand)}${e(s.brand)}</a>${action('share',T('გაზიარება'),'Share2')}${heart(x)}</div>
     <h1>${e(x.title)}</h1>
-    ${post?`<span class="category">${e(x.category)}</span>`:`<div class="facts">${[['Clock3',duration(x)],['CalendarDays',T('თარიღი შეთანხმებით')],['MapPin',x.city],['Languages',T('დაგეგმვა ქართულად')]].map(([i,t])=>`<span>${icon(i)}${e(t)}</span>`).join('')}</div>`}
+    ${post?`<span class="category">${e(x.category)}</span>`:`<div class="facts">${[['Clock3',duration(x)],['CalendarDays',T('თარიღი შეთანხმებით')],['MapPin',x.city]].map(([i,t])=>`<span>${icon(i)}${e(t)}</span>`).join('')}</div>`}
     ${x.overview?`<h2>${T('აღწერა')}</h2><p>${e(x.overview)}</p>`:''}${steps(x)}
     ${post?(x.source?`<a class="more" href="${e(x.source)}" ${ext}>${icon('fb')}${T('გოჩას პოსტი Facebook-ზე')}</a>`:''):checks(x)}
    </article>${booking(x)}</div>
