@@ -61,7 +61,9 @@ test('All published pages render in all four languages, with localised links and
    assert.equal(res.status,200,url)
    const html=(await res.text()).split('<script')[0]
    assert.ok(html.includes('<html lang="'+lang+'">'),url)
-   assert.ok(html.includes('value="'+lang+'" selected'),url)
+   assert.ok(html.includes('data-locale="'+lang+'" lang="'+lang+'" aria-pressed="true"'),url)
+   assert.equal((html.match(/class="countryFlag"/g)||[]).length,5,url)
+   assert.equal((html.match(/data-locale="/g)||[]).length,4,url)
    if(url==='/')assert.ok(html.includes('<h1>'+title+' '),lang)
    if(lang!=='ka'){
     assert.equal(/[ა-ჰ]/.test(html.replace('ქართული','')),false,lang+url)

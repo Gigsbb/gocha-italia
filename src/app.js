@@ -61,7 +61,35 @@ function changeLanguage(code){
  }
  $('#language')?.focus({preventScroll:true});
 }
-document.addEventListener('change',event=>{if(event.target.id==='language')changeLanguage(event.target.value)});
+function showLanguages(show,focus=false){
+ const button=$('#language'),list=$('#languageList');
+ if(!button||!list)return;
+ button.setAttribute('aria-expanded',String(show));
+ list.hidden=!show;
+ if(focus)(show?$('[aria-pressed=true]',list):button)?.focus({preventScroll:true});
+}
+document.addEventListener('click',event=>{
+ const trigger=event.target.closest('#language'),option=event.target.closest('[data-locale]');
+ if(trigger){showLanguages($('#languageList').hidden,true);return}
+ showLanguages(false,!!option);
+ if(option)changeLanguage(option.dataset.locale);
+});
+document.addEventListener('focusin',event=>{
+ if(!event.target.closest('.language'))showLanguages(false);
+});
+document.addEventListener('keydown',event=>{
+ const el=event.target;
+ if(!el.closest?.('.language'))return;
+ const keys=['ArrowDown','ArrowUp','Home','End'];
+ if(event.key==='Escape'){showLanguages(false,true);return}
+ if(!keys.includes(event.key))return;
+ event.preventDefault();
+ if($('#languageList').hidden){showLanguages(true,true);return}
+ const items=Array.from(document.querySelectorAll('[data-locale]'));
+ const index=items.indexOf(el);
+ const next=event.key==='Home'?0:event.key==='End'?items.length-1:slideIndex(index,event.key==='ArrowDown'?1:-1,items.length);
+ items[next].focus();
+});
 const reduced=()=>paused||media.matches;
 const open=()=>dialog()?.open;
 
@@ -135,7 +163,7 @@ function showSlide(i){
  pause.title=pause.getAttribute('aria-label');
  pause.innerHTML=icon(paused?'Play':'Pause',15);
  if(!paused)timer=setInterval(()=>{
-  if(!document.hidden&&!open()&&!$('.searchBox:focus-within'))showSlide(slide+1);
+  if(!document.hidden&&!open()&&$('#languageList').hidden&&!$('.searchBox:focus-within'))showSlide(slide+1);
  },settings.interval*1000);
 }
 function modal(body,cls='',title=T('დამატებითი ინფორმაცია')){

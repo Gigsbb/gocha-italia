@@ -1,3 +1,4 @@
+import {flagImages} from './flags.js';
 import {languages,fields} from './locales.js';
 import {groups,units} from './italy';
 import React,{useState,useEffect,useRef} from 'react';
@@ -131,7 +132,7 @@ function Editor({kind,item,data,onSave,onClose,busy}){
  return <dialog ref={ref} className="editor" onCancel={e=>{e.preventDefault();close()}}><form onSubmit={submit}>
  <div className="row editorTop"><h2>{isNew?pages[kind][2]:pages[kind][0]}</h2><button type="button" onClick={close} aria-label="დახურვა"><X/></button></div>
  {fields[kind]&&<div className="languageEditor">
-  <div role="group" aria-label="ტექსტის ენა">{Object.entries(languages).map(([code,label])=><button type="button" key={code} aria-pressed={locale===code} onClick={()=>changeLocale(code)}>{label}</button>)}</div>
+  <div role="group" aria-label="ტექსტის ენა">{Object.entries(languages).map(([code,label])=><button type="button" key={code} aria-pressed={locale===code} onClick={()=>changeLocale(code)} lang={code}><img src={flagImages[code]} alt="" width="21" height="14"/>{label}</button>)}</div>
   {locale!=='ka'&&<p>ცარიელ ველში ქართული ტექსტი გამოჩნდება. ფასი და ფოტოები ყველა ენისთვის საერთოა.</p>}
  </div>}
  {kind==='contacts'&&<>

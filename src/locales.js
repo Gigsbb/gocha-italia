@@ -34,10 +34,10 @@ export function countText(lang,n,key){
  return num+' '+(words[form]||words[0]);
 }
 const instructions={
- ka:['გაგზავნას {app}-ში დაადასტურებ.','გაგზავნე {app}-ში. ჯავშანს გოჩა დაგიდასტურებს.','{app}-ის გახსნა','მაქსიმუმ'],
- en:['Confirm sending in {app}.','Send your request in {app}. Gocha will confirm your booking.','Open {app}','Up to'],
- ru:['Подтвердите отправку в {app}.','Отправьте запрос в {app}. Гоча подтвердит бронирование.','Открыть {app}','До'],
- it:['Conferma l’invio su {app}.','Invia la richiesta su {app}. Gocha confermerà la prenotazione.','Apri {app}','Fino a']
+ ka:['შეტყობინებას {app}-ში თავად გაგზავნი.','გახსენი {app} და გაუგზავნე ტექსტი გოჩას. ჯავშანს ის დაგიდასტურებს.','{app}-ის გახსნა','მაქსიმუმ'],
+ en:['You’ll send the message yourself in {app}.','Send your request in {app}. Gocha will confirm your booking.','Open {app}','Up to'],
+ ru:['Вы сможете отправить сообщение в {app}.','Отправьте запрос в {app}. Гоча подтвердит бронирование.','Открыть {app}','До'],
+ it:['Potrai inviare il messaggio su {app}.','Invia la richiesta su {app}. Gocha confermerà la prenotazione.','Apri {app}','Fino a']
 };
 export const chatText=(lang,app)=>instructions[lang].map(line=>line.replace('{app}',app));
 export function localizedData(data,lang){

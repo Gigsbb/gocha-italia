@@ -5,14 +5,14 @@
   "Siamo a Roma e ti aiutiamo a organizzare il viaggio in Italia in lingua georgiana. Possiamo accoglierti in aeroporto, trovare un hotel e pianificare insieme le escursioni.\n\nDicci quanti giorni hai a disposizione e cosa vorresti vedere. Concordiamo in anticipo l’itinerario, il punto d’incontro e i costi."
  ],
  "services.tours.body": [
-  "Pick a city and plan your route in Georgian.",
-  "Выберите город и спланируйте маршрут на грузинском языке.",
-  "Scegli una città e pianifica l’itinerario in georgiano."
+  "Choose a city and tell us what you’d like to see. We’ll plan the route together.",
+  "Выберите город и расскажите, что хотите увидеть. Вместе составим маршрут.",
+  "Scegli una città e raccontaci cosa vorresti vedere. Decideremo insieme l’itinerario."
  ],
  "services.plane.body": [
-  "We’ll help you find a flight for your dates and destination.",
-  "Поможем подобрать рейс на нужную дату по вашему направлению.",
-  "Ti aiutiamo a trovare un volo per la tua destinazione nelle date che preferisci."
+  "Tell us where you’re flying from, where you’re going and when. We’ll help you find a flight.",
+  "Напишите, откуда, куда и когда вы летите. Мы подберём подходящий рейс.",
+  "Dicci da dove parti, dove vuoi andare e in quali date. Ti aiuteremo a trovare il volo giusto."
  ],
  "services.car.body": [
   "We’ll meet you at the airport and take you to your address.",
@@ -20,9 +20,9 @@
   "Ti accogliamo in aeroporto e ti accompagniamo all’indirizzo indicato."
  ],
  "services.hotel.body": [
-  "We’ll find a hotel or a family-run B&B for you.",
-  "Подберём отель или семейный гостевой дом с завтраком.",
-  "Ti aiutiamo a scegliere un hotel o un B&B a conduzione familiare."
+  "Tell us where you’d like to stay and how much you’d like to spend. We’ll help you find a hotel or a family-run B&B.",
+  "Расскажите, где вы хотите остановиться и на какой бюджет рассчитываете. Мы подберём отель или гостевой дом.",
+  "Dicci dove vuoi soggiornare e quanto vuoi spendere. Ti aiuteremo a scegliere un hotel o un B&B a conduzione familiare."
  ],
  "faq.reserve.title": [
   "How do I request a tour?",
@@ -30,9 +30,9 @@
   "Come richiedo un tour?"
  ],
  "faq.reserve.body": [
-  "Choose “Request a tour” on the tour page. Enter your date and group size, then send your message in WhatsApp. We’ll confirm the details with you directly.",
-  "На странице тура нажмите «Запросить тур». Укажите дату и количество участников, затем отправьте сообщение в WhatsApp. Детали обсудим лично.",
-  "Scegli «Richiedi un tour» nella pagina del tour, indica la data e il numero di partecipanti e invia il messaggio su WhatsApp. Concorderemo insieme i dettagli."
+  "On the tour page, choose your date and group size. Tap “Request a tour”, check the message and send it to Gocha on WhatsApp. Gocha will confirm your booking in the chat.",
+  "На странице тура выберите дату и укажите количество участников. Нажмите «Запросить тур», проверьте сообщение и отправьте его Гоче в WhatsApp. Гоча подтвердит бронирование в чате.",
+  "Nella pagina del tour scegli la data e indica il numero di persone. Tocca «Richiedi un tour», controlla il messaggio e invialo a Gocha su WhatsApp. Gocha ti confermerà la prenotazione in chat."
  ],
  "faq.price.title": [
   "How can I find out the total price?",

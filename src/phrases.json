@@ -29,11 +29,6 @@
   "Контакты",
   "Contatti"
  ],
- "კავშირი": [
-  "Contact",
-  "Связь",
-  "Contatti"
- ],
  "რჩეულები": [
   "Favourites",
   "Избранное",
@@ -53,11 +48,6 @@
   "Main menu",
   "Главное меню",
   "Menu principale"
- ],
- "დღის / ღამის ხედი": [
-  "Light / dark mode",
-  "Светлая / тёмная тема",
-  "Tema chiaro o scuro"
  ],
  "ძებნა": [
   "Search",
@@ -144,16 +134,6 @@
   "Все туры",
   "Tutti i tour"
  ],
- "სად გსურს მოგზაურობა?": [
-  "Where to?",
-  "Куда поедем?",
-  "Dove vuoi andare?"
- ],
- "ქალაქი, რეგიონი ან ტური": [
-  "City, region or tour",
-  "Город, регион или тур",
-  "Città, regione o tour"
- ],
  "თარიღი": [
   "Date",
   "Дата",
@@ -163,11 +143,6 @@
   "Preferred date",
   "Желаемая дата",
   "Data preferita"
- ],
- "აირჩიე თარიღი": [
-  "Select a date",
-  "Выберите дату",
-  "Scegli la data"
  ],
  "მგზავრები": [
   "Travellers",
@@ -244,16 +219,6 @@
   "Номер",
   "Camera"
  ],
- "შენი თარიღით": [
-  "Flexible dates",
-  "Дата на выбор",
-  "Date flessibili"
- ],
- "ქართულად": [
-  "In Georgian",
-  "На грузинском",
-  "In georgiano"
- ],
  "წაიკითხე": [
   "Read more",
   "Читать",
@@ -268,11 +233,6 @@
   "per group",
   "за группу",
   "a gruppo"
- ],
- "ღამეზე": [
-  "per night",
-  "за ночь",
-  "a notte"
  ],
  "ფასი": [
   "Price",
@@ -319,11 +279,6 @@
   "Где остановиться в Италии?",
   "Dove dormire in Italia?"
  ],
- "შეარჩიე უბანი. თავისუფალ ნომრებს და ფასს შენი თარიღებისთვის გადავამოწმებთ.": [
-  "Pick a neighbourhood and we’ll check rates and availability for your dates.",
-  "Выберите район, а мы проверим свободные номера и цены на ваши даты.",
-  "Scegli il quartiere e verificheremo disponibilità e prezzi per le tue date."
- ],
  "ყველა": [
   "All",
   "Все",
@@ -334,16 +289,6 @@
   "Все варианты",
   "Tutte le opzioni"
  ],
- "ქართულად იტალიაში": [
-  "Georgian-speaking hosts",
-  "Помощь на грузинском",
-  "Assistenza in georgiano"
- ],
- "მარშრუტის შერჩევიდან აეროპორტში შეხვედრამდე ქართულად დაგელაპარაკებით.": [
-  "We can help you in Georgian, from planning your route to meeting you at the airport.",
-  "Мы общаемся на грузинском и при выборе маршрута, и при встрече в аэропорту.",
-  "Ti assistiamo in georgiano, dalla scelta dell’itinerario all’accoglienza in aeroporto."
- ],
  "შენზე მორგებული ტური": [
   "A tour tailored to you",
   "Индивидуальный тур",
@@ -353,16 +298,6 @@
   "Tell us how many days you have and which cities you’d like to visit.",
   "Расскажите, сколько у вас дней и какие города вы хотите увидеть.",
   "Dicci quanti giorni hai e quali città vuoi visitare."
- ],
- "პირდაპირი კავშირი": [
-  "Talk to Gocha",
-  "Прямая связь",
-  "Contatto diretto"
- ],
- "გოჩასთან წინასწარ შეათანხმე ფასი, დრო და შეხვედრის ადგილი.": [
-  "Agree on the price, time and meeting point directly with Gocha.",
-  "Заранее согласуйте с Гочей цену, время и место встречи.",
-  "Concorda in anticipo prezzo, orario e punto d’incontro con Gocha."
  ],
  "ვერ იპოვე სასურველი ტური?": [
   "Can’t find the right tour?",
@@ -378,11 +313,6 @@
   "Rome with Gocha",
   "Рим с Гочей",
   "Roma con Gocha"
- ],
- "გაიარე გოჩას ჩანაწერებში აღწერილი ქუჩები ქართულენოვან გიდთან ერთად.": [
-  "Explore the streets from Gocha’s stories with a Georgian-speaking guide.",
-  "Пройдите по улицам из рассказов Гочи с грузиноязычным гидом.",
-  "Percorri le strade dei racconti di Gocha con una guida di lingua georgiana."
  ],
  "მოგზაურობის იდეები": [
   "Travel ideas",
@@ -404,11 +334,6 @@
   "Маршруты",
   "Itinerari"
  ],
- "აირჩიე მოგზაურობის ხანგრძლივობა და სასურველი გაჩერებები.": [
-  "Choose the length of your trip and where to stop along the way.",
-  "Выберите продолжительность поездки и места остановок.",
-  "Scegli la durata del viaggio e le tappe che ti interessano."
- ],
  "სად წავიდეთ?": [
   "Where to go next?",
   "Куда поехать?",
@@ -418,11 +343,6 @@
   "All destinations",
   "Все направления",
   "Tutte le destinazioni"
- ],
- "უკან დაბრუნება": [
-  "Back",
-  "Назад",
-  "Indietro"
  ],
  "ყველა კატეგორია": [
   "All categories",
@@ -444,11 +364,6 @@
   "Нажмите на сердечко, чтобы сохранить тур или статью.",
   "Tocca il cuore per salvare un tour o un articolo."
  ],
- "შეცვალე ძიების პირობა ან ნახე ყველა მიმართულება.": [
-  "Change the filters or browse all destinations.",
-  "Измените фильтры или посмотрите все направления.",
-  "Modifica i filtri o esplora tutte le destinazioni."
- ],
  "ყველა შეთავაზება": [
   "All offers",
   "Все предложения",
@@ -458,11 +373,6 @@
   "Tours in Italy",
   "Туры по Италии",
   "Tour in Italia"
- ],
- "ფოტოები საილუსტრაციოა. მოგვწერე ქალაქი და თარიღები ნომრის შესარჩევად.": [
-  "Photos are illustrative. Send us your city and dates to find a room.",
-  "Фотографии приведены для примера. Укажите город и даты, и мы подберём номер.",
-  "Le foto sono indicative. Inviaci città e date per trovare una camera."
  ],
  "ნომრის მოთხოვნა": [
   "Request a room",
@@ -514,16 +424,6 @@
   "Популярные",
   "Più popolari"
  ],
- "ფასი ზრდადობით": [
-  "Lowest price",
-  "Сначала дешевле",
-  "Prezzo crescente"
- ],
- "ფასი კლებადობით": [
-  "Highest price",
-  "Сначала дороже",
-  "Prezzo decrescente"
- ],
  "ანბანით": [
   "Alphabetical",
   "По алфавиту",
@@ -549,11 +449,6 @@
   "Фотогалерея",
   "Galleria fotografica"
  ],
- "ნომრები და სერვისები": [
-  "Rooms and services",
-  "Номера и услуги",
-  "Camere e servizi"
- ],
  "ტურის პროგრამა": [
   "Itinerary",
   "Программа тура",
@@ -568,11 +463,6 @@
   "Included",
   "В стоимость входит",
   "Incluso"
- ],
- "წინასწარ შევათანხმებთ": [
-  "We’ll agree in advance",
-  "Согласуем заранее",
-  "Da concordare in anticipo"
  ],
  "ნომრის ტიპი": [
   "Room type",
@@ -608,11 +498,6 @@
   "Not included",
   "В стоимость не входит",
   "Non incluso"
- ],
- "დასაზუსტებელია": [
-  "To be confirmed",
-  "Нужно уточнить",
-  "Da confermare"
  ],
  "საუზმე": [
   "Breakfast",
@@ -679,11 +564,6 @@
   "Стоимость",
   "Prezzo"
  ],
- "ფასი შეთანხმებით": [
-  "Price on request",
-  "Цена по запросу",
-  "Prezzo su richiesta"
- ],
  "თარიღსა და საბოლოო ფასს გოჩა დაგიდასტურებს.": [
   "Gocha will confirm your date and the final price.",
   "Гоча подтвердит дату и окончательную стоимость.",
@@ -724,20 +604,10 @@
   "Избранные маршруты",
   "Itinerari preferiti"
  ],
- "დახვედრის ადგილი": [
-  "Pick-up point",
-  "Место встречи",
-  "Punto di partenza"
- ],
  "საიდან": [
   "From",
   "Откуда",
   "Da"
- ],
- "მისამართი": [
-  "Drop-off address",
-  "Адрес назначения",
-  "Indirizzo di arrivo"
  ],
  "სად": [
   "To",
@@ -759,11 +629,6 @@
   "Время",
   "Ora"
  ],
- "დაბრუნება (სურვილისამებრ)": [
-  "Return date (optional)",
-  "Обратно (необязательно)",
-  "Ritorno (facoltativo)"
- ],
  "დამატებითი სურვილები": [
   "Special requests",
   "Пожелания",
@@ -783,11 +648,6 @@
   "What would you like to know?",
   "Что вас интересует?",
   "Cosa vorresti sapere?"
- ],
- "შეტყობინების მომზადება": [
-  "Prepare message",
-  "Подготовить сообщение",
-  "Prepara il messaggio"
  ],
  "რეისი": [
   "Flight",
@@ -819,11 +679,6 @@
   "Здравствуйте! Меня интересует",
   "Buongiorno! Mi interessa"
  ],
- "გთხოვთ, დამიდასტუროთ ფასი და ხელმისაწვდომობა.": [
-  "Please confirm the price and availability.",
-  "Подтвердите, пожалуйста, цену и наличие мест.",
-  "Potete confermarmi il prezzo e la disponibilità?"
- ],
  "შეტყობინება მზადაა": [
   "Your message is ready",
   "Сообщение готово",
@@ -848,16 +703,6 @@
   "Destinations in Italy",
   "Куда поехать в Италии",
   "Destinazioni in Italia"
- ],
- "მონიშნული ადგილები ერთ მარშრუტში გააერთიანე.": [
-  "Combine your saved places into one itinerary.",
-  "Объедините избранные места в один маршрут.",
-  "Riunisci i luoghi preferiti in un solo itinerario."
- ],
- "ერთად მოთხოვნა": [
-  "Request together",
-  "Общий запрос",
-  "Richiedi insieme"
  ],
  "გვერდი ვერ მოიძებნა": [
   "Page not found",
@@ -933,5 +778,160 @@
   "Italy tours in Georgian",
   "Туры по Италии на грузинском",
   "Tour in Italia in georgiano"
+ ],
+ "თარიღი შეთანხმებით": [
+  "Dates by arrangement",
+  "Дата по договорённости",
+  "Date da concordare"
+ ],
+ "დაგეგმვა ქართულად": [
+  "Planning in Georgian",
+  "Помощь на грузинском",
+  "Assistenza in georgiano"
+ ],
+ "სად გინდა წასვლა?": [
+  "Where to?",
+  "Куда поедем?",
+  "Dove vuoi andare?"
+ ],
+ "ქალაქი ან რეგიონი": [
+  "City or region",
+  "Город или регион",
+  "Città o regione"
+ ],
+ "აირჩიე თარიღი": [
+  "Select a date",
+  "Выбрать дату",
+  "Scegli la data"
+ ],
+ "ღია ან მუქი თემა": [
+  "Light or dark theme",
+  "Светлая или тёмная тема",
+  "Tema chiaro o scuro"
+ ],
+ "აირჩიე უბანი და მოგვწერე, როდის ჩამოდიხარ. გავარკვევთ, სად არის თავისუფალი ნომერი და რა ღირს ღამის გათევა.": [
+  "Pick a neighbourhood and send us your dates. We’ll check which rooms are available and how much they cost.",
+  "Выберите район и напишите, когда приезжаете. Мы проверим, где есть свободные номера и сколько стоит ночь.",
+  "Scegli un quartiere e indicaci le date. Verificheremo quali camere sono libere e il prezzo a notte."
+ ],
+ "ქართულად დაგეხმარებით": [
+  "Help in Georgian",
+  "Помощь на грузинском",
+  "Assistenza in georgiano"
+ ],
+ "ქართულად მოგვწერე. ერთად შევარჩევთ მარშრუტს და შევათანხმებთ, სად დაგხვდეთ.": [
+  "Write to us in Georgian. We’ll plan your route and agree on a meeting point together.",
+  "Напишите нам по-грузински. Вместе подберём маршрут и договоримся о месте встречи.",
+  "Scrivici in georgiano. Sceglieremo insieme l’itinerario e il punto d’incontro."
+ ],
+ "გოჩასთან დაკავშირება": [
+  "Talk to Gocha",
+  "Связаться с Гочей",
+  "Parla con Gocha"
+ ],
+ "ფასისა და თავისუფალი თარიღების გასაგებად პირდაპირ გოჩას დაუკავშირდი.": [
+  "Ask Gocha directly about prices and available dates.",
+  "Уточните цены и свободные даты напрямую у Гочи.",
+  "Chiedi direttamente a Gocha i prezzi e le date disponibili."
+ ],
+ "შეარჩიე ქალაქები და გადაწყვიტე, სად რამდენი დღე გინდა გაატარო.": [
+  "Choose the cities you’d like to see and how long you’d like to stay in each one.",
+  "Выберите города и решите, сколько дней провести в каждом из них.",
+  "Scegli le città da visitare e quanti giorni trascorrere in ciascuna."
+ ],
+ "ავენტინის ბორცვი, ტრევის შადრევანი თუ ანტიკური რომი? აირჩიე, საიდან დავიწყოთ.": [
+  "The Aventine Hill, the Trevi Fountain or ancient Rome? Choose where to start.",
+  "Авентин, фонтан Треви или античный Рим? Выберите, с чего начать.",
+  "L’Aventino, la Fontana di Trevi o Roma antica? Scegli da dove cominciare."
+ ],
+ "სცადე სხვა ქალაქის სახელი ან შეცვალე ფილტრები.": [
+  "Try another city or change your filters.",
+  "Попробуйте другой город или измените фильтры.",
+  "Prova un’altra città o cambia i filtri."
+ ],
+ "ფოტოები მხოლოდ ნიმუშია. ნომერს ქალაქისა და თარიღების მიხედვით შეგირჩევთ.": [
+  "Photos are examples. Tell us the city and your dates so we can find a room.",
+  "Фото приведены для примера. Укажите город и даты, и мы подберём номер.",
+  "Le foto sono indicative. Dicci dove e quando vuoi soggiornare e ti aiuteremo a trovare una camera."
+ ],
+ "როგორ შევარჩიოთ ნომერი": [
+  "Choosing a room",
+  "Как выбрать номер",
+  "Come scegliere la camera"
+ ],
+ "რას შევათანხმებთ წინასწარ": [
+  "What we’ll agree on",
+  "Что согласуем заранее",
+  "Cosa decidiamo insieme"
+ ],
+ "რა უნდა დავაზუსტოთ": [
+  "Details to check",
+  "Что нужно уточнить",
+  "Dettagli da verificare"
+ ],
+ "სიის გაგზავნა": [
+  "Send my list",
+  "Отправить список",
+  "Invia la lista"
+ ],
+ "შეტყობინების ნახვა": [
+  "Preview message",
+  "Проверить сообщение",
+  "Anteprima del messaggio"
+ ],
+ "ფასი შეთანხმებით": [
+  "Price on request",
+  "Цена по запросу",
+  "Prezzo su richiesta"
+ ],
+ "ღამით": [
+  "per night",
+  "за ночь",
+  "a notte"
+ ],
+ "სად მიგიყვანოთ?": [
+  "Drop-off address",
+  "Куда вас отвезти?",
+  "Dove ti accompagniamo?"
+ ],
+ "სად დაგხვდეთ?": [
+  "Pick-up point",
+  "Где вас встретить?",
+  "Dove ti aspettiamo?"
+ ],
+ "დაბრუნების თარიღი (თუ იცი)": [
+  "Return date (optional)",
+  "Дата возвращения (если известна)",
+  "Data di ritorno (facoltativa)"
+ ],
+ "გთხოვთ, მომწეროთ ფასი და თავისუფალი თარიღები.": [
+  "Please let me know the price and available dates.",
+  "Подскажите, пожалуйста, цену и свободные даты.",
+  "Potete indicarmi il prezzo e le date disponibili?"
+ ],
+ "გაუგზავნე გოჩას შენი რჩეულების სია და ერთად დაგეგმეთ მოგზაურობა.": [
+  "Send Gocha your favourites and plan your trip together.",
+  "Отправьте Гоче список избранного и вместе спланируйте поездку.",
+  "Invia i tuoi preferiti a Gocha e organizzate insieme il viaggio."
+ ],
+ "მიწერა": [
+  "Chat",
+  "Написать",
+  "Scrivi"
+ ],
+ "უკან": [
+  "Back",
+  "Назад",
+  "Indietro"
+ ],
+ "ჯერ იაფი": [
+  "Lowest price first",
+  "Сначала дешевле",
+  "Prezzo crescente"
+ ],
+ "ჯერ ძვირი": [
+  "Highest price first",
+  "Сначала дороже",
+  "Prezzo decrescente"
  ]
 }

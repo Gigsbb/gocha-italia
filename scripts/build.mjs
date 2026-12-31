@@ -43,10 +43,10 @@ const dataURL=key=>'data:'+assets[key][0]+';base64,'+assets[key][1];
 const images=Object.fromEntries(Object.keys(assets).filter(k=>k.startsWith('/img/')&&assets[k][0].startsWith('image/')).map(k=>[k,dataURL(k)]));
 const decode=key=>Buffer.from(assets[key][1],'base64').toString('utf8');
 const css=decode('/app.css').replace(/url\(["']?(\/fonts\/[^"')]+)["']?\)/g,(_,src)=>'url('+dataURL(src)+')');
-const licenses=['/fonts/FiraGO-LICENSE.txt','/fonts/greatvibes-LICENSE.txt','/fonts/noto-LICENSE.txt','/lucide-LICENSE.txt','/img/credits.txt'].map(decode).join('\n');
+const licenses=['/fonts/Manrope-LICENSE.txt','/fonts/greatvibes-LICENSE.txt','/fonts/noto-LICENSE.txt','/lucide-LICENSE.txt','/img/credits.txt'].map(decode).join('\n');
 const safe=value=>JSON.stringify(value).replaceAll('<','\\u003c');
 await writeFile('dist/index.html',`<!doctype html>
-<html lang="ka"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="ka"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>იტალიის ტურები ქართულად | Gocha’s Tours</title><style>${css}</style></head>
 <body><div id="root"></div>
 <script type="application/json" id="assets">${safe(images)}</script>
