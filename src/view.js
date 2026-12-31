@@ -80,7 +80,7 @@ export function portal(model,url,saved=[]){
  const flag=code=>`<img class="countryFlag" src="${flagImages[code]}" width="24" height="16" alt="">`;
  function header(){
   return `<header><div class="wrap top">
-   <a class="brand${s.logo==='/img/gocha.jpg'?'':' custom'}" href="/">${pic(s.logo,s.brand,'')}</a>
+   <a class="brand${s.logo==='/img/roma-transfer.jpg'||s.logo==='/img/gocha.jpg'?'':' custom'}" href="/">${pic(s.logo,s.brand,'')}</a>
    <nav aria-label="${T('მთავარი მენიუ')}">${nav}</nav>
    <div class="tools">
     <div class="language">
@@ -107,7 +107,7 @@ export function portal(model,url,saved=[]){
  </div>`;
  const social=()=>[['facebook','fb','Facebook'],['messenger','ms','Messenger'],['instagram','Instagram','Instagram'],['tiktok','Music2','TikTok']].filter(([k])=>s[k]).map(([key,i,label])=>`<a class="round" href="${e(s[key])}" aria-label="${label}" ${ext}>${icon(i)}</a>`).join('');
  function footer(){
-  return `<footer><div class="wrap"><div class="footGrid"><div>${pic(s.logo,s.brand)}<p>${T('იტალიის ტურები, ექსკურსიები და ტრანსფერები ქართულად.')}</p><div class="flex">${social()}</div></div>
+  return `<footer><div class="wrap"><div class="footGrid"><div>${pic(s.logo,s.brand)}<p>${T('ტრანსფერები და ერთდღიანი ტურები იტალიაში ქართულად.')}</p><div class="flex">${social()}</div></div>
    <div><h3>${T('მოგზაურობა')}</h3><a href="/tours">${T('იტალიის ტურები')}</a><a href="/tours?group=walk">${T('ექსკურსიები')}</a><a href="/destinations">${T('მიმართულებები')}</a><a href="/saved">${T('რჩეულები')}</a></div>
    <div><h3>${e(s.brand)}</h3>${navItems.slice(2).map(([p,l])=>`<a href="${p}">${e(l)}</a>`).join('')}${adminLink()}</div>
    <div><h3>${T('დაგვიკავშირდი')}</h3><p>${icon('MapPin')}${e(s.address)}</p>${phone()}<a href="${e(baseChat)}" ${ext}>${icon(mark)}${msg}</a>${secondary}${request()}</div></div>
@@ -147,7 +147,7 @@ export function portal(model,url,saved=[]){
  function strip(){
   const first=services.slice(0,4).map(x=>[svcIcon[x.icon],x.id==='tours'&&x.title===T('ტურები და ექსკურსიები')?T('ტურები'):x.title,serviceURL(x)]);
   const list=[...first,['Landmark',T('ექსკურსიები'),'/tours?group=walk'],['Map',T('ქალაქები'),'/destinations'],['BookOpenText',T('ბლოგი'),'/blog'],['LayoutGrid',T('ყველა სერვისი'),'/services']];
-  return `<div class="wrap"><div class="serviceBar" aria-label="${e(s.servicesHeading)}">${list.map(([symbol,title,p])=>`<a href="${p}">${icon(symbol,28)}<span>${title===T('ავიაბილეთები')?`<span class="long">${T('ავიაბილეთები')}</span><span class="short">${T('ფრენები')}</span>`:title===T('სასტუმროები')?`<span class="long">${T('სასტუმროები')}</span><span class="short">${T('სასტუმრო')}</span>`:e(title)}</span></a>`).join('')}</div></div>`;
+  return `<div class="wrap"><div class="serviceBar" data-count="${list.length}" aria-label="${e(s.servicesHeading)}">${list.map(([symbol,title,p])=>`<a href="${p}">${icon(symbol,28)}<span>${title===T('ავიაბილეთები')?`<span class="long">${T('ავიაბილეთები')}</span><span class="short">${T('ფრენები')}</span>`:title===T('სასტუმროები')?`<span class="long">${T('სასტუმროები')}</span><span class="short">${T('სასტუმრო')}</span>`:e(title)}</span></a>`).join('')}</div></div>`;
  }
  function saveKey(x){return x.group?x.id:'blog:'+x.id}
  const heart=x=>action('save',T('რჩეული'),'Heart','round like','',`data-key="${e(saveKey(x))}" aria-pressed="${saved.includes(saveKey(x))}"`);
@@ -189,7 +189,8 @@ export function portal(model,url,saved=[]){
  }
  function regions(){
   const list=uniq(tours.map(x=>x.region)).slice(0,6);
-  return `<section class="wrap block"><div class="showcase"><div><small>${T('რეგიონები')}</small><h2>${T('აღმოაჩინე იტალია')}</h2><p>${T('ტოსკანის ვენახებიდან ამალფის სანაპირომდე')}</p><div class="flex"><a class="btn" href="/tours">${T('ტურები')}</a><a class="btn outline" href="/tours?group=stay">${T('სასტუმროები')}</a></div></div>
+  const secondBtn=stays.length?`<a class="btn outline" href="/tours?group=stay">${T('სასტუმროები')}</a>`:services.some(x=>x.id==='car')?`<a class="btn outline" href="/services/car">${T('ტრანსფერი')}</a>`:'';
+  return `<section class="wrap block"><div class="showcase"><div><small>${T('რეგიონები')}</small><h2>${T('აღმოაჩინე იტალია')}</h2><p>${T('ტოსკანის ვენახებიდან ამალფის სანაპირომდე')}</p><div class="flex"><a class="btn" href="/tours">${T('ტურები')}</a>${secondBtn}</div></div>
   <div class="mosaic">${list.map(r=>tile(r,tours.find(x=>x.region===r).image,'/tours?group=all&region='+encodeURIComponent(r))).join('')}</div></div></section>`;
  }
  const stays=tours.filter(isStay);
@@ -224,9 +225,27 @@ export function portal(model,url,saved=[]){
    </div>
   </section>`;
  }
+ function transferSpotlight(){
+  const car=services.find(x=>x.id==='car');
+  if(!car)return '';
+  const routes=[T('ფიუმიჩინო (FCO) · რომი'),T('ჩამპინო (CIA) · რომი'),T('ქალაქთაშორისი ტრანსფერი')];
+  return `<section class="wrap block"><div class="transferCard" aria-labelledby="transferHeading">
+   <div class="transferCopy">
+    <small>${e(car.title)}</small>
+    <h2 id="transferHeading">${T('ტრანსფერი რომსა და იტალიაში')}</h2>
+    <p>${T('აეროპორტში დახვედრა, სასტუმრომდე კომფორტული გადაყვანა და კერძო ტრანსფერი იტალიის ქალაქებს შორის.')}</p>
+    <ul class="transferRoutes">${routes.map(r=>`<li>${icon('CarFront',16)}${e(r)}</li>`).join('')}</ul>
+   </div>
+   <div class="transferActions">
+    <a class="btn" href="/services/car">${icon('Send',18)}${T('ტრანსფერის მოთხოვნა')}</a>
+    ${contact('btn outline',number?T('მომწერე WhatsApp-ზე'):msg,car.title)}
+   </div>
+  </div></section>`;
+ }
  function home(){
-  return hero()+strip()+collection('tour',s.popularHeading,'Flame','','',8)+collection('season',groups.season,'Sun')+collection('coast',groups.coast,'Waves')+
+  return hero()+strip()+transferSpotlight()+collection('tour',s.popularHeading,'Flame','','',4)+collection('season',groups.season,'Sun')+
   collection('walk',T('რომი გოჩასთან ერთად'),'',T('ექსკურსიები'),T('ავენტინის ბორცვი, ტრევის შადრევანი თუ ანტიკური რომი? აირჩიე, საიდან დავიწყოთ.'))+
+  collection('coast',groups.coast,'Waves')+
   guide()+collection('blog',s.blogHeading,'',T('მოგზაურობის იდეები'),T('სასეირნო მარშრუტები და რჩევები იტალიიდან'))+
   collection('route',T('რამდენიმე ქალაქი ერთ ტურში'),'',T('მარშრუტები'),T('შეარჩიე ქალაქები და გადაწყვიტე, სად რამდენი დღე გინდა გაატარო.'))+
   (cities.length?`<section class="soft"><div class="wrap block">${center(T('მიმართულებები'),T('სად წავიდეთ?'))}${tiles(12)}${more('/destinations',T('ყველა მიმართულება'),'btn outline all')}</div></section>`+regions():'')+hotels()+trust();

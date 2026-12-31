@@ -17,7 +17,14 @@ test('All public routes and internal links render in Georgian',async()=>{
  let {data}=await read()
  assert.equal(data.tours.length,32)
  assert.equal(data.posts.length,5)
- const urls=new Set(['/','/about','/services','/contact','/destinations',...data.services.map(x=>'/services/'+x.id),'/saved','/tours','/blog',...data.tours.map(t=>'/tours/'+t.id),...data.posts.map(t=>'/blog/'+t.id)])
+ assert.equal(data.settings.brand,'Roma & Transfer')
+ assert.equal(data.settings.logo,'/img/roma-transfer.jpg')
+ const pubTours=data.tours.filter(t=>t.visible)
+ const pubServices=data.services.filter(x=>x.visible)
+ const pubPosts=data.posts.filter(p=>p.visible)
+ assert.ok(pubTours.length>0&&pubTours.every(t=>t.days===1&&t.group!=='stay'))
+ assert.deepEqual(pubServices.map(s=>s.id),['car','tours'])
+ const urls=new Set(['/','/about','/services','/contact','/destinations',...pubServices.map(x=>'/services/'+x.id),'/saved','/tours','/blog',...pubTours.map(t=>'/tours/'+t.id),...pubPosts.map(t=>'/blog/'+t.id)])
  for(const url of urls){
   const res=await get(url)
   assert.equal(res.status,200,url)
@@ -31,6 +38,9 @@ test('All public routes and internal links render in Georgian',async()=>{
    if(!path.includes('.')&&path!='/admin')assert.ok(urls.has(path),path)
   }
  }
+ for(const hidden of ['/services/plane','/services/hotel','/tours/tuscany','/tours/stay-rome']){
+  assert.equal((await get(hidden)).status,404,hidden)
+ }
  assert.equal((await get('/missing')).status,404)
 })
 test('Search filters by city and carries the requested date and passenger count',async()=>{
@@ -40,10 +50,11 @@ test('Search filters by city and carries the requested date and passenger count'
  assert.doesNotMatch(html,/\/tours\/venice/)
 })
 test('Images, fonts and application assets available and intact',async()=>{
- for(const name of fs.readdirSync('public',{recursive:true})){
+ for(const rawName of fs.readdirSync('public',{recursive:true})){
+  const name=rawName.replaceAll('\\','/')
   if(name.startsWith('icons/')||!fs.statSync('public/'+name).isFile())continue;
   const r=await get('/'+name)
-  assert.equal(r.status,200)
+  assert.equal(r.status,200,name)
   assert.deepEqual(Buffer.from(await r.arrayBuffer()),fs.readFileSync('public/'+name))
  }
  assert.match(await (await get('/app.css')).text(),/max-width:767px/)
@@ -53,8 +64,8 @@ test('Images, fonts and application assets available and intact',async()=>{
 })
 test('All published pages render in all four languages, with localised links and WhatsApp messages',async()=>{
  const {data}=await read()
- const urls=['/','/tours','/tours?group=stay','/blog','/saved','/services','/about','/contact','/destinations',
-  ...data.tours.map(t=>'/tours/'+t.id),...data.posts.map(t=>'/blog/'+t.id),...data.services.map(t=>'/services/'+t.id)]
+ const urls=['/','/tours','/blog','/saved','/services','/about','/contact','/destinations',
+  ...data.tours.filter(t=>t.visible).map(t=>'/tours/'+t.id),...data.posts.filter(p=>p.visible).map(t=>'/blog/'+t.id),...data.services.filter(s=>s.visible).map(s=>'/services/'+s.id)]
  for(const [lang,title,hello] of [['ka','აღმოაჩინე','გამარჯობა'],['ru','Откройте','Здравствуйте'],['it','Scopri','Buongiorno'],['en','Discover','Hello']]){
   for(const url of urls){
    const res=await get(url+(url.includes('?')?'&':'?')+'lang='+lang)
@@ -198,8 +209,9 @@ test('Eight inline SVG services, every itinerary has at least five distinct loca
   assert.doesNotMatch(row,/<svg (?![^>]*width="16" height="16")/)
  }
  const strip=home.match(/class="serviceBar"[^>]*>(.*?)<\/div>/s)[1]
- assert.equal((strip.match(/<svg /g)||[]).length,8)
- assert.equal((strip.match(/width="28" height="28"/g)||[]).length,8)
+ assert.equal((strip.match(/<svg /g)||[]).length,6)
+ assert.equal((strip.match(/width="28" height="28"/g)||[]).length,6)
+ assert.match(home,/class="transferCard"/)
  const {data}=await read()
  assert.equal(new Set(data.tours.map(x=>x.city)).size,12)
  for(const item of [...data.tours,...data.posts]){
@@ -209,8 +221,9 @@ test('Eight inline SVG services, every itinerary has at least five distinct loca
   for(const path of images)assert.ok(fs.existsSync('public'+path),path)
  }
  assert.equal(data.tours.filter(x=>x.group==='stay').length,8)
+ assert.equal(data.tours.filter(x=>x.group==='stay'&&x.visible).length,0)
  const page=await (await get('/tours?group=stay&city=რომი')).text()
- assert.equal((page.match(/class="offer-card"/g)||[]).length,1)
+ assert.equal((page.match(/class="offer-card"/g)||[]).length,0)
 })
 import {swipeStep,slideIndex,reorder,chatLink} from '../src/catalog.js'
 test('Owner sees the private controls, visitors never receive the editor',async()=>{

@@ -958,5 +958,50 @@
   "DD.MM.YYYY",
   "ДД.ММ.ГГГГ",
   "GG.MM.AAAA"
+ ],
+ "ტრანსფერი": [
+  "Transfer",
+  "Трансфер",
+  "Transfer"
+ ],
+ "ტრანსფერები და ერთდღიანი ტურები იტალიაში ქართულად.": [
+  "Private transfers and one-day tours in Italy.",
+  "Трансферы и однодневные туры по Италии.",
+  "Transfer privati e tour di un giorno in Italia."
+ ],
+ "ტრანსფერი რომსა და იტალიაში": [
+  "Transfers in Rome & Italy",
+  "Трансферы в Риме и по Италии",
+  "Transfer a Roma e in Italia"
+ ],
+ "აეროპორტში დახვედრა, სასტუმრომდე კომფორტული გადაყვანა და კერძო ტრანსფერი იტალიის ქალაქებს შორის.": [
+  "Airport pickup, comfortable hotel drop-off, and private transfers between Italian cities.",
+  "Встреча в аэропорту, комфортная поездка до отеля и частные трансферы между городами Италии.",
+  "Accoglienza in aeroporto, trasferimento comodo in hotel e transfer privati tra le città italiane."
+ ],
+ "ფიუმიჩინო (FCO) · რომი": [
+  "Fiumicino (FCO) · Rome",
+  "Фьюмичино (FCO) · Рим",
+  "Fiumicino (FCO) · Roma"
+ ],
+ "ჩამპინო (CIA) · რომი": [
+  "Ciampino (CIA) · Rome",
+  "Чампино (CIA) · Рим",
+  "Ciampino (CIA) · Roma"
+ ],
+ "ქალაქთაშორისი ტრანსფერი": [
+  "Intercity transfer",
+  "Междугородний трансфер",
+  "Transfer interurbano"
+ ],
+ "ტრანსფერის მოთხოვნა": [
+  "Request a transfer",
+  "Заказать трансфер",
+  "Richiedi un transfer"
+ ],
+ "ერთდღიანი ტურები": [
+  "One-day tours",
+  "Однодневные туры",
+  "Tour di un giorno"
  ]
 }

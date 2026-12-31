@@ -89,25 +89,47 @@ const lodging=[
 function starterRecords(){
  const tours=programs.map(([group,place,title,photo,stops,days=stops.length,more=[]],i)=>{
   const lead=image(photo);
-  return {id:'plan-'+i,visible:true,group,title,image:lead,city:names[place],region:region[place],price:'',days,unit:'person',
+  return {id:'plan-'+i,visible:days===1,group,title,image:lead,city:names[place],region:region[place],price:'',days,unit:'person',
    gallery:gallery(lead,[place,...more],[...more.map(x=>banks[x][0]),...(group==='walk'?['trevi1','vatican1','rome1','it1']:[])]),
    body:stops.map(line=>line.replace('|','\n')).join('\n\n')};
  });
  return tours.concat(lodging.map(([place,district,description],i)=>{
   const lead=image(banks[place][i%3+1]);
-  return {id:'stay-'+place,visible:true,group:'stay',title:names[place]+' · '+district,image:lead,city:names[place],region:region[place],price:'',days:1,unit:'night',
+  return {id:'stay-'+place,visible:false,group:'stay',title:names[place]+' · '+district,image:lead,city:names[place],region:region[place],price:'',days:1,unit:'night',
    gallery:gallery(lead,[place],['room'+(i%4+1),'room'+((i+1)%4+1)]),overview:description,
    body:'განთავსების ტიპი\nმოგვწერე, როდის ჩამოდიხარ, რამდენი სტუმარი იქნებით და რა ბიუჯეტი გაქვს. ამ მონაცემებით შეგირჩევთ სასტუმროს ან საოჯახო სახლს საუზმით.\n\nნომრის შერჩევა\nგვითხარი, რამდენი საწოლი გჭირდება და გინდა თუ არა, ფასში საუზმეც შედიოდეს. დაჯავშნამდე დავაზუსტებთ ნომრის ფასსა და ჯავშნის გაუქმების პირობებს.'};
  }));
 }
 // Seed only once. Deleting an entry or clearing a gallery in the editor must be permanent.
 export function enrich(data){
- if(data.edition>=4)return data;
- const tours=data.tours.map(x=>({group:'tour',unit:'person',...x,...(Object.hasOwn(intros,x.id)?{
-  overview:x.overview??intros[x.id],gallery:x.gallery?.length?x.gallery:gallery(x.image,[x.id])
- }:{})}));
- const posts=data.posts.map(x=>({...x,gallery:x.gallery?.length?x.gallery:gallery(x.image,[({'aventino':'rome',angelo:'rome','rome-walk':'rome','venice-water':'venice','tuscany-route':'tuscany'})[x.id]].filter(Boolean),x.id==='angelo'?['vatican1','vatican2','vatican3']:[])}));
- const services=[...data.services];
- if(services.map(x=>x.id).join(',')==='tours,plane,car,hotel')[services[2],services[3]]=[services[3],services[2]];
- return {...data,services,edition:4,tours:[...tours,...starterRecords().filter(x=>!tours.some(t=>t.id===x.id))],posts};
+ if((data.edition||0)<4){
+  const tours=data.tours.map(x=>({group:'tour',unit:'person',...x,...(Object.hasOwn(intros,x.id)?{
+   overview:x.overview??intros[x.id],gallery:x.gallery?.length?x.gallery:gallery(x.image,[x.id])
+  }:{})}));
+  const posts=data.posts.map(x=>({...x,gallery:x.gallery?.length?x.gallery:gallery(x.image,[({'aventino':'rome',angelo:'rome','rome-walk':'rome','venice-water':'venice','tuscany-route':'tuscany'})[x.id]].filter(Boolean),x.id==='angelo'?['vatican1','vatican2','vatican3']:[])}));
+  const services=[...data.services];
+  if(services.map(x=>x.id).join(',')==='tours,plane,car,hotel')[services[2],services[3]]=[services[3],services[2]];
+  data={...data,services,edition:4,tours:[...tours,...starterRecords().filter(x=>!tours.some(t=>t.id===x.id))],posts};
+ }
+ if((data.edition||0)<5){
+  const oldBrands=new Set(['Gocha’s Tours',"Gocha's Tours",'']);
+  const settings={...data.settings};
+  if(!settings.brand||oldBrands.has(settings.brand))settings.brand='Roma & Transfer';
+  if(!settings.logo||settings.logo==='/img/gocha.jpg')settings.logo='/img/roma-transfer.jpg';
+  if(!settings.slogan||settings.slogan==='დაგეგმე მოგზაურობა გოჩასთან ერთად')settings.slogan='ტრანსფერი და ერთდღიანი ტურები იტალიაში';
+  if(!settings.popularHeading||settings.popularHeading==='პოპულარული ტურები')settings.popularHeading='ერთდღიანი ტურები';
+  if(settings.about?.includes('სასტუმრო შეგირჩიოთ')){
+   settings.about='რომში ვართ და იტალიაში ტრანსფერისა და ერთდღიანი ტურების დაგეგმვაში ქართულად დაგეხმარებით. აეროპორტში დაგხვდებით და ერთად დავგეგმავთ შენზე მორგებულ ექსკურსიებს.\n\nმოგვწერე, როდის ჩამოდიხარ და რისი ნახვა გინდა. წინასწარ შევათანხმებთ შეხვედრის ადგილს, მარშრუტსა და ღირებულებას.';
+  }
+  const tours=data.tours.map(x=>({...x,visible:x.visible!==false&&x.group!=='stay'&&Number(x.days)===1}));
+  const order=['car','tours','plane','hotel'];
+  const services=[...data.services]
+   .map(x=>({...x,visible:x.id==='plane'||x.id==='hotel'?false:x.visible!==false}))
+   .sort((a,b)=>{
+    const ia=order.indexOf(a.id),ib=order.indexOf(b.id);
+    return (ia<0?99:ia)-(ib<0?99:ib);
+   });
+  data={...data,settings,tours,services,edition:5};
+ }
+ return data;
 }
