@@ -12,8 +12,9 @@ export default {
   if(env.ADMIN_HASH && auth.startsWith('Basic ')){
    try{
     const pair=atob(auth.slice(6));
-    if(pair.startsWith('admin:')){
-     const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(pair.slice(6)));
+    const prefix=env.ADMIN_USER+':';
+    if(env.ADMIN_USER && pair.startsWith(prefix)){
+     const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(pair.slice(prefix.length)));
      owner=Array.from(new Uint8Array(digest),v=>v.toString(16).padStart(2,'0')).join('')===env.ADMIN_HASH;
     }
    }catch{}
