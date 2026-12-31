@@ -1,8 +1,8 @@
 @import './typography.css';
-:root{--navy:#031831;--ink:#0a213d;--gold:#f6bd59;--darkgold:#c38521;--muted:#334155;--line:#e0e5eb;--wash:#f5f7fa;--wide:1260px;color:var(--ink);font:400 16px/1.6 var(--font-sans);scroll-behavior:smooth}
+:root{--navy:#031831;--ink:#0a213d;--gold:#f6bd59;--darkgold:#c38521;--muted:#334155;--line:#e0e5eb;--wash:#f5f7fa;--wide:1260px;color:var(--ink);scroll-behavior:smooth}
 *{box-sizing:border-box}
 body,h1,h2,h3,p{margin:0}
-button,input,select,textarea{font:inherit;color:inherit}
+button,input,select,textarea{color:inherit}
 a{color:inherit;text-decoration:none}
 button{cursor:pointer;background:none;border:0;padding:0}
 button:disabled{opacity:.42;cursor:default}
@@ -13,14 +13,12 @@ textarea{resize:vertical}
 img,svg{display:block;flex-shrink:0}
 svg.lucide{width:18px;height:18px;stroke-width:1.75}
 img{max-width:100%}
-h1,h2,h3{line-height:1.35;overflow-wrap:anywhere}
-h1{font-size:clamp(2rem,3vw,3rem)}
-h2{font-size:clamp(1.7rem,2.32vw,2.25rem)}
-h3{font-size:1.22rem}
+h1,h2,h3{overflow-wrap:anywhere}
+
 .shell{width:min(88%,var(--wide));margin-inline:auto}
 .btn,.row,.admin button{display:inline-flex;align-items:center;justify-content:center;gap:10px}
-.btn{font-size:1rem;font-weight:700;border-radius:12px;background:var(--gold);color:var(--navy);padding:14px 25px;line-height:1.5;min-height:50px;transition:background-color .2s,transform .2s}
-.btn:hover{background:#ffd178;}
+.btn{border-radius:12px;background:var(--gold);color:var(--navy);padding:14px 25px;line-height:1.5;min-height:50px;transition:background-color .2s,transform .2s}
+.btn:hover{background:#ffd178}
 .row{justify-content:space-between;width:100%}
 header{background:var(--navy);color:#fff}
 header{position:relative;z-index:10;border-bottom:1px solid #ffffff18}
@@ -31,38 +29,38 @@ body:has(dialog[open]){overflow:hidden}
 .admin{min-height:100vh;background:var(--wash);padding-bottom:80px}
 .admin header .row{display:flex;width:min(90%,var(--wide));gap:20px;padding-block:14px}
 .admin header img{object-fit:contain;border-radius:50%}
-.admin header h1{margin-right:auto;font-size:1.42rem}
-.admin header a{display:flex;align-items:center;color:var(--gold);gap:9px;font-size:.95rem}
+.admin header h1{margin-right:auto}
+.admin header a{display:flex;align-items:center;color:var(--gold);gap:9px}
 .admin main{padding-top:42px;display:grid;grid-template-columns:254px minmax(0,1fr);gap:4%}
 .admin aside{display:flex;gap:6px;flex-direction:column;align-self:start;background:#fff;padding:9px;border:1px solid var(--line);border-radius:20px;position:sticky;top:20px}
-.admin aside button{padding:13px 12px;justify-content:start;border-radius:12px;font-size:.94rem;font-weight:600;text-align:left;gap:10px}
+.admin aside button{padding:13px 12px;justify-content:start;border-radius:12px;text-align:left;gap:10px}
 .admin aside button:hover,.tools button:hover{background:#f0f4f9}
 .admin aside button[aria-pressed=true]{background:var(--navy);color:#fff}
 .admin aside button[aria-pressed=true] svg{color:var(--gold)}
 .admin aside span{font-size:.82rem;margin-left:auto;opacity:.8}
-.admin h2{font-size:1.68rem}
-.admin .help,.editor p,.admin article span,.filterBar>span{color:var(--muted);font-size:.91rem;line-height:1.65}
+
+.admin .help,.editor p,.admin article span,.filterBar>span{color:var(--muted)}
 .admin .help{margin:12px 0 18px}
-.admin .btn{padding:11px 18px;font-size:.94rem;min-height:46px}
+.admin .btn{padding:11px 18px;min-height:46px}
 .filterBar,.filterBar label,.admin .status,.admin .success,.admin .tools,.editorTop,.editorFoot .row,.galleryList,.editor .check,.editor .upload{display:flex;align-items:center}
 .filterBar,.admin .status{justify-content:space-between;gap:13px;flex-wrap:wrap;margin:16px 0}
 .filterBar label{position:relative;width:min(100%,310px)}
 .filterBar label svg{position:absolute;left:14px;color:var(--muted)}
 .filterBar input{padding:10px 12px 10px 42px;font-size:.94rem}
 .admin .status{background:#e5f6ec;color:#175c3a;padding:12px 15px;border-radius:12px;font-size:.89rem}
-.status button{font-size:.89rem;text-decoration:underline;text-underline-offset:3px}
+.status button{text-decoration:underline;text-underline-offset:3px}
 .admin .success{gap:8px}
 .admin article,.admin .options{display:flex;align-items:center;gap:16px;padding:15px;background:white;border-radius:17px;border:1px solid var(--line);margin-top:12px;min-width:0}
 .admin .draft{background:#fffdf7;border-style:dashed}
 .admin article>img,.admin .itemIcon{width:84px;height:74px;object-fit:cover;border-radius:12px;flex-shrink:0}
 .admin .itemIcon{display:grid;place-items:center;background:#f6f0e5;color:#8c5e15}
-.admin article h3{font-size:1.02rem;margin-bottom:4px}
+.admin article h3{margin-bottom:4px}
 .admin article .description{min-width:0;flex:1}
 .admin article span{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.admin article .hidden{display:flex;align-items:center;color:#944022;gap:5px;font-size:.82rem}
+.admin article .hidden{display:flex;align-items:center;color:#944022;gap:5px}
 .tools{margin-left:auto;gap:3px;flex:none}
 .tools button{width:37px;height:40px;border-radius:9px}
-.tools .editItem{width:auto;padding-inline:12px;gap:7px;background:#e9f0f7;font-size:.87rem;font-weight:600;margin-right:4px}
+.tools .editItem{width:auto;padding-inline:12px;gap:7px;background:#e9f0f7;margin-right:4px}
 .tools .editItem:hover{background:#dce8f4}
 .tools .danger,.admin .warning{color:#a21f24}
 .admin .warning{padding:10px 13px;background:#fff1e9;border-radius:10px;font-size:.94rem}
@@ -73,7 +71,7 @@ body:has(dialog[open]){overflow:hidden}
 .admin .options .actions{flex-wrap:wrap}
 .editor{max-width:min(690px,95vw);border-radius:18px}
 .editor form{display:flex;flex-direction:column;padding:0 26px;gap:18px}
-.editor h2{font-size:1.4rem}
+
 .editorTop,.editorFoot{position:sticky;background:white;padding-block:16px;z-index:2}
 .editorTop{top:0;border-bottom:1px solid var(--line)}
 .editorTop button{padding:5px}
@@ -96,13 +94,13 @@ select{padding-right:38px;min-height:48px}
 .editor .upload{cursor:pointer;color:#835509;margin-bottom:15px;position:relative;width:max-content}
 .editor .upload input{position:absolute;opacity:0;inset:0;cursor:pointer;padding:0}
 .editor .upload:focus-within{outline:2px solid var(--gold);outline-offset:3px}
-.moreEdit summary{font-weight:600;cursor:pointer}
+.moreEdit summary{cursor:pointer}
 .moreEdit[open]>:not(summary){display:block;margin-top:16px}
 .slidePreview{position:relative;isolation:isolate;overflow:hidden;border-radius:12px;background:var(--ink);color:white}
 .slidePreview img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;opacity:.62}
-.slidePreview div{background:linear-gradient(90deg,#031831ae,transparent);padding:22px;font-size:.86rem;display:grid;gap:8px;overflow-wrap:anywhere}
-.slidePreview span{color:var(--gold);font:600 1.12rem/1.4 var(--font-sans)}
-.slidePreview b{font-size:1.5rem}
+.slidePreview div{background:linear-gradient(90deg,#031831ae,transparent);padding:22px;display:grid;gap:8px;overflow-wrap:anywhere}
+.slidePreview span{color:var(--gold)}
+
 .slidePreview em{color:var(--gold);font-style:normal}
 @media(max-width:1190px){
  .admin main{gap:22px}
@@ -113,18 +111,18 @@ select{padding-right:38px;min-height:48px}
 @media(max-width:980px){
  .admin main{grid-template-columns:minmax(0,1fr);gap:24px;padding-top:22px}
  .admin aside{position:static;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
- .admin aside button,.admin .btn{font-size:.87rem;padding:11px;gap:7px}
- .admin header h1,.admin .row h2{font-size:1.2rem}
+ .admin aside button,.admin .btn{padding:11px;gap:7px}
+
  .admin header .row{gap:11px}
- .admin header a{font-size:.84rem}
+
  .editor form{padding:0 16px}
 }
 @media(max-width:650px){
  .admin aside{grid-template-columns:repeat(2,minmax(0,1fr));padding:6px}
- .admin aside button{font-size:.83rem;gap:7px;padding:10px 7px}
+ .admin aside button{gap:7px;padding:10px 7px}
  .admin aside span{display:none}
  .admin header img{width:42px;height:42px}
- .admin header h1{font-size:1rem}
+
  .admin header a svg{display:none}
  .admin .row{gap:7px}
  .admin .pageTitle,.admin .filterBar{flex-wrap:wrap}
@@ -133,7 +131,7 @@ select{padding-right:38px;min-height:48px}
  .admin article .description{min-width:140px}
  .admin .tools{width:100%;justify-content:space-between;border-top:1px solid var(--line);padding-top:9px;gap:0}
  .admin .tools button{width:36px}
- .admin .tools .editItem{width:auto;font-size:.8rem;padding-inline:8px;margin-right:0}
+ .admin .tools .editItem{width:auto;padding-inline:8px;margin-right:0}
  .editor .pair{grid-template-columns:1fr}
  .admin .options{padding:16px}
 }
@@ -142,10 +140,10 @@ select{padding-right:38px;min-height:48px}
  .admin .tools .editItem svg{display:none}
 }
 .languageEditor>div{display:flex;gap:4px;flex-wrap:wrap;border-radius:12px;background:var(--wash);padding:4px}
-.languageEditor button{flex:1;font-size:.94rem;padding:9px 11px;border-radius:9px}
+.languageEditor button{flex:1;padding:9px 11px;border-radius:9px}
 .languageEditor button[aria-pressed=true]{color:white;background:var(--navy)}
 .languageEditor p{margin-top:10px}
-.languageEditor button{display:flex;align-items:center;justify-content:center;gap:7px;font:600 .94rem/1.4 var(--font-sans);min-height:44px}
+.languageEditor button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px}
 .languageEditor button img{border-radius:3px;box-shadow:0 0 0 1px #001e411a}
 .admin header{padding-top:env(safe-area-inset-top)}
 .editorFoot{padding-bottom:max(16px,env(safe-area-inset-bottom))}
@@ -155,7 +153,7 @@ select{padding-right:38px;min-height:48px}
  .admin header .row{width:93%;flex-wrap:wrap}
  .admin .filterBar input,.editor input,.editor select,.editor textarea,.admin main select{font-size:1rem}
  .languageEditor>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
- .languageEditor button{font-size:.88rem;padding-inline:4px}
+ .languageEditor button{padding-inline:4px}
  .editor .editorFoot .row,.admin .tools{flex-wrap:wrap}
  .admin .tools{row-gap:5px}
  .editor{max-height:92dvh}

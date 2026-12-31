@@ -327,16 +327,20 @@ test('Translations edited by the owner stay separate, cannot change protected fi
 test('Public and admin typography use the same local families, weights and numeric features',async()=>{
  for(const path of ['/app.css','/editor.css']){
   const css=await (await get(path,owner)).text()
-  assert.match(css,/--font-sans:\s*"Plus Jakarta Sans",\s*"FiraGO",\s*sans-serif/)
-  assert.match(css,/h1,h2,h3\{font-weight:700;letter-spacing:-\.025em\}/)
-  assert.match(css,/font-variant-numeric:tabular-nums/)
-  assert.match(css,/:lang\(ka\):is\([^)]*\)\{[^}]*text-transform:uppercase;font-feature-settings:"case" 1;letter-spacing:\.05em/)
-  assert.equal(css.match(/text-transform:uppercase/g)?.length,1)
-  assert.doesNotMatch(css,/cursive|Vibes|manrope|script\.woff/i)
+  assert.match(css,/--font-sans:\s*"FiraGO",\s*system-ui,\s*-apple-system,\s*"Segoe UI",\s*sans-serif/)
+  for(const [level,weight,height,spacing] of [[1,800,1.12,'.025'],[2,700,1.2,'.02'],[3,700,1.3,'.01']]){
+   assert.ok(css.includes(`font-size:var(--h${level});font-weight:${weight};line-height:${height};letter-spacing:-${spacing}em`))
+  }
+  assert.match(css,/font-weight:700;font-variant-numeric:tabular-nums/)
+  assert.match(css,/font-size:13px;font-weight:600;[^}]*letter-spacing:\.08em;text-transform:uppercase/)
+  assert.match(css,/font-size:12px;font-weight:600;letter-spacing:\.04em;font-feature-settings:"case" 1/)
+  assert.match(css,/font-size:15px;font-weight:400;line-height:1\.6/)
+  assert.match(css,/font-size:14px;font-weight:600;letter-spacing:0/)
   if(path==='/app.css')assert.match(css,/--text:#334155/)
   const fonts=new Set([...css.matchAll(/\/fonts\/[\w-]+\.woff2/g)].map(m=>m[0]))
-  for(const subset of ['firago-georgian','firago-cyrillic','plus-jakarta-sans-latin','plus-jakarta-sans-latin-ext']){
-   for(const weight of (subset.startsWith('firago')?[400,500,600,700]:[500,600,700])){
+  assert.equal(fonts.size,20)
+  for(const subset of ['firago-georgian','firago-cyrillic','firago-latin','firago-extra']){
+   for(const weight of [400,500,600,700,800]){
     assert.ok(fonts.has('/fonts/'+subset+'-'+weight+'-normal.woff2'))
    }
   }

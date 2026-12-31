@@ -20,10 +20,8 @@ for(const file of await readdir('public',{recursive:true})){
  const type=types[path.extname(file)];
  if(type&&!file.startsWith('icons/'))assets['/'+file]=[type,(await readFile('public/'+file)).toString('base64')];
 }
-for(const family of ['firago','plus-jakarta-sans']){
- const license=await readFile('node_modules/@fontsource/'+family+'/LICENSE');
- assets['/fonts/'+family+'-LICENSE.txt']=['text/plain',license.toString('base64')];
-}
+const license=await readFile('node_modules/@fontsource/firago/LICENSE');
+assets['/fonts/firago-LICENSE.txt']=['text/plain',license.toString('base64')];
 const result=await build({loader:{'.woff2':'file'},assetNames:'fonts/[name]',publicPath:'/',entryPoints:['src/app.js','src/app.css','src/editor.jsx'],bundle:true,format:'iife',plugins:[icons],outdir:'dist',write:false,jsx:'automatic',charset:'utf8',minify:true,target:'es2021',external:['/img/*','/fonts/*'],define:{'process.env.NODE_ENV':'"production"'}});
 for (const f of result.outputFiles){
  const name=path.relative('dist',f.path).split(path.sep).join('/');
@@ -48,7 +46,7 @@ const dataURL=key=>'data:'+assets[key][0]+';base64,'+assets[key][1];
 const images=Object.fromEntries(Object.keys(assets).filter(k=>k.startsWith('/img/')&&assets[k][0].startsWith('image/')).map(k=>[k,dataURL(k)]));
 const decode=key=>Buffer.from(assets[key][1],'base64').toString('utf8');
 const css=decode('/app.css').replace(/url\(["']?(\/fonts\/[^"')]+)["']?\)/g,(_,src)=>'url('+dataURL(src)+')');
-const licenses=['/fonts/firago-LICENSE.txt','/fonts/plus-jakarta-sans-LICENSE.txt','/fonts/noto-LICENSE.txt','/lucide-LICENSE.txt','/img/credits.txt'].map(decode).join('\n');
+const licenses=['/fonts/firago-LICENSE.txt','/lucide-LICENSE.txt','/img/credits.txt'].map(decode).join('\n');
 const safe=value=>JSON.stringify(value).replaceAll('<','\\u003c');
 await writeFile('dist/index.html',`<!doctype html>
 <html lang="ka"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">

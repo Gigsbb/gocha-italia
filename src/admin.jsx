@@ -241,7 +241,7 @@ export default function Admin({model}){
   const index=items.indexOf(x);
   return <article key={x.id} className={!x.visible?'draft':''}>
    {x.image?<img src={x.image} alt=""/>:<div className="itemIcon"><Icon size={18}/></div>}
-   <div className="description"><h3>{x.title}</h3><span>{tour?groups[x.group]+' · '+x.days+(x.group==='stay'?' ღამე · ':' დღე · ')+(x.price||'ფასი შეთანხმებით'):kind==='slides'?(data.slides.find(y=>y.visible)?.id===x.id?'მთავარი ფოტო':'სლაიდი '+(index+1)):x.category||x.price||x.body}</span>{!x.visible&&<span className="hidden"><EyeOff size={18}/>დამალულია</span>}</div>
+   <div className="description"><h3>{x.title}</h3><span>{tour?<>{groups[x.group]} · {x.days}{x.group==='stay'?' ღამე · ':' დღე · '}<strong className="price">{x.price||'ფასი შეთანხმებით'}</strong></>:kind==='slides'?(data.slides.find(y=>y.visible)?.id===x.id?'მთავარი ფოტო':'სლაიდი '+(index+1)):x.category||(x.price?<strong className="price">{x.price}</strong>:x.body)}</span>{!x.visible&&<span className="hidden"><EyeOff size={18}/>დამალულია</span>}</div>
    <div className="tools">
     <button className="editItem" disabled={busy} onClick={()=>edit(x)}><Pencil size={18}/>შეცვლა</button>
     <button aria-label={x.visible?'დამალვა':'გამოჩენა'} title={x.visible?'დამალვა':'გამოჩენა'} disabled={busy} onClick={()=>save({...x,visible:!x.visible}).catch(e=>warn(e.message))}>{x.visible?<Eye size={18}/>:<EyeOff size={18}/>}</button>

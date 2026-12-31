@@ -1,36 +1,55 @@
-@import '@fontsource/plus-jakarta-sans/latin-500.css';
-@import '@fontsource/plus-jakarta-sans/latin-600.css';
-@import '@fontsource/plus-jakarta-sans/latin-700.css';
-@import '@fontsource/plus-jakarta-sans/latin-ext-500.css';
-@import '@fontsource/plus-jakarta-sans/latin-ext-600.css';
-@import '@fontsource/plus-jakarta-sans/latin-ext-700.css';
+@import '@fontsource/firago/extra-400.css';
+@import '@fontsource/firago/extra-500.css';
+@import '@fontsource/firago/extra-600.css';
+@import '@fontsource/firago/extra-700.css';
+@import '@fontsource/firago/extra-800.css';
 @import '@fontsource/firago/georgian-400.css';
 @import '@fontsource/firago/georgian-500.css';
 @import '@fontsource/firago/georgian-600.css';
 @import '@fontsource/firago/georgian-700.css';
+@import '@fontsource/firago/georgian-800.css';
 @import '@fontsource/firago/cyrillic-400.css';
 @import '@fontsource/firago/cyrillic-500.css';
 @import '@fontsource/firago/cyrillic-600.css';
 @import '@fontsource/firago/cyrillic-700.css';
+@import '@fontsource/firago/cyrillic-800.css';
+@import '@fontsource/firago/latin-400.css';
+@import '@fontsource/firago/latin-500.css';
+@import '@fontsource/firago/latin-600.css';
+@import '@fontsource/firago/latin-700.css';
+@import '@fontsource/firago/latin-800.css';
 
-/* FiraGO's Georgian subset ends at U+10FF. Only Mtavruli needs a second face. */
-@font-face{
- font-family:'Noto Sans Georgian';
- src:url(/fonts/ka.woff2) format('woff2');
- font-weight:100 900;
- font-display:swap;
- unicode-range:U+1C90-1CBF;
+:root{
+ --font-sans:"FiraGO", system-ui, -apple-system, "Segoe UI", sans-serif;
+ --h1:clamp(1.75rem, 1.1rem + 2.6vw, 3.5rem);
+ --h2:clamp(1.375rem, 1rem + 1.4vw, 2.25rem);
+ --h3:clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
 }
-:root{--font-sans: 'Plus Jakarta Sans', 'FiraGO', sans-serif}
-h1,h2,h3{font-weight:700;letter-spacing:-0.025em}
-:lang(ka):is(.top nav a,.menuLinks a,.tabs>*,.admin aside button,.loc,.category,.chip){
- font-family:'Noto Sans Georgian',var(--font-sans);
- text-transform:uppercase;
- font-feature-settings:"case" 1;
- letter-spacing:0.05em;
+:root,html,body,input,select,textarea,button{font-family:var(--font-sans)}
+button,input,select,textarea{line-height:1.5}
+body,p,.admin .help,.admin .description>span:not(.hidden),.slidePreview div{
+ font-size:15px;font-weight:400;line-height:1.6;
 }
-.cost,.sum,.booking h2,.services strong,.quote>strong,select[name=max],
-.admin .description span,.editor input[name=price]{font-variant-numeric:tabular-nums}
+h1,.slidePreview b{font-size:var(--h1);font-weight:800;line-height:1.12;letter-spacing:-0.025em}
+h2{font-size:var(--h2);font-weight:700;line-height:1.2;letter-spacing:-0.02em}
+h3{font-size:var(--h3);font-weight:700;line-height:1.3;letter-spacing:-0.01em}
+button,nav a,.tabs>*,.btn,.more,.read,.textLink,.cardChat,.contactRow a,.footGrid a,
+.crumbs,.serviceBar a,.banner a,.options a,.admin header a,summary{
+ font-size:14px;font-weight:600;letter-spacing:0;
+}
+.loc,.agency,.category,.chip,.center small,.showcase small,.program small,.sceneTools span,
+.meetGuide li,.meetGuide figcaption,.favorite span,.admin article .hidden{
+ font-size:12px;font-weight:600;letter-spacing:0.04em;font-feature-settings:"case" 1;
+}
+:lang(ka):is(.loc,.category,.chip,.center small,.showcase small,.program small){text-transform:uppercase}
+.welcome,.slidePreview span{
+ font-size:13px;font-weight:600;line-height:1.4;letter-spacing:0.08em;text-transform:uppercase;font-feature-settings:"case" 1;
+}
+.cost strong,.sum strong,.booking h2,.services strong,.quote>strong,select[name=max],
+time,.hero .when output,[data-date-label],input[type=date],input[type=tel],a[href^="tel:"],
+.editor input[type=tel],.editor input[name=price],.admin .description .price{
+ font-weight:700;font-variant-numeric:tabular-nums;
+}
 
 /* Keep strokes at the same physical thickness at each icon size. */
 svg[viewBox="0 0 24 24"] > *{vector-effect:non-scaling-stroke}
