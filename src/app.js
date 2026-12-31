@@ -56,7 +56,6 @@ function changeLanguage(code){
   const form=$(id?'#'+id:'.hero form');
   if(!form)continue;
   for(const [key,value] of Object.entries(inputs))if(form.elements[key])form.elements[key].value=value;
-  if(!id&&inputs.date)$('output',form).textContent=inputs.date.split('-').reverse().join('.');
   updateBill(form);
  }
  $('#language')?.focus({preventScroll:true});
@@ -192,7 +191,14 @@ async function copy(text){
  try{await navigator.clipboard.writeText(text);return true}
  catch{const field=document.createElement('textarea');field.value=text;(open()?dialog():document.body).append(field);field.select();const done=document.execCommand?.('copy');field.remove();return done}
 }
+function syncDates(form){
+ for(const field of form.querySelectorAll('input[type=date]')){
+  const display=field.parentElement.querySelector('[data-date-label],output');
+  if(display)display.textContent=field.value?field.value.split('-').reverse().join('.'):T(field.closest('.when')?'აირჩიე თარიღი':'დღე.თვე.წელი');
+ }
+}
 function updateBill(form){
+ syncDates(form);
  const v=values(form);
  const sum=$('[data-total]',form);
  if(sum)sum.textContent=total(view.current,v.people,v.nights);
@@ -210,7 +216,7 @@ function ask(){
 }
 function suggest(input){
  const panel=$('.suggest',input.form);
- panel.innerHTML=markup(view.suggestions(input.value));panel.hidden=false;input.setAttribute('aria-expanded','true');
+ panel.innerHTML=markup(view.suggestions(input.value));panel.scrollTop=0;panel.hidden=false;input.setAttribute('aria-expanded','true');
 }
 function hideSuggest(){
  const panel=$('.hero .suggest');
@@ -243,24 +249,31 @@ document.addEventListener('submit',ev=>{
  else if(form.id==='booking')ask();
  else if(form.id==='request')confirmMessage(form);
 });
+document.addEventListener('change',ev=>{
+ if(ev.target.type==='date'&&ev.target.form)updateBill(ev.target.form);
+});
 document.addEventListener('input',ev=>{
  const input=ev.target,form=input.form;
  if(!form)return;
  if(form.id==='filters')filter(form);
  else if(input.name==='q')suggest(input);
- else if(form.hasAttribute('data-search')&&input.name==='date')$('output',form).textContent=input.value?input.value.split('-').reverse().join('.'):T('აირჩიე თარიღი');
+ else if(form.hasAttribute('data-search')&&input.name==='date')syncDates(form);
  else updateBill(form);
 });
 document.addEventListener('focusin',ev=>{
  const t=ev.target;
  if(t.name==='q'&&t.closest('[data-search]'))suggest(t);
- else if(!t.closest('.suggest'))hideSuggest();
+ else if(!t.closest('.suggest,.contactRow'))hideSuggest();
 });
 document.addEventListener('click',async ev=>{
  const target=ev.target;
  if(!target.closest('.searchBox'))hideSuggest();
- if(target.closest('.when input')){try{target.showPicker?.()}catch{}}
- if(target===dialog()){dialog().close();return}
+ if(target.closest('.when input,.dateControl input')){try{target.showPicker?.()}catch{}}
+ if(target===dialog()){
+  const box=target.getBoundingClientRect();
+  if(ev.clientX<box.left||ev.clientX>box.right||ev.clientY<box.top||ev.clientY>box.bottom)target.close();
+  return;
+ }
  const a=target.closest('a');
  if(a){
   if(ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.altKey||ev.button||a.target)return;
@@ -310,8 +323,18 @@ document.addEventListener('click',async ev=>{
 });
 document.addEventListener('keydown',ev=>{
  const t=ev.target.closest?ev.target:document.activeElement;
- if(ev.key==='Escape'){hideSuggest();return}
- if(t.closest('[data-search]')&&['ArrowDown','ArrowUp'].includes(ev.key)){
+ if(ev.key==='Escape'){
+  if(open()){
+   ev.preventDefault();
+   dialog().close();
+  }else if(t.closest('[data-search]')){
+   ev.preventDefault();
+   hideSuggest();
+  }
+  return;
+ }
+ if(t.closest('[data-search]')&&(t.name==='q'||t.closest('.suggest'))&&['ArrowDown','ArrowUp'].includes(ev.key)){
+  if(t.name==='q'&&$('.suggest',t.form).hidden)suggest(t);
   ev.preventDefault();const form=t.closest('form'),entries=[$('input[name=q]',form),...form.querySelectorAll('.suggest a')];
   entries[slideIndex(entries.indexOf(t),ev.key==='ArrowDown'?1:-1,entries.length)].focus();return;
  }

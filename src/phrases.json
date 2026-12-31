@@ -933,5 +933,35 @@
   "Highest price first",
   "Сначала дороже",
   "Prezzo decrescente"
+ ],
+ "AI ილუსტრაცია": [
+  "AI illustration",
+  "ИИ-иллюстрация",
+  "Immagine IA"
+ ],
+ "მომწერე WhatsApp-ზე": [
+  "Message me on WhatsApp",
+  "Написать мне в WhatsApp",
+  "Scrivimi su WhatsApp"
+ ],
+ "ქართულად გესაუბრები": [
+  "Georgian-speaking guide",
+  "На грузинском языке",
+  "Guida in georgiano"
+ ],
+ "შენზე მორგებული მარშრუტი": [
+  "Your own itinerary",
+  "Индивидуальный маршрут",
+  "Itinerario su misura"
+ ],
+ "აეროპორტში დაგხვდები": [
+  "Airport pickup",
+  "Встреча в аэропорту",
+  "Accoglienza in aeroporto"
+ ],
+ "დღე.თვე.წელი": [
+  "DD.MM.YYYY",
+  "ДД.ММ.ГГГГ",
+  "GG.MM.AAAA"
  ]
 }

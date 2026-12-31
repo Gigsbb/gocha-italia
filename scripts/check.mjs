@@ -12,7 +12,7 @@ const owner={'oai-authenticated-user-id':'owner','oai-authenticated-user-email':
 const get=(path,headers={})=>worker.fetch(new Request(origin+path,{headers}),env)
 const request=(path,body,auth=owner,type='application/json')=>worker.fetch(new Request(origin+path,{method:'POST',body,headers:{origin,'content-type':type,'x-site-editor':'1',...auth}}),env)
 const save=(data,auth=owner)=>request('/api/content',JSON.stringify(data),auth)
-const read=async()=>JSON.parse((await (await get('/admin',owner)).text()).match(/id="state" type="application\/json">(.+?)<\/script>/)[1])
+const read=async()=>JSON.parse((await (await get('/admin',owner)).text()).match(/id="state" hidden>(.+?)<\/div>/)[1])
 test('All public routes and internal links render in Georgian',async()=>{
  let {data}=await read()
  assert.equal(data.tours.length,32)
@@ -106,6 +106,38 @@ test('Admin uploads stored, safe image types only',async()=>{
  assert.equal(res.status,200)
  const {path}=await res.json()
  assert.deepEqual(Buffer.from(await (await get(path)).arrayBuffer()),body)
+})
+test('Guide, scripts, images and date display on the public site',async()=>{
+ const r=await get('/')
+ assert.match(r.headers.get('content-security-policy'),/script-src 'self';/)
+ const html=await r.text()
+ assert.deepEqual(html.match(/<script[^>]*>/g),['<script src="/app.js" defer>'])
+ const guide=html.match(/<section class="wrap meetGuide"[^>]*>(.*?)<\/section>/s)[1]
+ assert.match(guide,/AI ილუსტრაცია/)
+ assert.match(guide,/href="tel:/)
+ assert.doesNotMatch(html,/<img\b[^>]*src="\s*"/)
+ const tour=await (await get('/tours/rome?date=2065-11-20')).text()
+ assert.match(tour,/data-date-label>20\.11\.2065/)
+})
+test('Earlier copy upgrades retain custom text and prices and support the guide settings',async()=>{
+ const {data}=await read()
+ const old=JSON.parse(fs.readFileSync('src/previous-copy.json','utf8'))
+ delete data.languageEdition
+ delete data.guideEdition
+ const newer=data.settings.about
+ data.settings.about=old.settings.about
+ data.settings.guideYears='12'
+ data.settings.guideImage='/img/roma.webp'
+ data.tours[0].price='90 €'
+ data.tours[0].body='ჩემი აღწერა'
+ const mock={DB:{prepare:()=>({first:()=>({revision:4,body:JSON.stringify(data)})})}}
+ const page=await (await worker.fetch(new Request(origin+'/'),mock)).text()
+ const result=JSON.parse(page.match(/id="state" hidden>(.+?)<\/div>/)[1]).data
+ assert.equal(result.settings.about,newer)
+ assert.equal(result.tours[0].body,'ჩემი აღწერა')
+ assert.equal(result.tours[0].price,'90 €')
+ assert.match(page,/12 წელია იტალიაში ვცხოვრობ/)
+ assert.doesNotMatch(page,/<figcaption>AI ილუსტრაცია/)
 })
 test('Changes to price, posts, contacts and visibility persist, conflicts rejected',async()=>{
  const doc=await read()

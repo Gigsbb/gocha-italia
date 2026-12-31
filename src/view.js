@@ -9,7 +9,7 @@ export const e=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').r
 export const icon=(name,size=20)=>`<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">${marks[name]?`<path stroke="none" fill="currentColor" fill-rule="evenodd" d="${marks[name]}"/>`:icons[name]||icons.Compass}</svg>`;
 export const action=(act,label,symbol,cls='round',text='',extra='')=>`<button type="button" class="${cls}" data-action="${act}" aria-label="${e(label)}" title="${e(label)}" ${extra}>${symbol?icon(symbol):''}${text}</button>`;
 export const ext='target="_blank" rel="noopener noreferrer"';
-const pic=(src,alt='',extra='loading="lazy"')=>`<img src="${e(src)}" alt="${e(alt)}" ${extra}>`;
+const pic=(src,alt='',extra='loading="lazy"')=>src?`<img src="${e(src)}" alt="${e(alt)}" ${extra}>`:'';
 const options=(list,value)=>Object.entries(list).map(([key,label])=>`<option value="${e(key)}"${key===value?' selected':''}>${e(label)}</option>`).join('');
 const select=(key,label,items,value)=>`<label>${label}<select name="${key}">${options(items,value)}</select></label>`;
 const uniq=list=>[...new Set(list.filter(Boolean))];
@@ -128,7 +128,7 @@ export function portal(model,url,saved=[]){
    ${modal?'':`<label class="when">${icon('CalendarDays',22)}<span>${T('თარიღი')}<input type="date" name="date" min="${today()}" aria-label="${T('სასურველი თარიღი')}"><output>${T('აირჩიე თარიღი')}</output></span></label>
    <label class="guests">${icon('UsersRound',22)}<span>${T('მგზავრები')}<select name="people" aria-label="${T('მგზავრები')}">${options(Object.fromEntries(Array.from({length:50},(_,i)=>[i+1,countText(lang,i+1,'passenger')])),'2')}</select></span></label>`}
    <button class="btn" aria-label="${T('ძებნა')}">${icon('Search',22)}<span>${T('ძებნა')}</span></button>
-   <div class="suggest" ${modal?'':'hidden'}>${modal?suggestions(''):''}</div>
+   <div class="suggest" aria-live="polite" ${modal?'':'hidden'}>${modal?suggestions(''):''}</div>
   </form>`;
  function hero(){
   return `<section class="hero" aria-label="${T('იტალიის ხედები')}" aria-roledescription="${T('კარუსელი')}">
@@ -158,7 +158,7 @@ export function portal(model,url,saved=[]){
      ${x.group==='walk'?`<span class="agency">${pic(s.logo)}${e(s.brand)}</span>`:''}
      <span class="loc">${icon(article?'BookOpen':'MapPin',16)}${e(x.city||x.category)}</span></div>
      <div class="cardBody"><h3>${e(x.title)}</h3>
-     ${article?`<span class="read">${T('წაიკითხე')} ${icon('ArrowRight',17)}</span>`:`<div class="metadata">${meta.map(([i,t])=>`<span>${icon(i,17)}${e(t)}</span>`).join('')}</div>
+     ${article?`<span class="read">${T('წაიკითხე')} ${icon('ArrowRight',17)}</span>`:`<div class="metadata">${meta.map(([i,t])=>`<span${i==='Map'?' class="regionName"':''}>${icon(i,17)}${e(t)}</span>`).join('')}</div>
      <div class="cost"><span>${x.price&&x.unit!=='quote'?unit(x):T('ფასი')}</span><strong>${e(x.price||T('შეთანხმებით'))}</strong></div>`}
      </div></a>${heart(x)}${article?'':contact('cardChat',msg,x.title,params.date,params.people)}
     </article>`;
@@ -203,10 +203,29 @@ export function portal(model,url,saved=[]){
    ${questions()}<div class="banner"><div><h2>${T('ვერ იპოვე სასურველი ტური?')}</h2><p>${T('მოგვწერე თარიღები და ერთად შევადგინოთ მარშრუტი.')}</p></div><div class="flex">${request()}${phone()}${contact()}</div></div></section>`;
  }
  const questions=()=>faq.length?`<div class="faq"><h2>${e(s.faqHeading)}</h2>${faq.map(x=>`<details><summary>${e(x.title)}${icon('ChevronDown')}</summary><p>${e(x.body)}</p></details>`).join('')}</div>`:'';
+ function guide(){
+  const years=Number(s.guideYears);
+  const age=years?{
+   ka:`${years} წელია იტალიაში ვცხოვრობ`,
+   en:`${years} ${years===1?'year':'years'} in Italy`,
+   it:`${years} ${years===1?'anno':'anni'} in Italia`,
+   ru:`${years} ${years%100>=11&&years%100<=14?'лет':years%10===1?'год':[2,3,4].includes(years%10)?'года':'лет'} в Италии`
+  }[lang]:'';
+  const benefits=[age,T('ქართულად გესაუბრები'),T('შენზე მორგებული მარშრუტი'),T('აეროპორტში დაგხვდები')].filter(Boolean);
+  const generated=s.guideImage==='/img/guide.webp';
+  return `<section class="wrap meetGuide" aria-labelledby="guideHeading">
+   <figure>${pic(s.guideImage,generated?T('AI ილუსტრაცია'):s.guideTitle)}${generated?`<figcaption>${T('AI ილუსტრაცია')}</figcaption>`:''}</figure>
+   <div><h2 id="guideHeading">${e(s.guideTitle)}</h2>
+    <p>${e(s.guideIntro)}</p>
+    <ul>${benefits.map(label=>`<li>${icon('CircleCheck',16)}${e(label)}</li>`).join('')}</ul>
+    <div class="flex">${contact('btn',number?T('მომწერე WhatsApp-ზე'):msg)}${phone('btn outline')}</div>
+   </div>
+  </section>`;
+ }
  function home(){
   return hero()+strip()+collection('tour',s.popularHeading,'Flame','','',8)+collection('season',groups.season,'Sun')+collection('coast',groups.coast,'Waves')+
   collection('walk',T('რომი გოჩასთან ერთად'),'',T('ექსკურსიები'),T('ავენტინის ბორცვი, ტრევის შადრევანი თუ ანტიკური რომი? აირჩიე, საიდან დავიწყოთ.'))+
-  collection('blog',s.blogHeading,'',T('მოგზაურობის იდეები'),T('სასეირნო მარშრუტები და რჩევები იტალიიდან'))+
+  guide()+collection('blog',s.blogHeading,'',T('მოგზაურობის იდეები'),T('სასეირნო მარშრუტები და რჩევები იტალიიდან'))+
   collection('route',T('რამდენიმე ქალაქი ერთ ტურში'),'',T('მარშრუტები'),T('შეარჩიე ქალაქები და გადაწყვიტე, სად რამდენი დღე გინდა გაატარო.'))+
   (cities.length?`<section class="soft"><div class="wrap block">${center(T('მიმართულებები'),T('სად წავიდეთ?'))}${tiles(12)}${more('/destinations',T('ყველა მიმართულება'),'btn outline all')}</div></section>`+regions():'')+hotels()+trust();
  }
@@ -279,7 +298,11 @@ export function portal(model,url,saved=[]){
    ${column(x.excluded?T('ფასში არ შედის'):T('რა უნდა დავაზუსტოთ'),x.excluded||(isStay(x)?[T('საუზმე'),T('ქალაქის გადასახადი'),T('გაუქმების პირობები')].join('\n'):[T('შესასვლელი ბილეთები'),T('ტრანსპორტის საფასური'),T('კვება')].join('\n')),'Info')}</section>`;
  }
  const counter=(name,label,value)=>`<div class="quantity"><span>${label}</span><div>${action('minus',T('შემცირება'),'Minus','round')}<input name="${name}" aria-label="${label}" readonly value="${value}">${action('plus',T('დამატება'),'Plus','round')}</div></div>`;
- const dates=(x,when=date,n=people,nights=x?.days||1)=>`<label>${isStay(x)?T('შესვლის თარიღი'):T('სასურველი თარიღი')}<input type="date" min="${today()}" name="date" value="${e(when)}"></label>
+ const dateControl=(name,value='')=>`<span class="dateControl">
+  <input type="date" min="${today()}" name="${name}" value="${e(value)}">
+  <span aria-hidden="true">${icon('CalendarDays',19)}<span data-date-label>${value?value.split('-').reverse().join('.'):T('დღე.თვე.წელი')}</span></span>
+ </span>`;
+ const dates=(x,when=date,n=people,nights=x?.days||1)=>`<label>${isStay(x)?T('შესვლის თარიღი'):T('სასურველი თარიღი')}${dateControl('date',when)}</label>
   ${counter('people',isStay(x)?T('სტუმრები'):T('მგზავრები'),n)}${isStay(x)||x?.unit==='night'?counter('nights',T('ღამე'),nights):''}`;
  const bill=(x,n=people,nights=x?.days||1)=>priceInfo(x)?`<div class="sum">${T('ჯამი')} <strong data-total>${total(x,n,nights)}</strong></div>`:'';
  function booking(x){
@@ -322,7 +345,7 @@ export function portal(model,url,saved=[]){
      !target&&!context||kind==='hotel'?formField('city',T('მიმართულება'),'text',T('მაგ. რომი'),false):''}
     ${kind==='car'?`<div class="pair">${formField('flight',T('რეისის ნომერი'),'text','',false)}${formField('time',T('დრო'),'time','',false)}</div>`:''}
     ${dates(stay?{group:'stay'}:x,values.date||date,n,days)}
-    ${kind==='plane'?`<label>${T('დაბრუნების თარიღი (თუ იცი)')}<input name="returnDate" type="date" min="${today()}"></label>`:''}
+    ${kind==='plane'?`<label>${T('დაბრუნების თარიღი (თუ იცი)')}${dateControl('returnDate')}</label>`:''}
     <label>${T('დამატებითი სურვილები')}<textarea name="notes" placeholder="${stay?T('ნომრის ტიპი, ბიუჯეტი'):kind==='car'?T('ბარგი, ბავშვის სავარძელი'):T('რა გაინტერესებს?')}" maxlength="700" rows="2"></textarea></label>
     ${bill(x,n,days)}
     <button class="btn wide">${icon(mark)}${T('შეტყობინების ნახვა')}</button>

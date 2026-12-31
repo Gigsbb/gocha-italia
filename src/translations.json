@@ -908,5 +908,15 @@
   "Vatican City, Rome",
   "Ватикан, Рим",
   "Vaticano, Roma"
+ ],
+ "settings.guideTitle": [
+  "Meet Gocha, your guide in Italy",
+  "Знакомьтесь, Гоча — ваш гид в Италии",
+  "Conosci Gocha, la tua guida in Italia"
+ ],
+ "settings.guideIntro": [
+  "I live in Rome and lead walks around the city in Georgian. After the Colosseum, we can head up the Aventine Hill and peek through a keyhole for a view of St Peter’s dome. Tell me what you’d like to see and how much time you have. We’ll plan the route together.",
+  "Я живу в Риме и провожу прогулки по городу на грузинском языке. После Колизея можем подняться на Авентин и через замочную скважину увидеть купол собора Святого Петра. Напишите, что хотите увидеть и сколько у вас времени. Вместе составим маршрут.",
+  "Vivo a Roma e ti accompagno alla scoperta della città in georgiano. Dopo il Colosseo possiamo salire sull’Aventino e ammirare la cupola di San Pietro dal buco della serratura. Scrivimi cosa vorresti vedere e quanto tempo hai a disposizione. Sceglieremo insieme il percorso."
  ]
 }

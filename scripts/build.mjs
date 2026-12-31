@@ -38,7 +38,7 @@ console.log('Worker built with',Object.keys(assets).length,'assets');
 const worker=(await import('../dist/server/index.js')).default;
 const home=await worker.fetch(new Request('https://snapshot.local/'),{DB:{prepare:()=>({first:()=>null})}});
 if(home.status!==200)throw new Error('Could not export public content');
-const state=JSON.parse((await home.text()).match(/id="state" type="application\/json">(.+?)<\/script>/)[1]);
+const state=JSON.parse((await home.text()).match(/id="state" hidden>(.+?)<\/div>/)[1]);
 const dataURL=key=>'data:'+assets[key][0]+';base64,'+assets[key][1];
 const images=Object.fromEntries(Object.keys(assets).filter(k=>k.startsWith('/img/')&&assets[k][0].startsWith('image/')).map(k=>[k,dataURL(k)]));
 const decode=key=>Buffer.from(assets[key][1],'base64').toString('utf8');

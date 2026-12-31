@@ -41,7 +41,7 @@ function newItem(kind,data){
 function Media({kind,field,title,value,update,library,taken,busy,setUpload,showError}){
  const gallery=field==='gallery';
  const selection=gallery?value.gallery:[value[field]];
- const options=kind==='brand'?[{image:'/img/gocha.jpg',title:'Gocha’s Tours'},...library]:library;
+ const options=field==='guideImage'?[{image:'/img/guide.webp',title:'AI ილუსტრაცია'},...library]:kind==='brand'?[{image:'/img/gocha.jpg',title:'Gocha’s Tours'},...library]:library;
  const selected=src=>selection.includes(src);
  function choose({image,title}){
   if(gallery){
@@ -106,7 +106,7 @@ function Editor({kind,item,data,onSave,onClose,busy}){
  };
  const toggle=(name,label)=><label className="check"><input type="checkbox" checked={value[name]} onChange={e=>update({[name]:e.target.checked})}/>{label}</label>;
  const dropdown=(name,label,choices)=><label>{label}<select value={value[name]} onChange={e=>update({[name]:e.target.value})}>{Object.entries(choices).map(([k,v])=><option key={k} value={k}>{v}</option>)}</select></label>;
- const library=[...photos,...Array.from(new Set([...data.tours,...data.posts,...data.slides,data.settings].flatMap(x=>[x.image,...(x.gallery||[]),x.logo,x.aboutImage]).filter(x=>x?.startsWith('/media/')))).map(image=>({image}))];
+ const library=[...photos,...Array.from(new Set([...data.tours,...data.posts,...data.slides,data.settings].flatMap(x=>[x.image,...(x.gallery||[]),x.logo,x.aboutImage,x.guideImage]).filter(x=>x?.startsWith('/media/')))).map(image=>({image}))];
  const taken=slide?data.slides.filter(x=>x.id!==item.id).map(x=>x.image):[];
  const media=(field,title)=><Media {...{kind,field,title,library,taken,value,update,showError}} busy={uploading||busy} setUpload={upload}/>;
  async function submit(e){
@@ -152,7 +152,15 @@ function Editor({kind,item,data,onSave,onClose,busy}){
   <details className="moreEdit"><summary>განყოფილებების სათაურები</summary>
    {field('popularHeading','ტურები')}{field('servicesHeading','სერვისები')}{field('blogHeading','ბლოგი')}{field('faqHeading','კითხვები და პასუხები')}
   </details></>}
- {kind==='about'&&<>{field('aboutHeading','სათაური')}{field('about','ტექსტი',{rows:7,maxLength:5000})}{media('aboutImage','ფოტო')}</>}
+ {kind==='about'&&<>{field('aboutHeading','სათაური')}{field('about','ტექსტი',{rows:7,maxLength:5000})}{media('aboutImage','ფოტო')}
+  <h3>გაიცანი გოჩა · მთავარი გვერდი</h3>
+  {field('guideTitle','სათაური')}
+  {field('guideIntro','გოჩას შესახებ',{rows:5,maxLength:900})}
+  {field('guideYears','რამდენი წელია გოჩა იტალიაში ცხოვრობს?',{required:false,type:'number',min:1,max:99,placeholder:'მაგ. 10'})}
+  <p>{value.guideYears?value.guideYears+' წელია იტალიაში ვცხოვრობ':'მაგალითი — „10 წელია იტალიაში ვცხოვრობ“. ცარიელი ველი საიტზე არ გამოჩნდება.'}</p>
+  {media('guideImage','გოჩას ფოტო')}
+  {value.guideImage==='/img/guide.webp'&&<p>დროებითი AI ილუსტრაცია. სხვა ფოტოს არჩევისას წარწერა ავტომატურად გაქრება.</p>}
+ </>}
  {kind==='brand'&&<>{field('brand','ბიზნესის სახელი')}{media('logo','საიტის ლოგო')}</>}
  {collection&&<>
   {slide&&<>{media('image','სლაიდის ფოტო')}<p>უკვე გამოყენებული ფოტოები დაბინდულია. ახალი ფოტოს ატვირთვისას მიუთითე შესაბამისი ადგილი.</p></>}

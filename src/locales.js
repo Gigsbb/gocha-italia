@@ -5,7 +5,7 @@ export const translated=['en','ru','it'];
 export const language=code=>Object.hasOwn(languages,code)?code:'ka';
 export const fields={
  home:['welcome','firstLine','secondLine','slogan','popularHeading','servicesHeading','blogHeading','faqHeading'],
- about:['aboutHeading','about'],contacts:['address'],
+ about:['aboutHeading','about','guideTitle','guideIntro'],contacts:['address'],
  tours:['title','city','region','overview','body','included','excluded'],
  posts:['title','category','body'],services:['title','body'],slides:['title'],faq:['title','body']
 };
