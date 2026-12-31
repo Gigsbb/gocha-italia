@@ -252,7 +252,7 @@ export function portal(model,url,saved=[]){
  }
  function results(q){
   const list=filtered(q);
-  return `<p class="matches" role="status">${lang==='ka'?'ნაპოვნია ':''}${countText(lang,list.length,'result')}${q.date?' · <time>'+e(q.date)+'</time>':''}${q.people?' · '+countText(lang,q.people,'passenger'):''}</p>${list.length?grid(list,q):empty()}`;
+  return `<p class="matches" role="status">${lang==='ka'?'ნაპოვნია ':''}${countText(lang,list.length,'result')}${q.date?' · '+e(q.date):''}${q.people?' · '+countText(lang,q.people,'passenger'):''}</p>${list.length?grid(list,q):empty()}`;
  }
  const catTitle=q=>q.city||q.region||(q.group==='all'?T('ყველა შეთავაზება'):Object.hasOwn(categories,q.group)?categories[q.group]:T('ტურები იტალიაში'));
  function catalog(){
