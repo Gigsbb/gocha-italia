@@ -134,14 +134,17 @@ header{position:sticky;padding-top:env(safe-area-inset-top,0px);top:0;background
 .cardChat{font-size:.88rem;font-weight:500;gap:6px;color:var(--text);align-self:flex-start;margin:0 16px 14px}
 .offer-card .cardChat[href^="https://wa.me/"]{
  display:inline-flex;align-items:center;gap:8px;width:fit-content;padding:7px 16px;border-radius:999px;
- font-weight:600;font-size:13.5px;background:#FCF5E6;border:1px solid rgba(217,164,65,.48);color:#8A5F12;
+ font-weight:600;font-size:13.5px;line-height:1.25;white-space:nowrap;
+ background:#ECFDF3;border:1px solid rgba(22,163,74,.36);color:#0B1526;
  transition:background-color 180ms ease,color 180ms ease,border-color 180ms ease;
 }
-.offer-card .cardChat[href^="https://wa.me/"] .contactIcon{display:inline-flex;color:#D9A441;transition:color 180ms ease}
-:where([data-theme="dark"]) .offer-card .cardChat[href^="https://wa.me/"]{background:rgba(229,184,92,.12);border-color:rgba(229,184,92,.45);color:#E5B85C}
-.offer-card .cardChat[href^="https://wa.me/"]:is(:hover,:focus-visible){background:#E5B85C;border-color:#E5B85C;color:#0B1526}
-[data-theme="dark"] .offer-card .cardChat[href^="https://wa.me/"] .contactIcon,
-.offer-card .cardChat[href^="https://wa.me/"]:is(:hover,:focus-visible) .contactIcon{color:inherit}
+.offer-card .cardChat[href^="https://wa.me/"] .contactIcon{display:inline-flex;color:#16A34A;transition:color 180ms ease}
+:root[data-theme="dark"] .offer-card .cardChat[href^="https://wa.me/"]{background:rgba(37,211,102,.12);border-color:rgba(37,211,102,.42);color:#F1F5FB}
+:root[data-theme="dark"] .offer-card .cardChat[href^="https://wa.me/"] .contactIcon{color:#25D366}
+.offer-card .cardChat[href^="https://wa.me/"]:is(:hover,:focus-visible){background:#16A34A;border-color:#16A34A;color:#FFFFFF}
+:root[data-theme="dark"] .offer-card .cardChat[href^="https://wa.me/"]:is(:hover,:focus-visible){background:#25D366;border-color:#25D366;color:#062112}
+.offer-card .cardChat[href^="https://wa.me/"]:is(:hover,:focus-visible) .contactIcon,
+:root[data-theme="dark"] .offer-card .cardChat[href^="https://wa.me/"]:is(:hover,:focus-visible) .contactIcon{color:inherit}
 .offer-card .read{font-size:.9rem;margin-top:auto;padding:14px 0 4px}
 
 
@@ -287,7 +290,7 @@ dialog .quote{border:0;box-shadow:none;padding:0}
  .btn.outline:hover,.round:hover,.chip:hover,.suggest a:hover{background:var(--soft);color:var(--accent)}
  .top nav a:hover,.top .round:hover,footer a:hover,.contactRow>*:hover,.light .round:hover,.edge:hover{color:var(--gold)}
  .top .round:hover,.edge:hover,.light .round:hover,footer .round:hover{background:#ffffff1a}
- .serviceBar a:hover,.more:hover,.cardChat:hover,.crumbs a:hover,.menuLinks a:hover{color:var(--accent)}
+ .serviceBar a:hover,.more:hover,.crumbs a:hover,.menuLinks a:hover{color:var(--accent)}
  .offer-card:hover,.services>a:hover{box-shadow:0 6px 20px #001e4012;border-color:var(--hover)}
  .offer-card:hover .photo>img,.tile:hover img,.album button:hover img{transform:scale(1.035)}
  .offer-card .like:hover{color:#d64551}
