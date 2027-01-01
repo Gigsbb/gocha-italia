@@ -128,8 +128,7 @@ export function enrich(data){
     const ia=order.indexOf(a.id),ib=order.indexOf(b.id);
     return (ia<0?99:ia)-(ib<0?99:ib);
    });
-  const posts=data.posts.map(x=>({...x,visible:false}));
-  data={...data,settings,tours,services,posts,edition:5};
+  data={...data,settings,tours,services,edition:5};
  }
  return data;
 }

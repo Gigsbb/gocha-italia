@@ -64,7 +64,7 @@ export function portal(model,url,saved=[]){
  const service=services.find(x=>path==='/services/'+x.id);
  const formatPhone=n=>n?.replace(/^(\+39)(\d{3})(\d{3})(\d{4})$/,'$1 $2 $3 $4');
  const number=formatPhone(s.whatsapp);
- const secondary=s.whatsapp2?`<a href="tel:${s.whatsapp2}">${icon('Phone')}${formatPhone(s.whatsapp2)}</a><a href="https://wa.me/${s.whatsapp2.slice(1)}" data-secondary ${ext}>${icon('wa')}WhatsApp · ${formatPhone(s.whatsapp2)}</a>`:'';
+ const secondary=s.whatsapp2?`<a href="tel:${s.whatsapp2}">${icon('Phone')}${formatPhone(s.whatsapp2)}</a><a href="https://wa.me/${s.whatsapp2.slice(1)}" data-secondary ${ext}>${icon('wa')}WhatsApp · ${T('მეორე ნომერი')}</a>`:'';
  const msg=number?'WhatsApp':'Messenger', mark=number?'wa':'ms';
  const cities=uniq(tours.map(x=>x.city));
  const shortlist=saved.map(key=>all.find(x=>saveKey(x)===key)).filter(Boolean);
@@ -75,7 +75,7 @@ export function portal(model,url,saved=[]){
  const phone=(cls='')=>number?`<a class="${cls}" href="tel:${s.whatsapp}">${icon('Phone')}${number}</a>`:'';
  const contact=(cls='',label=msg,subject=context,when='',n='')=>`<a class="${cls}" href="${e(chat(subject,when,n))}" ${ext} aria-label="${msg}"><span class="contactIcon">${icon(mark)}</span>${label}</a>`;
  const request=(label=T('ტურის მოთხოვნა'),cls='btn')=>action('quote',label,'Send',cls,label);
- const navItems=[['/',T('მთავარი')],['/tours',T('ტურები')],transfer&&services.length===2?['/services/car',transfer.title]:['/services',T('სერვისები')],['/about',s.aboutHeading],...(posts.length?[['/blog',T('ბლოგი')]]:[]),['/contact',T('კონტაქტი')]];
+ const navItems=[['/',T('მთავარი')],['/tours',T('ტურები')],transfer&&services.length===2?['/services/car',transfer.title]:['/services',T('სერვისები')],['/about',s.aboutHeading],['/blog',T('ბლოგი')],['/contact',T('კონტაქტი')]];
  const active=p=>path===p||(p!=='/'&&path.startsWith(p+'/'))?' aria-current="page"':'';
  const nav=navItems.map(([p,l])=>`<a href="${p}"${active(p)}>${e(l)}</a>`).join('');
  const menu=()=>`<nav class="menuLinks">${nav}<a href="/saved">${T('რჩეულები')} (${shortlist.length})</a>${adminLink()}</nav>${contact('btn wide')}`;
@@ -148,23 +148,33 @@ export function portal(model,url,saved=[]){
  }
  const serviceURL=x=>x.id==='hotel'&&stays.length&&x.action==='contact'?'/tours?group=stay':x.action==='catalog'?'/tours':'/services/'+x.id;
  function strip(){
-  const first=services.slice(0,4).map(x=>[svcIcon[x.icon],x.id==='tours'&&onlyDay?T('ერთდღიანი ტურები'):x.title,serviceURL(x)]);
-  const list=services.length<=2&&!posts.length?first:[...first,['Landmark',T('ექსკურსიები'),'/tours?group=walk'],['Map',T('ქალაქები'),'/destinations'],...(posts.length?[['BookOpenText',T('ბლოგი'),'/blog']]:[]),['LayoutGrid',T('ყველა სერვისი'),'/services']];
-  if(!list.length)return '';
-  return `<div class="wrap"><div class="serviceBar" data-count="${list.length}" aria-label="${e(s.servicesHeading)}">${list.map(([symbol,title,p])=>`<a href="${p}">${icon(symbol,28)}<span>${title===T('ავიაბილეთები')?`<span class="long">${T('ავიაბილეთები')}</span><span class="short">${T('ფრენები')}</span>`:title===T('სასტუმროები')?`<span class="long">${T('სასტუმროები')}</span><span class="short">${T('სასტუმრო')}</span>`:e(title)}</span></a>`).join('')}</div></div>`;
+  const shortNames={car:T('ტრანსფერი'),tours:T('ტურები'),plane:T('ფრენები'),hotel:T('სასტუმრო')};
+  const list=services.slice(0,4).map(x=>[svcIcon[x.icon],shortNames[x.id]||x.title,serviceURL(x)]);
+  if(services.length>2)list.push(['LayoutGrid',T('სერვისები'),'/services']);
+  const links=[
+   tours.some(x=>x.group==='walk')&&['Landmark',T('რომი'),'/tours?group=walk'],
+   tours.some(x=>x.group==='coast')&&['Waves',T('სანაპირო'),'/tours?group=coast'],
+   ['Map',T('ქალაქები'),'/destinations'],
+   ['BookOpenText',T('ბლოგი'),'/blog'],
+   ['Heart',T('რჩეულები'),'/saved'],
+   ['Phone',T('კონტაქტი'),'/contact'],
+   ['UserRound',s.aboutHeading,'/about']
+  ];
+  for(const link of links)if(link&&list.length<8)list.push(link);
+  return `<div class="wrap"><div class="serviceBar" aria-label="${e(s.servicesHeading)}">${list.map(([symbol,label,p])=>`<a href="${p}"><span class="shortcutIcon">${icon(symbol,28)}</span><span class="shortcutLabel">${e(label)}</span></a>`).join('')}</div></div>`;
  }
  function saveKey(x){return x.group?x.id:'blog:'+x.id}
  const heart=x=>action('save',T('რჩეული'),'Heart','round like','',`data-key="${e(saveKey(x))}" aria-pressed="${saved.includes(saveKey(x))}"`);
  function card(x,params={}){
   const article=!x.group,stay=isStay(x);
-  const meta=article?[]:stay?[['BedDouble',T('ნომერი')],['CalendarDays',T('თარიღი შეთანხმებით')]]:[['Clock3',duration(x)],['CalendarDays',T('თარიღი შეთანხმებით')],['Map',x.region]];
+  const meta=article?[]:[stay?['BedDouble',T('ნომერი')]:['Clock3',duration(x)],['Map',x.region],['CalendarDays',T('თარიღი შეთანხმებით')]];
   const url=pathOf(x)+carry(params);
   return `<article class="offer-card${article?' article':''}">
     <a href="${e(url)}"><div class="photo">${pic(x.image,x.title)}
      ${x.group==='walk'?`<span class="agency">${pic(s.logo)}${e(s.brand)}</span>`:''}
      <span class="loc">${icon(article?'BookOpen':'MapPin',16)}${e(x.city||x.category)}</span></div>
      <div class="cardBody"><h3>${e(x.title)}</h3>
-     ${article?`<span class="read">${T('წაიკითხე')} ${icon('ArrowRight')}</span>`:`<div class="metadata">${meta.map(([i,t])=>`<span${i==='Map'?' class="regionName"':''}>${icon(i,16)}${e(t)}</span>`).join('')}</div>
+     ${article?`<span class="read">${T('წაიკითხე')} ${icon('ArrowRight')}</span>`:`<div class="metadata">${meta.map(([i,t])=>`<span${i==='CalendarDays'?' class="dateNote"':''}>${icon(i,16)}${e(t)}</span>`).join('')}</div>
      <div class="cost"><span>${x.price&&x.unit!=='quote'?unit(x):T('ფასი')}</span><strong>${e(x.price||T('შეთანხმებით'))}</strong></div>`}
      </div></a>${heart(x)}${article?'':contact('cardChat',msg,x.title,params.date,params.people)}
     </article>`;
@@ -176,7 +186,7 @@ export function portal(model,url,saved=[]){
   return search.size?'?'+search:'';
  }
  const more=(url,text=T('ყველას ნახვა'),cls='more')=>`<a class="${cls}" href="${url}">${text}${icon('ArrowRight')}</a>`;
- const head=(title,symbol,url)=>`<div class="sectionHead"><h2>${symbol?icon(symbol):''}${e(title)}</h2>${url?more(url):''}</div>`;
+ const head=(title,symbol,url)=>`<div class="sectionHead"><h2>${symbol?icon(symbol):''}${e(title)}</h2>${url?more(url,url==='/blog'?T('ყველა სტატია'):T('ყველას ნახვა')):''}</div>`;
  const center=(pre,title,sub='')=>`<div class="center"><small>${e(pre)}</small><h2>${e(title)}</h2>${sub?`<p>${e(sub)}</p>`:''}</div>`;
  function collection(k,title,symbol,pre,sub,limit=4){
   const items=k==='blog'?posts:tours.filter(x=>x.group===k);
@@ -205,7 +215,7 @@ export function portal(model,url,saved=[]){
    <div id="stays">${stayGrid('')}</div>${more('/tours?group=stay',T('ყველა ვარიანტი'),'btn outline all')}</div></section>`;
  }
  function trust(){
-  const points=[['Languages',T('ქართულად დაგეხმარებით'),T('ქართულად მოგვწერე. ერთად შევარჩევთ მარშრუტს და შევათანხმებთ, სად დაგხვდეთ.')],['Route',T('შენზე მორგებული ტური'),T('მოგვწერე, რომელ დღეს და რომელი ქალაქის ნახვა გსურს.')],['MessageCircle',T('გოჩასთან დაკავშირება'),T('ფასისა და თავისუფალი თარიღების გასაგებად პირდაპირ გოჩას დაუკავშირდი.')]];
+  const points=[['Languages',T('ქართულად დაგეხმარებით'),T('ქართულად მოგვწერე. ერთად შევარჩევთ მარშრუტს და შევათანხმებთ, სად დაგხვდეთ.')],['Route',T('შენზე მორგებული ტური'),T('მოგვწერე, როდის ჩამოდიხარ და რომელი ქალაქის ნახვა გინდა.')],['MessageCircle',T('გოჩასთან დაკავშირება'),T('ფასისა და თავისუფალი თარიღების გასაგებად პირდაპირ გოჩას დაუკავშირდი.')]];
   return `<section class="wrap block trust"><div class="values">${points.map(([i,t,d])=>`<div>${icon(i)}<h3>${t}</h3><p>${d}</p></div>`).join('')}</div>
    ${questions()}<div class="banner"><div><h2>${T('ვერ იპოვე სასურველი ტური?')}</h2><p>${T('მოგვწერე თარიღები და ერთად შევადგინოთ მარშრუტი.')}</p></div><div class="flex">${request()}${phone()}${contact()}</div></div></section>`;
  }
@@ -233,8 +243,9 @@ export function portal(model,url,saved=[]){
   const car=transfer;
   if(!car)return '';
   return `<section class="wrap block"><div class="transferCard" aria-labelledby="transferHeading">
+   <div class="transferPhoto">${pic('/img/it3.webp')}</div>
    <div class="transferCopy">
-    <h2 id="transferHeading">${e(car.title)}</h2>
+    <h2 id="transferHeading">${icon('CarFront')}${e(car.title)}</h2>
     <p>${e(car.body)}</p>
     ${car.price?`<strong>${e(car.price)}</strong>`:''}
    </div>
@@ -245,10 +256,10 @@ export function portal(model,url,saved=[]){
   </div></section>`;
  }
  function home(){
-  return hero()+strip()+transferSpotlight()+collection('tour',s.popularHeading,'Flame','','',8)+collection('season',groups.season,'Sun')+
-  collection('walk',T('რომი გოჩასთან ერთად'),'',T('ექსკურსიები'),T('ავენტინის ბორცვი, ტრევის შადრევანი თუ ანტიკური რომი? აირჩიე, საიდან დავიწყოთ.'))+
+  return hero()+strip()+collection('tour',s.popularHeading,'Compass')+transferSpotlight()+collection('season',groups.season,'Sun')+
+  collection('walk',T('რომი გოჩასთან ერთად'),'',T('ექსკურსიები'),T('საიდან დავიწყოთ გასეირნება — ავენტინის ბორცვიდან, ტრევის შადრევნიდან თუ კოლიზეუმიდან?'))+
   collection('coast',groups.coast,'Waves')+
-  guide()+collection('blog',s.blogHeading,'',T('მოგზაურობის იდეები'),T('სასეირნო მარშრუტები და რჩევები იტალიიდან'))+
+  guide()+collection('blog',s.blogHeading,'BookOpenText')+
   collection('route',T('რამდენიმე ქალაქი ერთ ტურში'),'',T('მარშრუტები'),T('შეარჩიე ქალაქები და გადაწყვიტე, სად რამდენი დღე გინდა გაატარო.'))+
   (cities.length?`<section class="soft"><div class="wrap block">${center(T('მიმართულებები'),T('სად წავიდეთ?'))}${tiles(12)}${more('/destinations',T('ყველა მიმართულება'),'btn outline all')}</div></section>`+regions():'')+hotels()+trust();
  }
@@ -349,7 +360,11 @@ export function portal(model,url,saved=[]){
     ${post?`<span class="category">${e(x.category)}</span>`:`<div class="facts">${[['Clock3',duration(x)],['CalendarDays',T('თარიღი შეთანხმებით')],['MapPin',x.city]].map(([i,t])=>`<span>${icon(i,16)}${e(t)}</span>`).join('')}</div>`}
     ${x.overview?`<h2>${T('აღწერა')}</h2><p>${e(x.overview)}</p>`:''}${steps(x)}
     ${post?(x.source?`<a class="more" href="${e(x.source)}" ${ext}>${icon('fb')}${T('გოჩას პოსტი Facebook-ზე')}</a>`:''):checks(x)}
-   </article>${booking(x)}</div>
+   </article>${post?`<aside class="booking storyAside">
+    ${icon('MessageCircle')}<h2>${T('გაქვს შეკითხვა?')}</h2>
+    <p>${T('მიწერე გოჩას და ერთად დაგეგმეთ გასეირნება.')}</p>
+    ${contact('btn wide',msg,x.title)}<a href="/blog" class="more">${icon('ArrowLeft')}${T('ყველა სტატია')}</a>
+   </aside>`:booking(x)}</div>
    ${list.length?`<section class="related">${head(post?T('სხვა ჩანაწერები'):T('მსგავსი შეთავაზებები'),'',post?'/blog':'/tours')}${grid(list.slice(0,4))}</section>`:''}`;
  }
  const formField=(name,label,type='text',sample='',required=true)=>`<label>${label}<input name="${name}" type="${type}" placeholder="${e(sample)}" maxlength="100" ${required?'required':''}></label>`;
@@ -384,13 +399,30 @@ export function portal(model,url,saved=[]){
     <textarea readonly rows="6" aria-label="${T('შეტყობინება')}">${e(body)}</textarea><a class="btn wide" href="${e(number?baseChat+'?text='+encodeURIComponent(body):baseChat)}" ${ext}>${icon(mark)}${openApp}</a>
     <div class="flex">${action('edit',T('შეცვლა'),'Pencil','textLink',T('შეცვლა'))}${action('copy',T('კოპირება'),'Copy','textLink',T('კოპირება'))}</div></div>`;
  }
+ function blog(){
+  const [lead,...rest]=posts;
+  const title=heading(T('ბლოგი'))+`<div class="journalHeader"><h1>${e(s.blogHeading)}</h1><p>${T('სასეირნო მარშრუტები და რჩევები იტალიიდან')}</p></div>`;
+  if(!lead)return title+`<p class="empty">${T('პირველი სტატია მალე გამოჩნდება.')}</p>`;
+  const lines=lead.body.trim().split(/\n+/);
+  const intro=lines.find(line=>line.length>60)||lines[0];
+  const sentence=intro.slice(0,175).match(/^.{60,}[.!?](?=\s|$)/u);
+  const excerpt=intro.length<=175?intro:sentence?.[0]||intro.slice(0,175).replace(/\s+\S*$/,'')+'…';
+  return title+`<article class="journalLead">
+   <a href="${e(pathOf(lead))}">
+    <div class="leadPhoto">${pic(lead.image,lead.title,'fetchpriority="high"')}</div>
+    <div class="leadText"><span>${icon('BookOpen',16)}${e(lead.category)}</span>
+    <h2>${e(lead.title)}</h2><p>${e(excerpt)}</p>
+    <span class="btn">${T('სტატიის წაკითხვა')}${icon('ArrowRight')}</span></div>
+   </a>${heart(lead)}</article>`+
+   (rest.length?`<section class="journalGrid">${head(T('სხვა ჩანაწერები'),'BookOpenText')}${grid(rest)}</section>`:'');
+ }
  function inner(){
   if(current)return detail(current);
   if(service)return `${heading(service.title,s.servicesHeading,'/services')}<div class="pair inquiry"><div>${pic(service.icon==='car'?'/img/it3.webp':service.icon==='hotel'?'/img/room2.webp':s.cover,service.title)}${phone()}${contact()}</div>${quote()}</div>`;
   switch(path){
    case '/tours':return catalog();
    case '/destinations':return heading(T('მიმართულებები'))+`<h1>${T('მიმართულებები იტალიაში')}</h1>`+tiles();
-   case '/blog':if(posts.length)return heading(T('ბლოგი'))+'<h1>'+e(s.blogHeading)+'</h1>'+grid(posts);return missing();
+   case '/blog':return blog();
    case '/saved':return heading(T('რჩეულები'))+`<h1>${T('რჩეულები')}</h1>`+(shortlist.length?`<div class="stayCall"><p>${T('გაუგზავნე გოჩას შენი რჩეულების სია და ერთად დაგეგმეთ მოგზაურობა.')}</p>${request(T('სიის გაგზავნა'))}</div>`+grid(shortlist):empty(true));
    case '/services':return heading(s.servicesHeading)+'<h1>'+e(s.servicesHeading)+'</h1><div class="grid services">'+services.map(x=>`<a href="${serviceURL(x)}">${icon(svcIcon[x.icon])}<h3>${e(x.title)}</h3><p>${e(x.body)}</p><strong>${e(x.price)}</strong></a>`).join('')+'</div>'+questions();
    case '/about':return `${heading(s.aboutHeading)}<div class="pair about">${pic(s.aboutImage,s.aboutHeading)}<div><h1>${e(s.aboutHeading)}</h1><p>${e(s.about)}</p>${contact('btn',T('დაგვიკავშირდი'))}</div></div>${questions()}`;
@@ -399,7 +431,7 @@ export function portal(model,url,saved=[]){
   }
  }
  function missing(){return `<h1>${T('გვერდი ვერ მოიძებნა')}</h1><a class="btn" href="/">${T('მთავარზე დაბრუნება')}</a>`;}
- const title=current?.title||service?.title||(path==='/'?s.slogan:'')||navItems.find(([p])=>p===path)?.[1]||({'/saved':T('რჩეულები'),'/destinations':T('მიმართულებები')})[path]||T('იტალია');
+ const title=current?.title||service?.title||(path==='/blog'?s.blogHeading:'')||(path==='/'?s.slogan:'')||navItems.find(([p])=>p===path)?.[1]||({'/saved':T('რჩეულები'),'/destinations':T('მიმართულებები')})[path]||T('იტალია');
  function render(){return header()+`<main class="${path==='/'?'home':'wrap inner'}">${path==='/'?home():inner()}</main>`+footer()}
  const links=renderFragment=>(...args)=>languageLinks(renderFragment(...args),lang);
  return {title,lang,data,path,service,current,shortlist,chat,catTitle,gallery,lightbox,message,quote,area,

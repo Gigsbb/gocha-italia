@@ -13,7 +13,7 @@ const get=(path,headers={})=>worker.fetch(new Request(origin+path,{headers}),env
 const request=(path,body,auth=owner,type='application/json')=>worker.fetch(new Request(origin+path,{method:'POST',body,headers:{origin,'content-type':type,'x-site-editor':'1',...auth}}),env)
 const save=(data,auth=owner)=>request('/api/content',JSON.stringify(data),auth)
 const read=async()=>JSON.parse((await (await get('/admin',owner)).text()).match(/id="state" hidden>(.+?)<\/div>/)[1])
-test('Roma & Transfer launches with day trips and transfers only, preserving the rest for the owner',async()=>{
+test('Roma & Transfer shows the travel journal alongside day trips and transfers',async()=>{
  const doc=await read()
  assert.equal(doc.revision,0)
  assert.equal(doc.data.settings.brand,'Roma & Transfer')
@@ -24,20 +24,47 @@ test('Roma & Transfer launches with day trips and transfers only, preserving the
   assert.equal(data.tours.length,14)
   assert.ok(data.tours.every(x=>x.days===1&&x.group!=='stay'))
   assert.deepEqual(data.services.map(x=>x.id),['car','tours'])
-  assert.equal(data.posts.length,0)
+  assert.equal(data.posts.length,5)
+  assert.match(home,/href="\/blog[?"]/)
+  assert.equal((home.match(/class="offer-card article"/g)||[]).length,4)
+  const blog=await get('/blog?lang='+lang)
+  assert.equal(blog.status,200)
+  const archive=await blog.text()
+  assert.match(archive,/class="journalLead"/)
+  for(const post of data.posts)assert.ok(archive.includes('href="/blog/'+post.id))
+  const story=await (await get('/blog/'+data.posts[0].id+'?lang='+lang)).text()
+  assert.match(story,/class="booking storyAside"/)
+  assert.doesNotMatch(story,/id="booking"/)
+  assert.equal((home.match(/class="shortcutIcon"/g)||[]).length,8)
   assert.match(home,/class="transferCard"/)
   assert.match(home,/Roma &amp; Transfer/)
-  assert.doesNotMatch(home,/href="\/(blog|services\/(hotel|plane)|tours\?group=stay)|Gocha’s Tours/)
+  assert.doesNotMatch(home,/href="\/(services\/(hotel|plane)|tours\?group=stay)|Gocha’s Tours/)
   assert.match(home,/href="\/services\/car/)
   assert.doesNotMatch(await (await get('/tours?group=stay&lang='+lang)).text(),/class="stayCall"/)
  }
- for(const path of ['/blog','/blog/angelo','/tours/stay-rome','/tours/tuscany','/services/plane','/services/hotel']){
+ for(const path of ['/tours/stay-rome','/tours/tuscany','/services/plane','/services/hotel']){
   assert.equal((await get(path)).status,404,path)
  }
  // Simulate the owner reopening the full catalogue for the remaining regression tests.
  for(const key of ['services','posts','tours'])for(const row of doc.data[key])row.visible=true
  assert.equal((await save(doc)).status,200)
  assert.equal((await get('/tours/stay-rome')).status,200)
+})
+test('The journal stays reachable when all posts are hidden and republishing restores the story',async()=>{
+ const {data}=await read()
+ for(const post of data.posts)post.visible=false
+ const mock={DB:{prepare:()=>({first:()=>({revision:2,body:JSON.stringify(data)})})}}
+ const visit=path=>worker.fetch(new Request(origin+path),mock)
+ const archive=await visit('/blog')
+ assert.equal(archive.status,200)
+ const html=await archive.text()
+ assert.match(html,/პირველი სტატია მალე გამოჩნდება/)
+ assert.doesNotMatch(html,/class="journalLead"/)
+ const url='/blog/'+data.posts[0].id
+ assert.equal((await visit(url)).status,404)
+ data.posts[0].visible=true
+ assert.equal((await visit(url)).status,200)
+ assert.ok((await (await visit('/blog')).text()).includes('href="'+url+'"'))
 })
 test('All public routes and internal links render in Georgian',async()=>{
  let {data}=await read()

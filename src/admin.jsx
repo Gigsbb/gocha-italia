@@ -238,10 +238,11 @@ const summaries={
 export default function Admin({model}){
  const [data,set]=useState(model.data),[rev,setRev]=useState(model.revision),[kind,tab]=useState('tours'),[item,edit]=useState(null),[busy,lock]=useState(false),[msg,notify]=useState(''),[error,warn]=useState('');
  const [group,pickGroup]=useState(''),[query,search]=useState(''),[undo,back]=useState(null);
+ const [visibility,setVisibility]=useState('all');
  const collection=sections.includes(kind),items=collection?data[kind]:[],tour=kind==='tours',setting=data.settings;
- const list=items.filter(x=>!tour||!group||group===x.group).filter(x=>[x.title,x.city,x.region,x.category].join(' ').toLowerCase().includes(query.trim().toLowerCase()));
+ const list=items.filter(x=>visibility==='all'||x.visible===(visibility==='visible')).filter(x=>!tour||!group||group===x.group).filter(x=>[x.title,x.city,x.region,x.category].join(' ').toLowerCase().includes(query.trim().toLowerCase()));
  const [label,Icon,createLabel,help]=pages[kind];
- function choose(k){pickGroup('');tab(k);warn('');notify('');search('')}
+ function choose(k){setVisibility('all');pickGroup('');tab(k);warn('');notify('');search('')}
  async function commit(next,restoring=false){
   if(busy)return;
   const issue=listIssue(next);
@@ -258,7 +259,7 @@ export default function Admin({model}){
   const existing=items.some(i=>i.id===value.id);
   const next=existing?items.map(i=>i.id===value.id?value:i):kind==='slides'?[...items,value]:[value,...items];
   await commit({...data,[kind]:next});
-  if(!existing)search('');if(tour&&group&&group!==value.group)pickGroup('');
+  if(!existing){search('');setVisibility('all')}if(tour&&group&&group!==value.group)pickGroup('');
  }
  function change(items){commit({...data,[kind]:items}).catch(e=>warn(e.message))}
  function remove(x){if(confirm('წაიშალოს „'+x.title+'“?'))change(items.filter(y=>y.id!==x.id))}
@@ -279,7 +280,9 @@ export default function Admin({model}){
  </div>:<>
  <p className="help">{help}</p>
  {tour&&<select aria-label="ტურის კატეგორია" value={group} onChange={e=>pickGroup(e.target.value)}><option value="">ყველა კატეგორია</option>{Object.entries(groups).map(([k,g])=><option key={k} value={k}>{g}</option>)}</select>}
- <div className="filterBar"><label><Search size={18}/><input placeholder="ძებნა" type="search" value={query} onChange={e=>search(e.target.value)} aria-label="ჩანაწერების ძებნა"/></label><span>{items.filter(x=>x.visible).length} ხილული · {items.filter(x=>!x.visible).length} დამალული</span></div>
+ <div className="filterBar"><label><Search size={18}/><input placeholder="ძებნა" type="search" value={query} onChange={e=>search(e.target.value)} aria-label="ჩანაწერების ძებნა"/></label><div className="visibility" role="group" aria-label="ხილვადობა">
+ {Object.entries({all:'ყველა',visible:'ხილული',hidden:'დამალული'}).map(([key,name])=><button type="button" key={key} aria-pressed={key===visibility} onClick={()=>setVisibility(key)}>{name} <b>{key==='all'?items.length:items.filter(x=>x.visible===(key==='visible')).length}</b></button>)}
+ </div></div>
  {list.map(x=>{
   const index=items.indexOf(x);
   return <article key={x.id} className={!x.visible?'draft':''}>
@@ -287,15 +290,15 @@ export default function Admin({model}){
    <div className="description"><h3>{x.title}</h3><span>{tour?groups[x.group]+' · '+x.days+(x.group==='stay'?' ღამე · ':' დღე · ')+(x.price||'ფასი შეთანხმებით'):kind==='slides'?(data.slides.find(y=>y.visible)?.id===x.id?'მთავარი ფოტო':'სლაიდი '+(index+1)):x.category||x.price||x.body}</span>{!x.visible&&<span className="hidden"><EyeOff size={18}/>დამალულია</span>}</div>
    <div className="tools">
     <button className="editItem" disabled={busy} onClick={()=>edit(x)}><Pencil size={18}/>შეცვლა</button>
-    <button aria-label={x.visible?'დამალვა':'გამოჩენა'} title={x.visible?'დამალვა':'გამოჩენა'} disabled={busy} onClick={()=>save({...x,visible:!x.visible}).catch(e=>warn(e.message))}>{x.visible?<Eye size={18}/>:<EyeOff size={18}/>}</button>
-    <button aria-label="ზემოთ გადატანა" title="ზემოთ გადატანა" disabled={busy||!index||!!query} onClick={()=>change(reorder(items,x.id,-1))}><ChevronUp size={18}/></button>
-    <button aria-label="ქვემოთ გადატანა" title="ქვემოთ გადატანა" disabled={busy||index===items.length-1||!!query} onClick={()=>change(reorder(items,x.id,1))}><ChevronDown size={18}/></button>
+    <button className={x.visible?'':'showItem'} aria-label={x.visible?'დამალვა':'გამოჩენა'} title={x.visible?'დამალვა':'გამოჩენა'} disabled={busy} onClick={()=>save({...x,visible:!x.visible}).catch(e=>warn(e.message))}>{x.visible?<EyeOff size={18}/>:<><Eye size={18}/>გამოჩენა</>}</button>
+    <button aria-label="ზემოთ გადატანა" title="ზემოთ გადატანა" disabled={busy||!index||!!query||visibility!=='all'||!!group} onClick={()=>change(reorder(items,x.id,-1))}><ChevronUp size={18}/></button>
+    <button aria-label="ქვემოთ გადატანა" title="ქვემოთ გადატანა" disabled={busy||index===items.length-1||!!query||visibility!=='all'||!!group} onClick={()=>change(reorder(items,x.id,1))}><ChevronDown size={18}/></button>
     {kind!=='slides'&&<button aria-label="ასლის შექმნა" title="ასლის შექმნა" disabled={busy} onClick={()=>duplicate(x)}><Copy size={18}/></button>}
     <button className="danger" aria-label="წაშლა" title="წაშლა" disabled={busy} onClick={()=>remove(x)}><Trash2 size={18}/></button>
    </div>
   </article>
  })}
- {!list.length&&<p className="help">{query?'ჩანაწერი ვერ მოიძებნა.':'ჯერ ჩანაწერები არ არის.'}</p>}
+ {!list.length&&<p className="help">{query||visibility!=='all'?'ჩანაწერი ვერ მოიძებნა.':'ჯერ ჩანაწერები არ არის.'}</p>}
  </>}</section></main>
  {item&&<Editor item={item} data={data} kind={kind} busy={busy} onSave={save} onClose={()=>edit(null)}/>}</div>
 }

@@ -109,7 +109,7 @@ async function handle(req,env){
  const {data,revision}=await getData(env);
  if(admin)return page({data,revision,admin:true},path,url);
  const pub=published(data);
- const found=(path==='/blog'&&pub.posts.length>0)||['/','/tours','/saved','/services','/contact','/about','/destinations'].includes(path)||pub.services.some(x=>path==='/services/'+x.id)||pub.tours.some(t=>path==='/tours/'+t.id)||pub.posts.some(p=>path==='/blog/'+p.id);
+ const found=['/','/blog','/tours','/saved','/services','/contact','/about','/destinations'].includes(path)||pub.services.some(x=>path==='/services/'+x.id)||pub.tours.some(t=>path==='/tours/'+t.id)||pub.posts.some(p=>path==='/blog/'+p.id);
  const preference=req.headers.get('cookie')?.match(/(?:^|;\s*)gocha_lang=(en|ka|it|ru)(?:;|$)/)?.[1];
  const lang=language(url.searchParams.get('lang')||preference);
  return page({data:pub,lang,adminPath:owner?'/admin':undefined,found},path,url,found?200:404);

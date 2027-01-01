@@ -168,3 +168,13 @@ select{padding-right:38px;min-height:48px}
 .previewBox{flex:1;min-height:0;overflow:hidden;background:#dae2ed;display:flex;justify-content:center}
 .previewBox iframe{border:none;flex:none;max-width:none;transform-origin:top center;background:white}
 .editorFoot>button{margin-bottom:8px}
+.visibility{display:flex;flex-wrap:wrap;gap:5px}
+.visibility button,.admin .tools .showItem{display:inline-flex;align-items:center;justify-content:center;width:auto;padding:8px 11px;border-radius:10px;background:#edf2f7;color:#1a354f;font-weight:600;font-size:.85rem;gap:5px}
+.visibility button[aria-pressed=true]{color:white;background:#0b263f}
+.visibility b{font-variant-numeric:tabular-nums}
+.admin .tools .showItem{background:#e2f5ec;color:#116544}
+@media(max-width:700px){
+ .visibility{width:100%}
+ .visibility button{flex:1;padding-inline:4px;font-size:.8rem}
+ .admin .tools .showItem{padding-inline:7px;font-size:.8rem}
+}

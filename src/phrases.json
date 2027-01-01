@@ -988,5 +988,50 @@
   "Choose a region to explore day trips.",
   "Выберите регион, чтобы посмотреть однодневные туры.",
   "Scegli una regione e scopri le escursioni di un giorno."
+ ],
+ "რომი": [
+  "Rome",
+  "Рим",
+  "Roma"
+ ],
+ "სანაპირო": [
+  "Coast",
+  "Побережье",
+  "Costa"
+ ],
+ "გაქვს შეკითხვა?": [
+  "Have a question?",
+  "Есть вопрос?",
+  "Hai una domanda?"
+ ],
+ "მიწერე გოჩას და ერთად დაგეგმეთ გასეირნება.": [
+  "Message Gocha to plan your walk together.",
+  "Напишите Гоче и вместе спланируйте прогулку.",
+  "Scrivi a Gocha per pianificare insieme la passeggiata."
+ ],
+ "პირველი სტატია მალე გამოჩნდება.": [
+  "Our first article is coming soon.",
+  "Скоро здесь появится первая статья.",
+  "Il primo articolo sarà disponibile a breve."
+ ],
+ "სტატიის წაკითხვა": [
+  "Read the article",
+  "Читать статью",
+  "Leggi l’articolo"
+ ],
+ "მეორე ნომერი": [
+  "Second number",
+  "Второй номер",
+  "Secondo numero"
+ ],
+ "მოგვწერე, როდის ჩამოდიხარ და რომელი ქალაქის ნახვა გინდა.": [
+  "Tell us when you arrive and which city you’d like to explore.",
+  "Напишите, когда вы приезжаете и какой город хотите посмотреть.",
+  "Dicci quando arrivi e quale città vuoi visitare."
+ ],
+ "საიდან დავიწყოთ გასეირნება — ავენტინის ბორცვიდან, ტრევის შადრევნიდან თუ კოლიზეუმიდან?": [
+  "Where shall we start our walk — the Aventine Hill, the Trevi Fountain or the Colosseum?",
+  "С чего начнём прогулку — с Авентинского холма, фонтана Треви или Колизея?",
+  "Da dove iniziamo la passeggiata? Dall’Aventino, dalla Fontana di Trevi o dal Colosseo?"
  ]
 }
