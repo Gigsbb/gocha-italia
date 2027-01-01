@@ -17,9 +17,8 @@ const icons={name:'icons',setup(b){
 const assets={};
 const types={'.jpg':'image/jpeg','.webp':'image/webp','.woff2':'font/woff2','.txt':'text/plain'};
 for(const file of await readdir('public',{recursive:true})){
- const rel=file.split(path.sep).join('/');
- const type=types[path.extname(rel)];
- if(type&&!rel.startsWith('icons/'))assets['/'+rel]=[type,(await readFile('public/'+rel)).toString('base64')];
+ const type=types[path.extname(file)];
+ if(type&&!file.startsWith('icons/'))assets['/'+file]=[type,(await readFile('public/'+file)).toString('base64')];
 }
 const result=await build({loader:{'.woff2':'file'},assetNames:'fonts/[name]',publicPath:'/',entryPoints:['src/app.js','src/app.css','src/editor.jsx'],bundle:true,format:'iife',plugins:[icons],outdir:'dist',write:false,jsx:'automatic',charset:'utf8',minify:true,target:'es2021',external:['/img/*','/fonts/*'],define:{'process.env.NODE_ENV':'"production"'}});
 for (const f of result.outputFiles){
@@ -56,7 +55,7 @@ const licenses=['/fonts/greatvibes-LICENSE.txt','/fonts/noto-LICENSE.txt','/luci
 const safe=value=>JSON.stringify(value).replaceAll('<','\\u003c');
 await writeFile('dist/index.html',`<!doctype html>
 <html lang="ka"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ტრანსფერები და ერთდღიანი ტურები იტალიაში | Roma &amp; Transfer</title><style>${css}</style></head>
+<title>იტალიის ტურები ქართულად | Gocha’s Tours</title><style>${css}</style></head>
 <body><div id="root"></div>
 <script type="application/json" id="assets">${safe(images)}</script>
 <script type="application/json" id="state">${safe({...state,offline:true})}</script>

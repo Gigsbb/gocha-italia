@@ -32,18 +32,18 @@ function attach(section,row){
 }
 export function withLanguages(data){
  if(data.languageEdition===1){
-  if(data.guideEdition===1&&data.brandEdition===1)return data;
+  if(data.guideEdition===1)return data;
   const settings={...data.settings,translations:{...data.settings.translations}};
   for(const [i,lang] of translated.entries()){
    const values={...settings.translations[lang]};
-   for(const key of ['guideTitle','guideIntro','slogan','popularHeading','about']){
-    if(settings[key]===seed.settings[key]&&translations['settings.'+key])values[key]=translations['settings.'+key][i];
+   for(const key of ['guideTitle','guideIntro']){
+    if(settings[key]===seed.settings[key])values[key]??=translations['settings.'+key][i];
    }
    settings.translations[lang]=values;
   }
-  return {...data,settings,guideEdition:1,brandEdition:1};
+  return {...data,settings,guideEdition:1};
  }
- const copy={...data,languageEdition:1,guideEdition:1,brandEdition:1,settings:attach('settings',data.settings)};
+ const copy={...data,languageEdition:1,guideEdition:1,settings:attach('settings',data.settings)};
  for(const key of sections)copy[key]=data[key].map(x=>attach(key,x));
  return copy;
 }

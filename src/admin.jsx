@@ -44,7 +44,7 @@ function newItem(kind,data){
 function Media({kind,field,title,value,update,library,taken,busy,setUpload,showError}){
  const gallery=field==='gallery';
  const selection=gallery?value.gallery:[value[field]];
- const options=field==='guideImage'?[{image:'/img/guide.webp',title:'AI ილუსტრაცია'},...library]:kind==='brand'?[{image:'/img/roma-transfer.jpg',title:'Roma & Transfer'},{image:'/img/gocha.jpg',title:'Gocha’s Tours'},...library]:library;
+ const options=field==='guideImage'?[{image:'/img/guide.webp',title:'AI ილუსტრაცია'},...library]:kind==='brand'?[{image:'/img/gocha.jpg',title:'Gocha’s Tours'},...library]:library;
  const selected=src=>selection.includes(src);
  function choose({image,title}){
   if(gallery){

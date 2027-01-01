@@ -1,13 +1,13 @@
 {
  "settings.about": [
-  "We’re based in Rome and help you arrange transfers and one-day tours across Italy in Georgian. We can meet you at the airport and plan excursions tailored to you.\n\nTell us when you’re arriving and what you’d like to see. We’ll agree on the meeting point, route and price in advance.",
-  "Мы находимся в Риме и помогаем организовать трансферы и однодневные туры по Италии. Встретим в аэропорту и вместе спланируем экскурсии под ваш ритм.\n\nНапишите, когда вы прилетаете и что хотите увидеть. Мы заранее согласуем место встречи, маршрут и стоимость.",
-  "Siamo a Roma e ti aiutiamo a organizzare transfer e tour di un giorno in Italia. Ti accogliamo in aeroporto e pianifichiamo insieme le escursioni su misura.\n\nDicci quando arrivi e cosa vuoi vedere: concorderemo in anticipo punto d’incontro, itinerario e prezzo."
+  "We’re based in Rome and help you plan your trip around Italy in Georgian. We can meet you at the airport, find a hotel and plan excursions with you.\n\nTell us how long you’ll be here and what you’d like to see. We’ll agree on your route, meeting point and costs in advance.",
+  "Мы живём в Риме и помогаем спланировать путешествие по Италии на грузинском языке. Можем встретить вас в аэропорту, подобрать отель и вместе составить программу экскурсий.\n\nНапишите, на сколько дней вы приезжаете и что хотите увидеть. Маршрут, место встречи и расходы согласуем заранее.",
+  "Siamo a Roma e ti aiutiamo a organizzare il viaggio in Italia in lingua georgiana. Possiamo accoglierti in aeroporto, trovare un hotel e pianificare insieme le escursioni.\n\nDicci quanti giorni hai a disposizione e cosa vorresti vedere. Concordiamo in anticipo l’itinerario, il punto d’incontro e i costi."
  ],
  "services.tours.body": [
-  "Pick a city and tell us what you’d like to see. We’ll plan your one-day itinerary together.",
-  "Выберите город и напишите, что хотите увидеть. Мы вместе составим однодневный маршрут.",
-  "Scegli una città e dicci cosa vuoi vedere. Pianificheremo insieme il tuo itinerario di un giorno."
+  "Choose a city and tell us what you’d like to see. We’ll plan the route together.",
+  "Выберите город и расскажите, что хотите увидеть. Вместе составим маршрут.",
+  "Scegli una città e raccontaci cosa vorresti vedere. Decideremo insieme l’itinerario."
  ],
  "services.plane.body": [
   "Tell us where you’re flying from, where you’re going and when. We’ll help you find a flight.",
@@ -490,9 +490,9 @@
   "l’Italia"
  ],
  "settings.popularHeading": [
-  "One-day tours",
-  "Однодневные туры",
-  "Tour di un giorno"
+  "Popular tours",
+  "Популярные туры",
+  "Tour popolari"
  ],
  "settings.blogHeading": [
   "Travel blog",
@@ -520,9 +520,9 @@
   "Roma, Italia"
  ],
  "settings.slogan": [
-  "Transfers and one-day tours in Italy",
-  "Трансферы и однодневные туры по Италии",
-  "Transfer e tour di un giorno in Italia"
+  "Plan your trip with Gocha",
+  "Спланируйте поездку вместе с Гочей",
+  "Organizza il tuo viaggio con Gocha"
  ],
  "settings.location": [
   "Positano, Italy",

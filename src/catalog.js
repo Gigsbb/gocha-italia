@@ -11,9 +11,9 @@ export const sections=['tours','posts','slides','services','faq'];
 export const serviceIcons={tours:'კომპასი',plane:'თვითმფრინავი',car:'ავტომობილი',hotel:'განთავსება',ticket:'ბილეთი',food:'რესტორანი',wine:'ღვინო',guide:'გიდი',photo:'ფოტო',map:'რუკა'};
 export const labels={
  welcome:'Benvenuti in Italia',firstLine:'აღმოაჩინე',secondLine:'იტალია',
- popularHeading:'ერთდღიანი ტურები',blogHeading:'სამოგზაურო ბლოგი',
+ popularHeading:'პოპულარული ტურები',blogHeading:'სამოგზაურო ბლოგი',
  aboutHeading:'ჩვენ შესახებ',servicesHeading:'ჩვენი სერვისები',faqHeading:'ხშირად დასმული კითხვები',
- address:'რომი, იტალია',brand:'Roma & Transfer',logo:'/img/roma-transfer.jpg',aboutImage:'/img/roma.webp',
+ address:'რომი, იტალია',brand:'Gocha’s Tours',logo:'/img/gocha.jpg',aboutImage:'/img/roma.webp',
  interval:7,auto:true,motion:true
 };
 const faqs=[
