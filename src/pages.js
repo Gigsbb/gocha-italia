@@ -24,7 +24,7 @@ export default {
    req.headers.set('oai-authenticated-user-id','owner');
    req.headers.set('oai-authenticated-user-email','admin@localhost');
   }else if(/^\/admin\/*$/.test(path)){
-   return new Response('Unauthorized',{status:401,headers:{'WWW-Authenticate':'Basic realm="Gocha Tours"','Cache-Control':'no-store'}});
+   return new Response('Unauthorized',{status:401,headers:{'WWW-Authenticate':'Basic realm="Roma & Transfer"','Cache-Control':'no-store'}});
   }
   const BUCKET={
    put:(key,data,options)=>env.MEDIA.put(key,data,{metadata:options.httpMetadata}),

@@ -50,7 +50,7 @@ async function save(req,env){
  try{
   d=JSON.parse(raw);
   if(!Number.isSafeInteger(d.revision)||d.revision<0)throw Error();
-  if(d.data.languageEdition!==1||!d.data.slides||d.data.edition!==4)return json({error:'განაახლე გვერდი და თავიდან სცადე.'},409);
+  if(d.data.languageEdition!==1||!d.data.slides||d.data.edition!==5)return json({error:'განაახლე გვერდი და თავიდან სცადე.'},409);
   const issue=listIssue(d.data);
   if(issue)return json({error:issue},400);
   if(!valid(d.data))throw Error();
@@ -104,12 +104,12 @@ async function handle(req,env){
  }
  if(admin&&!owner){
   const signed=!!req.headers.get('oai-authenticated-user-id');
-  return response(`<!doctype html><html lang="ka"><meta charset="utf-8"><title>Gocha’s Tours</title><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><link rel="stylesheet" href="/app.css"><main class="denied"><img width="110" style="border-radius:50%" src="/img/gocha.jpg"><h1>მართვის პანელი</h1><p>წვდომა აქვს მხოლოდ საიტის მფლობელს.</p>${signed?'<a href="/signout-with-chatgpt?return_to=%2Fadmin" target="_top">სხვა ანგარიშით შესვლა</a>':'<a href="/signin-with-chatgpt?return_to=%2Fadmin" target="_top">ChatGPT-ით შესვლა</a>'}<a href="/">მთავარი გვერდი</a></main></html>`,signed?403:200,'text/html; charset=utf-8');
+  return response(`<!doctype html><html lang="ka"><meta charset="utf-8"><title>Roma &amp; Transfer</title><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><link rel="stylesheet" href="/app.css"><main class="denied"><img width="110" style="border-radius:50%" src="/img/roma-transfer.jpg"><h1>მართვის პანელი</h1><p>წვდომა აქვს მხოლოდ საიტის მფლობელს.</p>${signed?'<a href="/signout-with-chatgpt?return_to=%2Fadmin" target="_top">სხვა ანგარიშით შესვლა</a>':'<a href="/signin-with-chatgpt?return_to=%2Fadmin" target="_top">ChatGPT-ით შესვლა</a>'}<a href="/">მთავარი გვერდი</a></main></html>`,signed?403:200,'text/html; charset=utf-8');
  }
  const {data,revision}=await getData(env);
  if(admin)return page({data,revision,admin:true},path,url);
  const pub=published(data);
- const found=['/','/tours','/blog','/saved','/services','/contact','/about','/destinations'].includes(path)||pub.services.some(x=>path==='/services/'+x.id)||pub.tours.some(t=>path==='/tours/'+t.id)||pub.posts.some(p=>path==='/blog/'+p.id);
+ const found=(path==='/blog'&&pub.posts.length>0)||['/','/tours','/saved','/services','/contact','/about','/destinations'].includes(path)||pub.services.some(x=>path==='/services/'+x.id)||pub.tours.some(t=>path==='/tours/'+t.id)||pub.posts.some(p=>path==='/blog/'+p.id);
  const preference=req.headers.get('cookie')?.match(/(?:^|;\s*)gocha_lang=(en|ka|it|ru)(?:;|$)/)?.[1];
  const lang=language(url.searchParams.get('lang')||preference);
  return page({data:pub,lang,adminPath:owner?'/admin':undefined,found},path,url,found?200:404);

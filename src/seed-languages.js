@@ -30,20 +30,37 @@ function attach(section,row){
  }
  return {...row,translations:result};
 }
+const oldText={
+ "slogan": [
+  "Plan your trip with Gocha",
+  "Спланируйте поездку вместе с Гочей",
+  "Organizza il tuo viaggio con Gocha"
+ ],
+ "popularHeading": [
+  "Popular tours",
+  "Популярные туры",
+  "Tour popolari"
+ ],
+ "about": [
+  "We’re based in Rome and help you plan your trip around Italy in Georgian. We can meet you at the airport, find a hotel and plan excursions with you.\n\nTell us how long you’ll be here and what you’d like to see. We’ll agree on your route, meeting point and costs in advance.",
+  "Мы живём в Риме и помогаем спланировать путешествие по Италии на грузинском языке. Можем встретить вас в аэропорту, подобрать отель и вместе составить программу экскурсий.\n\nНапишите, на сколько дней вы приезжаете и что хотите увидеть. Маршрут, место встречи и расходы согласуем заранее.",
+  "Siamo a Roma e ti aiutiamo a organizzare il viaggio in Italia in lingua georgiana. Possiamo accoglierti in aeroporto, trovare un hotel e pianificare insieme le escursioni.\n\nDicci quanti giorni hai a disposizione e cosa vorresti vedere. Concordiamo in anticipo l’itinerario, il punto d’incontro e i costi."
+ ]
+};
 export function withLanguages(data){
  if(data.languageEdition===1){
-  if(data.guideEdition===1)return data;
+  if(data.guideEdition===1&&data.brandEdition===1)return data;
   const settings={...data.settings,translations:{...data.settings.translations}};
   for(const [i,lang] of translated.entries()){
    const values={...settings.translations[lang]};
-   for(const key of ['guideTitle','guideIntro']){
-    if(settings[key]===seed.settings[key])values[key]??=translations['settings.'+key][i];
+   for(const key of ['guideTitle','guideIntro','slogan','popularHeading','about']){
+    if(settings[key]===seed.settings[key]&&translations['settings.'+key]&&(!values[key]||oldText[key]?.[i]===values[key]))values[key]=translations['settings.'+key][i];
    }
    settings.translations[lang]=values;
   }
-  return {...data,settings,guideEdition:1};
+  return {...data,settings,guideEdition:1,brandEdition:1};
  }
- const copy={...data,languageEdition:1,guideEdition:1,settings:attach('settings',data.settings)};
+ const copy={...data,languageEdition:1,guideEdition:1,brandEdition:1,settings:attach('settings',data.settings)};
  for(const key of sections)copy[key]=data[key].map(x=>attach(key,x));
  return copy;
 }

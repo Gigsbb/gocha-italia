@@ -13,6 +13,32 @@ const get=(path,headers={})=>worker.fetch(new Request(origin+path,{headers}),env
 const request=(path,body,auth=owner,type='application/json')=>worker.fetch(new Request(origin+path,{method:'POST',body,headers:{origin,'content-type':type,'x-site-editor':'1',...auth}}),env)
 const save=(data,auth=owner)=>request('/api/content',JSON.stringify(data),auth)
 const read=async()=>JSON.parse((await (await get('/admin',owner)).text()).match(/id="state" hidden>(.+?)<\/div>/)[1])
+test('Roma & Transfer launches with day trips and transfers only, preserving the rest for the owner',async()=>{
+ const doc=await read()
+ assert.equal(doc.revision,0)
+ assert.equal(doc.data.settings.brand,'Roma & Transfer')
+ assert.equal(doc.data.settings.logo,'/img/roma-transfer.jpg')
+ for(const lang of ['ka','en','ru','it']){
+  const home=await (await get('/?lang='+lang)).text()
+  const {data}=JSON.parse(home.match(/id="state" hidden>(.+?)<\/div>/)[1])
+  assert.equal(data.tours.length,14)
+  assert.ok(data.tours.every(x=>x.days===1&&x.group!=='stay'))
+  assert.deepEqual(data.services.map(x=>x.id),['car','tours'])
+  assert.equal(data.posts.length,0)
+  assert.match(home,/class="transferCard"/)
+  assert.match(home,/Roma &amp; Transfer/)
+  assert.doesNotMatch(home,/href="\/(blog|services\/(hotel|plane)|tours\?group=stay)|Gocha’s Tours/)
+  assert.match(home,/href="\/services\/car/)
+  assert.doesNotMatch(await (await get('/tours?group=stay&lang='+lang)).text(),/class="stayCall"/)
+ }
+ for(const path of ['/blog','/blog/angelo','/tours/stay-rome','/tours/tuscany','/services/plane','/services/hotel']){
+  assert.equal((await get(path)).status,404,path)
+ }
+ // Simulate the owner reopening the full catalogue for the remaining regression tests.
+ for(const key of ['services','posts','tours'])for(const row of doc.data[key])row.visible=true
+ assert.equal((await save(doc)).status,200)
+ assert.equal((await get('/tours/stay-rome')).status,200)
+})
 test('All public routes and internal links render in Georgian',async()=>{
  let {data}=await read()
  assert.equal(data.tours.length,32)
@@ -144,7 +170,7 @@ test('Earlier copy upgrades retain custom text and prices and support the guide 
 })
 test('Changes to price, posts, contacts and visibility persist, conflicts rejected',async()=>{
  const doc=await read()
- assert.equal(doc.revision,0)
+ assert.equal(doc.revision,1)
  doc.data.tours[0].price='125 €'
  doc.data.posts[0].visible=false
  doc.data.posts[0].title='PRIVATE TITLE'
@@ -156,7 +182,7 @@ test('Changes to price, posts, contacts and visibility persist, conflicts reject
  assert.doesNotMatch(await (await get('/blog')).text(),/PRIVATE TITLE/)
  assert.match(await (await get('/blog/new-post')).text(),/ახალი ჩანაწერი/)
  const updated=await read()
- assert.equal(updated.revision,1)
+ assert.equal(updated.revision,2)
  updated.data.posts.pop()
  updated.data.settings.whatsapp=''
  assert.equal((await save(updated)).status,200)

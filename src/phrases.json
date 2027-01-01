@@ -958,5 +958,35 @@
   "DD.MM.YYYY",
   "ДД.ММ.ГГГГ",
   "GG.MM.AAAA"
+ ],
+ "ტრანსფერი": [
+  "Transfer",
+  "Трансфер",
+  "Transfer"
+ ],
+ "ტრანსფერები და ერთდღიანი ტურები იტალიაში ქართულად.": [
+  "Private transfers and one-day tours in Italy.",
+  "Трансферы и однодневные туры по Италии.",
+  "Transfer privati e tour di un giorno in Italia."
+ ],
+ "ტრანსფერის მოთხოვნა": [
+  "Request a transfer",
+  "Заказать трансфер",
+  "Richiedi un transfer"
+ ],
+ "ერთდღიანი ტურები": [
+  "One-day tours",
+  "Однодневные туры",
+  "Tour di un giorno"
+ ],
+ "მოგვწერე, რომელ დღეს და რომელი ქალაქის ნახვა გსურს.": [
+  "Tell us which city you’d like to visit and on what date.",
+  "Напишите, какой город вы хотите посетить и в какой день.",
+  "Scrivici quale città vuoi visitare e in quale giorno."
+ ],
+ "აირჩიე რეგიონი და ნახე ერთდღიანი ტურები.": [
+  "Choose a region to explore day trips.",
+  "Выберите регион, чтобы посмотреть однодневные туры.",
+  "Scegli una regione e scopri le escursioni di un giorno."
  ]
 }
