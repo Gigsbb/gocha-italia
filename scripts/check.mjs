@@ -35,7 +35,9 @@ test('Roma & Transfer shows the travel journal alongside day trips and transfers
   const story=await (await get('/blog/'+data.posts[0].id+'?lang='+lang)).text()
   assert.match(story,/class="booking storyAside"/)
   assert.doesNotMatch(story,/id="booking"/)
-  assert.equal((home.match(/class="shortcutIcon"/g)||[]).length,8)
+  const shortcuts=home.match(/class="serviceBar"[^>]*>(.*?)<\/div>/s)[1]
+  assert.deepEqual([...shortcuts.matchAll(/href="([^"]+)"/g)].map(m=>m[1].split('?')[0]),['/services/car','/tours','/blog','/contact'])
+  if(lang==='ka')assert.deepEqual([...shortcuts.matchAll(/<span>([^<]+)<\/span>/g)].map(m=>m[1]),['ტრანსფერი','ერთდღიანი ტურები','ბლოგი','კონტაქტი'])
   assert.match(home,/class="transferCard"/)
   assert.match(home,/Roma &amp; Transfer/)
   assert.doesNotMatch(home,/href="\/(services\/(hotel|plane)|tours\?group=stay)|Gocha’s Tours/)
@@ -241,7 +243,7 @@ test('Header highlights the right destination without drawing over its text',asy
  const styles=await (await get('/app.css')).text()
  assert.doesNotMatch(styles,/(?:#menu|nav)\s+a[^{}]*::?(?:before|after)/)
 })
-test('Eight inline SVG services, every itinerary has at least five distinct local photos',async()=>{
+test('Four inline SVG shortcuts, every itinerary has at least five distinct local photos',async()=>{
  const home=await (await get('/')).text()
  const css=await (await get('/app.css')).text()
  assert.doesNotMatch(css,/drift|\.serviceBar svg :last-child|\.serviceBar a:nth-child\(2\) svg|clip-path:polygon/)
@@ -251,8 +253,8 @@ test('Eight inline SVG services, every itinerary has at least five distinct loca
   assert.doesNotMatch(row,/<svg (?![^>]*width="16" height="16")/)
  }
  const strip=home.match(/class="serviceBar"[^>]*>(.*?)<\/div>/s)[1]
- assert.equal((strip.match(/<svg /g)||[]).length,8)
- assert.equal((strip.match(/width="28" height="28"/g)||[]).length,8)
+ assert.equal((strip.match(/<svg /g)||[]).length,4)
+ assert.equal((strip.match(/width="28" height="28"/g)||[]).length,4)
  const {data}=await read()
  assert.equal(new Set(data.tours.map(x=>x.city)).size,12)
  for(const item of [...data.tours,...data.posts]){

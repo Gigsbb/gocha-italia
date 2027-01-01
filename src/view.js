@@ -148,20 +148,14 @@ export function portal(model,url,saved=[]){
  }
  const serviceURL=x=>x.id==='hotel'&&stays.length&&x.action==='contact'?'/tours?group=stay':x.action==='catalog'?'/tours':'/services/'+x.id;
  function strip(){
-  const shortNames={car:T('ტრანსფერი'),tours:T('ტურები'),plane:T('ფრენები'),hotel:T('სასტუმრო')};
-  const list=services.slice(0,4).map(x=>[svcIcon[x.icon],shortNames[x.id]||x.title,serviceURL(x)]);
-  if(services.length>2)list.push(['LayoutGrid',T('სერვისები'),'/services']);
-  const links=[
-   tours.some(x=>x.group==='walk')&&['Landmark',T('რომი'),'/tours?group=walk'],
-   tours.some(x=>x.group==='coast')&&['Waves',T('სანაპირო'),'/tours?group=coast'],
-   ['Map',T('ქალაქები'),'/destinations'],
+  const tourService=services.find(x=>x.id==='tours');
+  const list=[
+   transfer&&['CarFront',transfer.title,serviceURL(transfer)],
+   tourService&&['MapPinned',onlyDay?T('ერთდღიანი ტურები'):T('ტურები'),serviceURL(tourService)],
    ['BookOpenText',T('ბლოგი'),'/blog'],
-   ['Heart',T('რჩეულები'),'/saved'],
-   ['Phone',T('კონტაქტი'),'/contact'],
-   ['UserRound',s.aboutHeading,'/about']
-  ];
-  for(const link of links)if(link&&list.length<8)list.push(link);
-  return `<div class="wrap"><div class="serviceBar" aria-label="${e(s.servicesHeading)}">${list.map(([symbol,label,p])=>`<a href="${p}"><span class="shortcutIcon">${icon(symbol,28)}</span><span class="shortcutLabel">${e(label)}</span></a>`).join('')}</div></div>`;
+   ['Phone',T('კონტაქტი'),'/contact']
+  ].filter(Boolean);
+  return `<div class="wrap"><div class="serviceBar" aria-label="${e(s.servicesHeading)}">${list.map(([symbol,label,p])=>`<a href="${p}">${icon(symbol,28)}<span>${e(label)}</span></a>`).join('')}</div></div>`;
  }
  function saveKey(x){return x.group?x.id:'blog:'+x.id}
  const heart=x=>action('save',T('რჩეული'),'Heart','round like','',`data-key="${e(saveKey(x))}" aria-pressed="${saved.includes(saveKey(x))}"`);
