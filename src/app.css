@@ -129,16 +129,12 @@ header{position:sticky;padding-top:env(safe-area-inset-top,0px);top:0;background
 .cost{margin-top:auto;padding-top:13px;border-top:1px solid var(--line);justify-content:space-between;font-size:.88rem;color:var(--text)}
 .cost strong{color:var(--ink);font-size:1.125rem;font-weight:750;font-variant-numeric:tabular-nums;text-align:right;overflow-wrap:anywhere}
 .cardChat{font-size:.88rem;font-weight:500;gap:6px;color:var(--text);align-self:flex-start;margin:0 17px 17px}
-.offer-card .cardChat[href^="https://wa.me/"]{
+a.cardChat[href^="https://wa.me/"]{
  display:inline-flex;align-items:center;gap:8px;width:fit-content;padding:7px 16px;border-radius:999px;
- font-weight:600;font-size:13.5px;background:#FCF5E6;border:1px solid rgba(217,164,65,.48);color:#8A5F12;
+ font-weight:600;font-size:13.5px;border:1px solid;
  transition:background-color 180ms ease,color 180ms ease,border-color 180ms ease;
 }
-.offer-card .cardChat[href^="https://wa.me/"] .contactIcon{display:inline-flex;color:#D9A441;transition:color 180ms ease}
-:where([data-theme="dark"]) .offer-card .cardChat[href^="https://wa.me/"]{background:rgba(229,184,92,.12);border-color:rgba(229,184,92,.45);color:#E5B85C}
-.offer-card .cardChat[href^="https://wa.me/"]:is(:hover,:focus-visible){background:#E5B85C;border-color:#E5B85C;color:#0B1526}
-[data-theme="dark"] .offer-card .cardChat[href^="https://wa.me/"] .contactIcon,
-.offer-card .cardChat[href^="https://wa.me/"]:is(:hover,:focus-visible) .contactIcon{color:inherit}
+.offer-card .cardChat .contactIcon{display:inline-flex}
 .offer-card .read{font-size:.9rem;margin-top:auto;padding:14px 0 4px}
 
 
@@ -153,7 +149,7 @@ header{position:sticky;padding-top:env(safe-area-inset-top,0px);top:0;background
 .tile small{font-weight:400;font-size:.95rem;margin-top:3px}
 .showcase,.banner{border-radius:22px;background:var(--deep);padding:40px;color:white}
 .showcase{display:grid;grid-template-columns:2fr 3fr;gap:32px;align-items:stretch}
-.showcase small,.banner svg:not(.btn svg){color:var(--gold)}
+.showcase small,.banner svg:not(.btn svg,[href^="https://wa.me/"] svg){color:var(--gold)}
 .showcase p,.banner p{color:#dce4ef}
 .showcase p{margin:10px 0 22px}
 .mosaic{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
@@ -894,3 +890,25 @@ dialog.finder[open]{display:flex;flex-direction:column;overflow:hidden;max-heigh
  .leadText .btn{margin-top:18px}
  .journalGrid{margin-top:30px}
 }
+
+/* WhatsApp links, including both numbers in the contact picker. */
+:root{--wa:#25d366;--wa-ink:#042d22;--wa-text:#09653c;--wa-wash:#e9faf1;--wa-border:#93dbb5}
+:root[data-theme=dark]{--wa-text:#65eca0;--wa-wash:#0d332c;--wa-border:#247452}
+a[href^="https://wa.me/"]{color:var(--wa-text)}
+:is(footer,.banner) a[href^="https://wa.me/"]{color:#77ffaf}
+.hero .contactRow a[href^="https://wa.me/"]{color:#89ffb6;text-shadow:0 1px 4px #00190f,0 0 12px #00190f}
+a[href^="https://wa.me/"]:is(.btn,.floatChat),
+.tabs .bubble[href^="https://wa.me/"] .contactIcon{
+ background:var(--wa);border-color:var(--wa);color:var(--wa-ink)
+}
+a[href^="https://wa.me/"]:is(.btn,.floatChat):is(:hover,:focus-visible){
+ background:#52e58d;border-color:#52e58d;color:var(--wa-ink)
+}
+a.cardChat[href^="https://wa.me/"],.recipientPicker a.outline[href^="https://wa.me/"]{
+ background:var(--wa-wash);border-color:var(--wa-border);color:var(--wa-text)
+}
+a.cardChat[href^="https://wa.me/"]:is(:hover,:focus-visible),
+.recipientPicker a.outline[href^="https://wa.me/"]:is(:hover,:focus-visible){
+ background:var(--wa);border-color:var(--wa);color:var(--wa-ink)
+}
+a[href^="https://wa.me/"] :is(.contactIcon,svg){color:inherit}
