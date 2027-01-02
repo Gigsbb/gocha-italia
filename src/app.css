@@ -12,14 +12,15 @@ button,input,textarea,select{font:inherit;color:inherit;margin:0;min-width:0}
 button{border:0;background:none;cursor:pointer;padding:0}
 button,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:color .16s,background-color .16s,transform .16s,border-color .16s}
 button:active,.btn:active,.round:active,.chip:active{transform:scale(.98)}
-input,select,textarea{font-size:1rem;display:block;width:100%;padding:11px 13px;background-color:var(--surface);border:1px solid var(--line);border-radius:10px;color:var(--ink);font-weight:400}
+input,select,textarea{font-size:1rem;display:block;width:100%;padding:11px 13px;background-color:var(--surface);border:1px solid var(--line);border-radius:10px;color:var(--ink);font-weight:400;transition:border-color .16s}
+input:is(:focus,:focus-visible),select:is(:focus,:focus-visible),textarea:is(:focus,:focus-visible){outline:none;border-color:var(--hover)}
 select{cursor:pointer;padding-right:35px}
 input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
 textarea{resize:vertical}
 label{display:block;font-size:.9rem;font-weight:500;min-width:0}
 label :is(input,select,textarea){margin-top:6px}
 [hidden]{display:none!important}
-:focus-visible{outline:3px solid #e1a038;outline-offset:3px}
+:focus-visible{outline:1.5px solid var(--hover);outline-offset:2px}
 h1,h2,h3{text-wrap:balance;overflow-wrap:anywhere}
 h1{font-size:clamp(2rem,3vw,3rem)}
 h2{font-size:clamp(1.7rem,2.32vw,2.25rem)}
@@ -107,7 +108,7 @@ header{position:sticky;padding-top:env(safe-area-inset-top,0px);top:0;background
 .offer-card,.services>a,.booking,.filters,.quote,.contact,.empty{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
 .offer-card{position:relative;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .24s,border-color .24s}
 .offer-card>a:first-child{display:flex;flex-direction:column;flex:1}
-.offer-card:focus-within{outline:2px solid var(--accent)}
+.offer-card:focus-within{border-color:var(--hover)}
 .photo,.tile,.album button[data-photo]:not(.photoCount){position:relative;overflow:hidden;background:var(--soft)}
 .photo{aspect-ratio:4/3}
 .photo>img,.tile>img,.album img{object-fit:cover;width:100%;height:100%;transition:transform 240ms cubic-bezier(.23,1,.32,1)}
@@ -194,7 +195,7 @@ footer{padding:50px 0 24px;background:var(--deep);color:white}
 .footGrid .socialBtn{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);box-shadow:0 2px 6px rgba(0,0,0,.18)}
 .socialBtn .socialImg,.footGrid .socialBtn .socialImg{display:block;width:20px;height:20px;border-radius:0;object-fit:contain;pointer-events:none}
 .socialBtn:active{transform:scale(.96)}
-.socialBtn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.socialBtn:focus-visible{outline:1.5px solid var(--hover);outline-offset:2px}
 @media (hover:hover) and (pointer:fine){
  .socialBtn:hover{transform:scale(1.2);border-color:var(--hover);box-shadow:0 8px 20px rgba(11,21,38,.12)}
  .footGrid .socialBtn:hover{transform:scale(1.2);background:rgba(255,255,255,.16);border-color:rgba(248,189,88,.65);box-shadow:0 8px 22px rgba(0,0,0,.32)}
@@ -718,7 +719,7 @@ dialog.finder[open]{display:flex;flex-direction:column;overflow:hidden;max-heigh
 .dateControl input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
 .dateControl>span{display:flex;align-items:center;gap:9px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font-weight:400;color:var(--ink);min-height:48px}
 .dateControl svg{color:var(--accent)}
-.dateControl:focus-within>span,.when:focus-within{outline:2px solid var(--accent);outline-offset:1px;border-radius:10px}
+.dateControl:focus-within>span,.when:focus-within{outline:none;border-color:var(--hover);border-radius:10px}
 
 .offer-card{container-type:inline-size}
 .cardBody .metadata{margin-top:auto;padding-top:15px;grid-template-columns:max-content minmax(0,1fr);gap:9px 18px}
