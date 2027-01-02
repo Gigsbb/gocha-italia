@@ -1033,5 +1033,130 @@
   "Where shall we start our walk — the Aventine Hill, the Trevi Fountain or the Colosseum?",
   "С чего начнём прогулку — с Авентинского холма, фонтана Треви или Колизея?",
   "Da dove iniziamo la passeggiata? Dall’Aventino, dalla Fontana di Trevi o dal Colosseo?"
+ ],
+ "ტურის მარშრუტი": [
+  "Tour itinerary",
+  "Маршрут тура",
+  "Itinerario del tour"
+ ],
+ "შემდეგი გაჩერება": [
+  "Next stop",
+  "Следующая остановка",
+  "Tappa successiva"
+ ],
+ "დღეს": [
+  "Today",
+  "Сегодня",
+  "Oggi"
+ ],
+ "ხვალ": [
+  "Tomorrow",
+  "Завтра",
+  "Domani"
+ ],
+ "აეროპორტიდან": [
+  "From the airport",
+  "Из аэропорта",
+  "Dall’aeroporto"
+ ],
+ "აეროპორტამდე": [
+  "To the airport",
+  "В аэропорт",
+  "Per l’aeroporto"
+ ],
+ "აეროპორტი": [
+  "Airport",
+  "Аэропорт",
+  "Aeroporto"
+ ],
+ "მისამართი": [
+  "Address",
+  "Адрес",
+  "Indirizzo"
+ ],
+ "წინა კვირა": [
+  "Previous week",
+  "Предыдущая неделя",
+  "Settimana precedente"
+ ],
+ "შემდეგი კვირა": [
+  "Next week",
+  "Следующая неделя",
+  "Settimana successiva"
+ ],
+ "კალენდარი": [
+  "Calendar",
+  "Календарь",
+  "Calendario"
+ ],
+ "ჩამოფრენის დრო": [
+  "Arrival time",
+  "Время прилёта",
+  "Ora di arrivo"
+ ],
+ "გასვლის დრო": [
+  "Pickup time",
+  "Время выезда",
+  "Ora di partenza"
+ ],
+ "ჩემოდნები": [
+  "Bags",
+  "Чемоданы",
+  "Valigie"
+ ],
+ "ბავშვის სავარძელი მჭირდება": [
+  "I need a child seat",
+  "Нужно детское кресло",
+  "Mi serve un seggiolino"
+ ],
+ "ბავშვის სავარძელი": [
+  "Child seat",
+  "Детское кресло",
+  "Seggiolino"
+ ],
+ "დიახ": [
+  "Yes",
+  "Да",
+  "Sì"
+ ],
+ "შენი მარშრუტი": [
+  "Your route",
+  "Ваш маршрут",
+  "Il tuo percorso"
+ ],
+ "იტალიის დროით": [
+  "Italian time",
+  "Время в Италии",
+  "Ora italiana"
+ ],
+ "ფასის გაგება WhatsApp-ზე": [
+  "Get a quote on WhatsApp",
+  "Узнать цену в WhatsApp",
+  "Chiedi il prezzo su WhatsApp"
+ ],
+ "ფილტრები": [
+  "Filters",
+  "Фильтры",
+  "Filtri"
+ ],
+ "მინ. ფასი": [
+  "Min price",
+  "Мин. цена",
+  "Prezzo min."
+ ],
+ "მაქს. ფასი": [
+  "Max price",
+  "Макс. цена",
+  "Prezzo max."
+ ],
+ "გასუფთავება": [
+  "Clear",
+  "Сбросить",
+  "Azzera"
+ ],
+ "შედეგების ნახვა": [
+  "Show results",
+  "Показать",
+  "Mostra risultati"
  ]
 }

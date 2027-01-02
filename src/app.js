@@ -1,5 +1,6 @@
+import {week,shiftDay,italyToday,filterSheet} from './journey.js';
 import {language,translator,countText} from './locales.js';
-import {portal,icon,action,total,today} from './view.js';
+import {portal,icon,action,total,today,e} from './view.js';
 import {slideIndex,swipeStep} from './catalog.js';
 
 const $=(s,root=document)=>root.querySelector(s);
@@ -55,7 +56,11 @@ function changeLanguage(code){
  for(const [id,inputs] of drafts){
   const form=$(id?'#'+id:'.hero form');
   if(!form)continue;
-  for(const [key,value] of Object.entries(inputs))if(form.elements[key])form.elements[key].value=value;
+  for(const [key,value] of Object.entries(inputs))if(form.elements[key]){
+   if(form.elements[key].type==='checkbox')form.elements[key].checked=true;
+   else form.elements[key].value=value;
+  }
+  if(form.matches('.ride')&&(inputs.notes||inputs.flight))$('details',form).open=true;
   updateBill(form);
  }
  $('#language')?.focus({preventScroll:true});
@@ -119,6 +124,8 @@ function load(restore=false,state=history.state||{}){
  if(restore||offline||changed)document.title=view.title+' | '+settings.brand;
  theme(store('mode')==='dark');
  viewGroup=$('#filters select[name=group]')?.value;
+ if($('#filters'))activeFilters($('#filters'));
+ if($('.ride'))updateBill($('.ride'));
  refreshSaved();
  if($('#booking'))updateBill($('#booking'));
  if($('.hero')){
@@ -196,6 +203,72 @@ async function copy(text){
  try{await navigator.clipboard.writeText(text);return true}
  catch{const field=document.createElement('textarea');field.value=text;(open()?dialog():document.body).append(field);field.select();const done=document.execCommand?.('copy');field.remove();return done}
 }
+function showWeek(form,start){
+ const now=italyToday(),selected=form.elements.date.value;
+ start=start<now?now:start;
+ const days=week(start,selected,lang,T);
+ $('.weekTitle strong',form).textContent=days.title;
+ $('.weekDays',form).innerHTML=days.buttons;
+ $('[data-action=prev-week]',form).disabled=start===now;
+}
+function refreshRide(form,v){
+ const arrival=v.direction==='arrival';
+ each('[data-dir]',b=>b.setAttribute('aria-pressed',String(b.dataset.dir===v.direction)),form);
+ for(const key of ['from','to']){
+  const input=form.elements[key],airport=arrival===(key==='from');
+  input.placeholder=T(airport?'აეროპორტი':'მისამართი');
+  if(airport)input.setAttribute('list','airports');
+  else input.removeAttribute('list');
+ }
+ $('[data-clock]',form).textContent=T(arrival?'ჩამოფრენის დრო':'გასვლის დრო');
+ $('[data-seat]',form).hidden=!v.seat;
+ each('[data-value]',node=>{
+  const key=node.dataset.value,val=v[key]?.trim();
+  node.textContent=val?(key==='date'?val.split('-').reverse().join('.'):val):'—';
+ },form);
+ const now=italyToday();
+ form.elements.date.min=now;
+ const first=$('[data-day]',form).dataset.day;
+ if(first<now||v.date&&!Array.from(form.querySelectorAll('[data-day]')).some(b=>b.dataset.day===v.date)){
+  showWeek(form,v.date||now);
+ }else{
+  each('[data-day]',b=>b.setAttribute('aria-pressed',String(b.dataset.day===v.date)),form);
+  $('[data-action=prev-week]',form).disabled=first===now;
+ }
+ if(!v.date)$('[data-date-label]',form).textContent=T('კალენდარი');
+}
+function showStop(button){
+ const section=button.closest('.journey');
+ each('[data-stop]',el=>el.setAttribute('aria-pressed',String(el===button)),section);
+ each('.stopBody',(el,i)=>el.hidden=i!==Number(button.dataset.stop),section);
+ const rail=button.parentElement;
+ rail.scrollTo({left:button.offsetLeft-(rail.clientWidth-button.offsetWidth)/2,behavior:reduced()?'instant':'smooth'});
+}
+function activeFilters(form){
+ const holder=$('#activeFilters');
+ holder.replaceChildren();
+ for(const key of ['group','city','region','min','max','sort']){
+  const el=form.elements[key];
+  if(!el.value||key==='group'&&el.value==='trips')continue;
+  const chip=document.createElement('button');
+  chip.type='button';
+  chip.className='chip';
+  chip.dataset.clear=key;
+  chip.textContent=(key==='min'?T('მინ. ფასი')+' '+el.value+' €':el.selectedOptions[0].textContent)+' ×';
+  holder.append(chip);
+ }
+ $('.filterToggle span',form).textContent=holder.childElementCount?'('+holder.childElementCount+')':'';
+}
+function sheetQuery(form){
+ const v=values(form);
+ const chosen=key=>form.querySelector('[data-field="'+key+'"][aria-pressed=true]')?.value||'';
+ const ask=form.elements.ask.checked;
+ form.elements.min.disabled=form.elements.max.disabled=ask;
+ form.elements.max.min=v.min&&!ask?v.min:'0';
+ const q={...values($('#filters')),group:v.group,sort:v.sort,city:chosen('city'),region:chosen('region'),min:ask?'':v.min,max:ask?'ask':v.max};
+ $('.btn',form).textContent=T('შედეგების ნახვა')+' ('+view.filtered(q).length+')';
+ return q;
+}
 function syncDates(form){
  for(const field of form.querySelectorAll('input[type=date]')){
   const display=field.parentElement.querySelector('[data-date-label],output');
@@ -205,6 +278,7 @@ function syncDates(form){
 function updateBill(form){
  syncDates(form);
  const v=values(form);
+ if(form.matches('.ride'))refreshRide(form,v);
  const sum=$('[data-total]',form);
  if(sum)sum.textContent=total(view.current,v.people,v.nights);
  const direct=$('.booking .options a[aria-label="WhatsApp"]');
@@ -213,7 +287,7 @@ function updateBill(form){
 }
 function increment(b,step){
  const field=$('input',b.parentElement),form=field.form;
- field.value=Math.min(field.name==='people'?50:365,Math.max(1,+field.value+step));
+ field.value=Math.min(field.name==='people'?50:365,Math.max(field.name==='bags'?0:1,+field.value+step));
  updateBill(form);
 }
 function ask(){
@@ -228,6 +302,8 @@ function hideSuggest(){
  if(panel){panel.hidden=true;$('.hero input[type=search]').setAttribute('aria-expanded','false')}
 }
 function filter(form){
+ if(form.elements.max.value==='ask')form.elements.min.value='';
+ activeFilters(form);
  const q=values(form);
  if(q.group!==viewGroup){
   viewGroup=q.group;
@@ -251,6 +327,11 @@ document.addEventListener('submit',ev=>{
   if(v.q)v.group='all';
   go(dataURL('/tours',v));
  }else if(form.id==='filters')filter(form);
+ else if(form.id==='sheetForm'){
+  const q=sheetQuery(form);
+  dialog().close();
+  go(dataURL('/tours',q),true);
+ }
  else if(form.id==='booking')ask();
  else if(form.id==='request')confirmMessage(form);
 });
@@ -261,6 +342,7 @@ document.addEventListener('input',ev=>{
  const input=ev.target,form=input.form;
  if(!form)return;
  if(form.id==='filters')filter(form);
+ else if(form.id==='sheetForm')sheetQuery(form);
  else if(input.name==='q')suggest(input);
  else if(form.hasAttribute('data-search')&&input.name==='date')syncDates(form);
  else updateBill(form);
@@ -278,6 +360,31 @@ document.addEventListener('click',async ev=>{
   const box=target.getBoundingClientRect();
   if(ev.clientX<box.left||ev.clientX>box.right||ev.clientY<box.top||ev.clientY>box.bottom)target.close();
   return;
+ }
+ const stop=target.closest('[data-stop]');
+ if(stop){showStop(stop);return}
+ const field=target.closest('[data-field]');
+ if(field){
+  const was=field.getAttribute('aria-pressed');
+  each('button',el=>el.setAttribute('aria-pressed',String(el===field&&was!=='true')),field.parentElement);
+  sheetQuery(field.form);return;
+ }
+ const chip=target.closest('[data-clear]');
+ if(chip){
+  const form=$('#filters'),key=chip.dataset.clear;
+  form.elements[key].value=key==='group'?'trips':'';
+  filter(form);return;
+ }
+ const rideButton=target.closest('[data-day],[data-dir]');
+ if(rideButton){
+  const {form,dataset}=rideButton,{from,to,date,direction}=form.elements;
+  if(dataset.day)date.value=date.value===dataset.day?'':dataset.day;
+  else if(dataset.dir!==direction.value){
+   direction.value=dataset.dir;
+   [from.value,to.value]=[to.value,from.value];
+   form.elements.time.value='';
+  }
+  updateBill(form);return;
  }
  const arrow=target.closest('.cardArrow');
  if(arrow){rotateCard(arrow.closest('.offer-card'),Number(arrow.dataset.step));return}
@@ -301,6 +408,26 @@ document.addEventListener('click',async ev=>{
  const b=target.closest('[data-action]');
  if(!b)return;
  switch(b.dataset.action){
+  case 'next-stop':{
+   const rail=$('.landmarks',b.closest('.journey'));
+   showStop($('[aria-pressed=true]',rail).nextElementSibling||rail.firstElementChild);break;
+  }
+  case 'prev-week':case 'next-week':
+   showWeek(b.form,shiftDay($('[data-day]',b.form).dataset.day,b.dataset.action==='prev-week'?-7:7));break;
+  case 'filters':{
+   const form=$('#filters');
+   modal(filterSheet(form,T,e),'filterSheet',T('ფილტრები'));
+   const sheet=$('#sheetForm');
+   for(const k of ['group','sort'])sheet.elements[k].value=form.elements[k].value;
+   sheetQuery(sheet);break;
+  }
+  case 'clear-filters':{
+   const f=b.form.elements;
+   f.min.value=f.max.value=f.sort.value='';
+   f.ask.checked=false;f.group.value='trips';
+   each('[data-field]',el=>el.setAttribute('aria-pressed','false'),b.form);
+   sheetQuery(b.form);break;
+  }
   case 'theme':theme(document.documentElement.dataset.theme!=='dark');store('mode',document.documentElement.dataset.theme);break;
   case 'menu':modal('<h2>'+T('მენიუ')+'</h2>'+view.menu(),'',T('მენიუ'));break;
   case 'search':modal('<h2>'+T('ძებნა')+'</h2>'+view.searchBox(true),'finder',T('ძებნა'));break;
