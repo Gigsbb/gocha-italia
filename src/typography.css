@@ -1,6 +1,6 @@
-@font-face{font-family:GeorgiaSans;src:url(/fonts/ka.woff2) format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+10A0-10FF,U+1C90-1CBF,U+2D00-2D2F}
-@font-face{font-family:GeorgiaSans;src:url(/fonts/latin.woff2) format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0100-024F,U+2000-206F,U+20AC,U+2122}
-@font-face{font-family:Vibes;src:url(/fonts/script.woff2) format('woff2');font-display:swap}
+@font-face{font-family:GeorgiaSans;src:url(/fonts/ka.woff2) format('woff2');font-weight:100 900;font-display:block;unicode-range:U+10A0-10FF,U+1C90-1CBF,U+2D00-2D2F}
+@font-face{font-family:GeorgiaSans;src:url(/fonts/latin.woff2) format('woff2');font-weight:100 900;font-display:block;unicode-range:U+0000-00FF,U+0100-024F,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:Vibes;src:url(/fonts/script.woff2) format('woff2');font-display:block}
 :root{--font-sans:GeorgiaSans,Arial,sans-serif}
 h1,h2,h3{line-height:1.35;letter-spacing:-.027em}
 h1{font-weight:800}

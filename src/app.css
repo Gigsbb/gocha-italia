@@ -1323,7 +1323,7 @@ dialog.filterSheet:not(.viewer){max-width:100%;max-height:90dvh}
  font-family:var(--font-sans);font-variant-numeric:tabular-nums;
  user-select:none;
 }
-.calPop.inDialog{position:absolute}
+.calPop.inDialog{position:fixed}
 [data-theme=dark] .calPop{
  background:#0f2238;border-color:#2a425c;
  box-shadow:0 22px 52px rgba(0,0,0,.48),0 4px 14px rgba(0,0,0,.28);

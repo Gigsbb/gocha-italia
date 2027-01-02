@@ -74,7 +74,7 @@ async function upload(req,env){
  return json({path:'/media/'+name});
 }
 const escape=s=>String(s).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
-function page(model,path,url,status=200){
+function page(model,path,url,status=200,themePref=''){
  const view=model.admin?null:portal(model,url);
  const data=view?.data||model.data,lang=view?.lang||'ka';
  const bundle=model.admin?'editor':'app';
@@ -82,7 +82,9 @@ function page(model,path,url,status=200){
  const title=escape((view?.title||'მართვის პანელი')+' | '+data.settings.brand);
  const descr=escape(entry?.body.slice(0,160)||data.settings.about.split('\n')[0]);
  const iconTags=data.settings.logo==='/img/roma-transfer.jpg'?'<link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png?v=4"><link rel="icon" type="image/png" sizes="192x192" href="/img/favicon.png?v=4"><link rel="apple-touch-icon" sizes="192x192" href="/img/favicon.png?v=4">':`<link rel="icon" href="${escape(data.settings.logo)}">`;
- return response(`<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>${title}</title><meta name="theme-color" content="#041933">${iconTags}<meta name="description" content="${descr}"><meta property="og:title" content="${title}"><meta property="og:description" content="${descr}"><meta property="og:image" content="${escape(new URL(entry?.image||data.settings.cover,url).href)}">${path==='/'?'<link rel="preload" as="image" href="'+escape(data.settings.cover)+'">':''}<link rel="preload" href="/fonts/${model.admin||lang==='ka'?'ka':'latin'}.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/${bundle}.css"></head><body><div id="root">${model.admin?'':view.render()}</div><script src="/${bundle}.js" defer></script><div id="state" hidden>${JSON.stringify(model).replaceAll('&','\\u0026').replaceAll('<','\\u003c').replaceAll('>','\\u003e')}</div></body></html>`,status,'text/html; charset=utf-8');
+ const themeAttr=themePref?` data-theme="${themePref}"`:'';
+ const fontPreloads=`<link rel="preload" href="/fonts/${model.admin||lang==='ka'?'ka':'latin'}.woff2" as="font" type="font/woff2" crossorigin>${path==='/'?'<link rel="preload" href="/fonts/script.woff2" as="font" type="font/woff2" crossorigin>':''}`;
+ return response(`<!doctype html><html lang="${lang}"${themeAttr}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>${title}</title><meta name="theme-color" content="#041933">${iconTags}<meta name="description" content="${descr}"><meta property="og:title" content="${title}"><meta property="og:description" content="${descr}"><meta property="og:image" content="${escape(new URL(entry?.image||data.settings.cover,url).href)}">${path==='/'?'<link rel="preload" as="image" href="'+escape(data.settings.cover)+'">':''}${fontPreloads}<link rel="stylesheet" href="/${bundle}.css"></head><body><div id="root">${model.admin?'':view.render()}</div><script src="/${bundle}.js" defer></script><div id="state" hidden>${JSON.stringify(model).replaceAll('&','\\u0026').replaceAll('<','\\u003c').replaceAll('>','\\u003e')}</div></body></html>`,status,'text/html; charset=utf-8');
 }
 async function handle(req,env){
  const url=new URL(req.url), path=url.pathname.replace(/\/+$/,'')||'/';
@@ -106,7 +108,7 @@ async function handle(req,env){
  if(editorAsset&&!owner)return response('',404);
  if(Object.hasOwn(assets,path)){
   const [type,encoded]=assets[path];
-  return response(Uint8Array.from(atob(encoded),c=>c.charCodeAt(0)),200,type,editorAsset?'private, no-store':path.startsWith('/app.')?'no-cache':'public,max-age=86400');
+  return response(Uint8Array.from(atob(encoded),c=>c.charCodeAt(0)),200,type,editorAsset?'private, no-store':path.startsWith('/app.')?'no-cache':path.startsWith('/fonts/')?'public,max-age=31536000,immutable':'public,max-age=86400');
  }
  if(path.startsWith('/media/')&&imagePath(path)){
   const img=await env.BUCKET.get(path.slice(7));
@@ -116,12 +118,14 @@ async function handle(req,env){
   const signed=!!req.headers.get('oai-authenticated-user-id');
   return response(`<!doctype html><html lang="ka"><meta charset="utf-8"><title>Roma &amp; Transfer</title><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png?v=4"><link rel="stylesheet" href="/app.css"><main class="denied"><img width="110" style="border-radius:50%" src="/img/roma-transfer.jpg"><h1>მართვის პანელი</h1><p>წვდომა აქვს მხოლოდ საიტის მფლობელს.</p>${signed?'<a href="/signout-with-chatgpt?return_to=%2Fadmin" target="_top">სხვა ანგარიშით შესვლა</a>':'<a href="/signin-with-chatgpt?return_to=%2Fadmin" target="_top">ChatGPT-ით შესვლა</a>'}<a href="/">მთავარი გვერდი</a></main></html>`,signed?403:200,'text/html; charset=utf-8');
  }
+ const cookieHeader=req.headers.get('cookie')||'';
+ const themePref=cookieHeader.match(/(?:^|;\s*)gocha_theme=(dark|light)(?:;|$)/)?.[1]||'';
  const {data,revision}=await getData(env);
- if(admin)return page({data,revision,admin:true},path,url);
+ if(admin)return page({data,revision,admin:true},path,url,200,themePref);
  const pub=published(data);
  const found=['/','/blog','/tours','/saved','/services','/contact','/about','/destinations'].includes(path)||pub.services.some(x=>path==='/services/'+x.id)||pub.tours.some(t=>path==='/tours/'+t.id)||pub.posts.some(p=>path==='/blog/'+p.id);
- const preference=req.headers.get('cookie')?.match(/(?:^|;\s*)gocha_lang=(en|ka|it|ru)(?:;|$)/)?.[1];
+ const preference=cookieHeader.match(/(?:^|;\s*)gocha_lang=(en|ka|it|ru)(?:;|$)/)?.[1];
  const lang=language(url.searchParams.get('lang')||preference);
- return page({data:pub,lang,adminPath:owner?'/admin':undefined,found},path,url,found?200:404);
+ return page({data:pub,lang,adminPath:owner?'/admin':undefined,found},path,url,found?200:404,themePref);
 }
 export default {async fetch(req,env){try{return await handle(req,env)}catch(e){console.error(e.message);return response('სცადეთ ხელახლა',500)}}};

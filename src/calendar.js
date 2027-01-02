@@ -36,26 +36,22 @@ export function closeCalendar(){
 export function isCalendarOpen(){return !!active}
 export function isInsideCalendar(node){return !!(active&&active.pop.contains(node))}
 
-function positionPopover(pop,anchor,host){
+function positionPopover(pop,anchor,lockedPlacement){
  const rect=anchor.getBoundingClientRect();
- const inDialog=host!==document.body;
- const pw=pop.offsetWidth||304, ph=pop.offsetHeight||330;
+ const pw=pop.offsetWidth||304, ph=pop.offsetHeight||368;
  const vw=window.innerWidth, vh=window.innerHeight;
  let left=rect.left;
  if(left+pw>vw-12)left=Math.max(12,rect.right-pw);
  if(vw<=480)left=Math.max(12,(vw-pw)/2);
  const spaceBelow=vh-rect.bottom-12;
  const spaceAbove=rect.top-12;
- let top=spaceBelow>=ph||spaceBelow>=spaceAbove?rect.bottom+8:Math.max(12,rect.top-ph-8);
+ const placement=lockedPlacement||(spaceBelow>=ph||spaceBelow>=spaceAbove?'below':'above');
+ let top=placement==='below'?rect.bottom+8:rect.top-ph-8;
  if(top+ph>vh-12)top=Math.max(12,vh-ph-12);
- if(inDialog){
-  const hRect=host.getBoundingClientRect();
-  pop.style.left=Math.round(left-hRect.left+host.scrollLeft)+'px';
-  pop.style.top=Math.round(top-hRect.top+host.scrollTop)+'px';
- }else{
-  pop.style.left=Math.round(left)+'px';
-  pop.style.top=Math.round(top)+'px';
- }
+ if(top<12)top=12;
+ pop.style.left=Math.round(left)+'px';
+ pop.style.top=Math.round(top)+'px';
+ return placement;
 }
 
 function render(){
@@ -73,7 +69,7 @@ function render(){
  const startOffset=(firstDay.getDay()+6)%7;
  const daysInMonth=new Date(viewYear,viewMonth+1,0).getDate();
  const prevMonthDays=new Date(viewYear,viewMonth,0).getDate();
- const totalCells=Math.ceil((startOffset+daysInMonth)/7)*7;
+ const totalCells=42;
 
  const cells=[];
  for(let i=0;i<totalCells;i++){
@@ -127,9 +123,9 @@ export function openCalendar(input,lang){
  pop.setAttribute('aria-modal','false');
  host.append(pop);
  anchor.classList.add('calOpen');
- active={pop,input,anchor,host,lang,viewYear:initial.y,viewMonth:initial.m};
+ active={pop,input,anchor,host,lang,viewYear:initial.y,viewMonth:initial.m,placement:''};
  render();
- positionPopover(pop,anchor,host);
+ active.placement=positionPopover(pop,anchor,'');
  pop.addEventListener('click',ev=>{
   ev.stopPropagation();
   const nav=ev.target.closest('[data-cal-nav]');
@@ -139,7 +135,6 @@ export function openCalendar(input,lang){
    if(active.viewMonth<0){active.viewMonth=11;active.viewYear--}
    else if(active.viewMonth>11){active.viewMonth=0;active.viewYear++}
    render();
-   positionPopover(pop,anchor,host);
    return;
   }
   const cell=ev.target.closest('[data-cal-val]');
@@ -159,5 +154,5 @@ export function openCalendar(input,lang){
  });
 }
 
-window.addEventListener('resize',()=>{if(active)positionPopover(active.pop,active.anchor,active.host)});
-window.addEventListener('scroll',()=>{if(active&&active.host===document.body)positionPopover(active.pop,active.anchor,active.host)},true);
+window.addEventListener('resize',()=>{if(active)positionPopover(active.pop,active.anchor,active.placement)});
+window.addEventListener('scroll',()=>{if(active)positionPopover(active.pop,active.anchor,active.placement)},true);

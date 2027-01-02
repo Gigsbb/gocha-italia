@@ -104,7 +104,9 @@ const reduced=()=>paused||media.matches;
 const open=()=>dialog()?.open;
 
 function theme(dark){
- document.documentElement.dataset.theme=dark?'dark':'light';
+ const mode=dark?'dark':'light';
+ document.documentElement.dataset.theme=mode;
+ if(!offline)document.cookie='gocha_theme='+mode+'; Path=/; SameSite=Lax; Max-Age=31536000'+(location.protocol==='https:'?'; Secure':'');
  const button=$('[data-action=theme]');
  if(button){button.innerHTML=icon(dark?'Sun':'Moon');button.setAttribute('aria-pressed',String(dark))}
 }
