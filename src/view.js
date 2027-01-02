@@ -353,7 +353,7 @@ export function portal(model,url,saved=[]){
    </div>
    ${cities.length?`<div class="cityChips" role="group" aria-label="${T('ქალაქი')}"><button type="button" class="cityChip" data-city-chip="" aria-pressed="${!q.city}">${T('ყველა')}</button>${cities.map(c=>`<button type="button" class="cityChip" data-city-chip="${e(c)}" aria-pressed="${q.city===c}">${e(c)}</button>`).join('')}</div>`:''}
    ${q.group==='stay'?`<div class="stayCall"><p>${T('ფოტოები მხოლოდ ნიმუშია. ნომერს ქალაქისა და თარიღების მიხედვით შეგირჩევთ.')}</p>${services.find(x=>x.id==='hotel')?`<a class="btn" href="/services/hotel">${T('ნომრის მოთხოვნა')}</a>`:request(T('ნომრის მოთხოვნა'))}</div>`:''}
-   <div id="activeFilters"></div><div id="results">${results(q)}</div>`;
+   <h2 class="srOnly">${T('ტურები')}</h2><div id="activeFilters"></div><div id="results">${results(q)}</div>`;
  }
  const gallery=x=>[x.image,...x.gallery];
  function album(x){
@@ -374,7 +374,8 @@ export function portal(model,url,saved=[]){
    const [title,...rest]=part.split('\n');
    const slot=j=>Math.min(x.days,j+1);
    const day=!post&&!stay&&x.days>1&&slot(i)!==slot(i-1)?slot(i):0;
-   return `<div>${day?`<small>${T('დღე')} ${day}</small>`:''}${rest.length?`<h3>${e(title)}</h3>`:''}<p>${e(rest.join('\n')||title)}</p></div>`;
+   const headingTag=post?'h2':'h3';
+   return `<div>${day?`<small>${T('დღე')} ${day}</small>`:''}${rest.length?`<${headingTag}>${e(title)}</${headingTag}>`:''}<p>${e(rest.join('\n')||title)}</p></div>`;
   }).join('')}</section>`;
  }
  function checks(x){
@@ -512,7 +513,7 @@ export function portal(model,url,saved=[]){
    case '/destinations':return heading(T('მიმართულებები'))+`<h1>${T('მიმართულებები იტალიაში')}</h1>`+tiles();
    case '/blog':return blog();
    case '/saved':return heading(T('რჩეულები'))+`<h1>${T('რჩეულები')}</h1>`+(shortlist.length?`<div class="stayCall"><p>${T('გაუგზავნე გოჩას შენი რჩეულების სია და ერთად დაგეგმეთ მოგზაურობა.')}</p>${request(T('სიის გაგზავნა'))}</div>`+grid(shortlist):empty(true));
-   case '/services':return heading(s.servicesHeading)+'<h1>'+e(s.servicesHeading)+'</h1><div class="grid services">'+services.map(x=>`<a href="${serviceURL(x)}">${icon(svcIcon[x.icon])}<h3>${e(x.title)}</h3><p>${e(x.body)}</p><strong>${e(x.price)}</strong></a>`).join('')+'</div>'+questions();
+   case '/services':return heading(s.servicesHeading)+'<h1>'+e(s.servicesHeading)+'</h1><div class="grid services">'+services.map(x=>`<a href="${serviceURL(x)}">${icon(svcIcon[x.icon])}<h2>${e(x.title)}</h2><p>${e(x.body)}</p><strong>${e(x.price)}</strong></a>`).join('')+'</div>'+questions();
    case '/about':return `${heading(s.aboutHeading)}<div class="pair about">${pic(s.aboutImage,s.aboutHeading)}<div><h1>${e(s.aboutHeading)}</h1><p>${e(s.about)}</p>${contact('btn',T('დაგვიკავშირდი'))}</div></div>${questions()}`;
    case '/contact':return `${heading(T('კონტაქტი'))}<div class="pair inquiry"><div class="contact"><h1>${T('დაგვიკავშირდი')}</h1><p>${e(s.brand)} · ${e(s.address)}</p>${phone()}${contact('btn')}${secondary}<div class="socialRow">${social()}</div></div>${quote()}</div>${questions()}`;
    default:return missing();

@@ -166,7 +166,7 @@ a.cardChat[href^="https://wa.me/"]{
 .chip{padding:9px 16px;font-size:.92rem;line-height:1.4;border-radius:26px;font-weight:500}
 .chip[aria-pressed=true]{background:var(--deep);color:white;border-color:var(--gold)}
 .services>a,.contact,.empty{padding:26px}
-.services h3{margin:16px 0 8px}
+.services h2,.services h3{margin:16px 0 8px;font-size:1.22rem}
 .services strong{display:block;margin-top:12px}
 .faq{margin:60px 0}
 .trust>.faq{margin-top:0}
@@ -1531,8 +1531,15 @@ dialog.filterSheet:not(.viewer){max-width:100%;max-height:90dvh}
 @media(max-width:420px){
  .hero .searchBox .btn{width:48px;padding:0}
  .hero .searchBox .btn span{display:none}
- .hero .searchBox label.searchField input[type=search]{font-size:.87rem}
- #filters.filters label.catSearch svg{left:12px}
- #filters.filters label.catSearch input{padding:0 12px 0 34px;font-size:.87rem}
+ .hero .searchBox label.searchField{padding:0 10px;gap:7px}
+ .hero .searchBox label.searchField input[type=search]{font-size:.82rem}
+ #filters.filters label.catSearch svg{left:11px}
+ #filters.filters label.catSearch input{padding:0 10px 0 32px;font-size:.84rem}
+}
+@media(max-width:767px){
+ .inquiry>.contact>a{display:flex;width:100%;margin:10px 0 0;justify-content:center}
+ .inquiry>.contact .socialRow{margin-top:18px}
 }
 .detail .more,.storyAside .more{min-height:44px}
+.program.prose h2{font-size:1.22rem;margin-bottom:7px}
+.srOnly{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
