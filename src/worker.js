@@ -81,13 +81,14 @@ function page(model,path,url,status=200,themePref=''){
  const bundle=model.admin?'editor':'app';
  const entry=path.startsWith('/tours/')?data.tours.find(item=>path==='/tours/'+item.id):data.posts.find(item=>path==='/blog/'+item.id);
  const service=path.startsWith('/services/')?data.services.find(item=>path==='/services/'+item.id):null;
- const title=escape((view?.title||'მართვის პანელი')+' | '+data.settings.brand);
+ const rawTitle=view?.title||'მართვის პანელი';
+ const title=escape(rawTitle+' | '+data.settings.brand);
  const descr=escape(pageDescription({path,lang,entry,service,data}));
  const imageUrl=new URL(entry?.image||data.settings.cover,url).href;
  const iconTags=data.settings.logo==='/img/roma-transfer.jpg'?'<link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png?v=4"><link rel="icon" type="image/png" sizes="192x192" href="/img/favicon.png?v=4"><link rel="apple-touch-icon" sizes="192x192" href="/img/favicon.png?v=4">':`<link rel="icon" href="${escape(data.settings.logo)}">`;
  const themeAttr=themePref?` data-theme="${themePref}"`:'';
  const fontPreloads=`<link rel="preload" href="/fonts/${model.admin||lang==='ka'?'ka':'latin'}.woff2" as="font" type="font/woff2" crossorigin>${path==='/'?'<link rel="preload" href="/fonts/script.woff2" as="font" type="font/woff2" crossorigin>':''}`;
- const seo=model.admin?{head:'<meta name="robots" content="noindex, nofollow">',ldJson:''}:seoTags({origin:url.origin,path,lang,data,entry,service,title,descr,imageUrl,found:model.found!==false});
+ const seo=model.admin?{head:'<meta name="robots" content="noindex, nofollow">',ldJson:''}:seoTags({origin:url.origin,path,lang,data,entry,service,title,rawTitle,descr,imageUrl,found:model.found!==false});
  return response(`<!doctype html><html lang="${lang}"${themeAttr}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>${title}</title><meta name="theme-color" content="#041933">${iconTags}<meta name="description" content="${descr}">${seo.head}${path==='/'?'<link rel="preload" as="image" href="'+escape(data.settings.cover)+'">':''}${fontPreloads}<link rel="stylesheet" href="/${bundle}.css"></head><body><div id="root">${model.admin?'':view.render()}</div><script src="/${bundle}.js" defer></script>${seo.ldJson}<div id="state" hidden>${JSON.stringify(model).replaceAll('&','\\u0026').replaceAll('<','\\u003c').replaceAll('>','\\u003e')}</div></body></html>`,status,'text/html; charset=utf-8');
 }
 async function handle(req,env){

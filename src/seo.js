@@ -68,7 +68,7 @@ export function pageDescription({path,lang,entry,service,data}){
 
 const langHref=(origin,path,code)=>code==='ka'?origin+path:origin+path+'?lang='+code;
 
-export function seoTags({origin,path,lang,data,entry,service,title,descr,imageUrl,found}){
+export function seoTags({origin,path,lang,data,entry,service,title,rawTitle,descr,imageUrl,found}){
  const indexable=found&&path!=='/saved';
  const canonical=langHref(origin,path,lang);
  const ogType=path.startsWith('/blog/')?'article':'website';
@@ -138,7 +138,7 @@ export function seoTags({origin,path,lang,data,entry,service,title,descr,imageUr
     crumbs.push({'@type':'ListItem',position:2,name:s.servicesHeading,item:langHref(origin,'/services',lang)});
     crumbs.push({'@type':'ListItem',position:3,name:service?.title||'',item:canonical});
    }else{
-    crumbs.push({'@type':'ListItem',position:2,name:title.split(' | ')[0],item:canonical});
+    crumbs.push({'@type':'ListItem',position:2,name:rawTitle||title.split(' | ')[0],item:canonical});
    }
    graph.push({'@type':'BreadcrumbList',itemListElement:crumbs});
   }
