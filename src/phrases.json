@@ -1318,5 +1318,45 @@
   "Every day · Direct contact",
   "Ежедневно · Прямая связь",
   "Ogni giorno · Contatto diretto"
+ ],
+ "ტრანსფერის თარიღი": [
+  "Transfer date",
+  "Дата трансфера",
+  "Data del transfer"
+ ],
+ "უკან ტრანსფერი": [
+  "Return transfer",
+  "Обратный трансфер",
+  "Transfer di ritorno"
+ ],
+ "არასავალდებულო — თუ უკანაც გჭირდება": [
+  "Optional — if you need a return ride",
+  "Необязательно — если нужен обратный трансфер",
+  "Facoltativo — se serve anche il ritorno"
+ ],
+ "მაგ. W4 380 (არასავალდებულო)": [
+  "e.g. W4 380 (optional)",
+  "напр. W4 380 (необязательно)",
+  "es. W4 380 (facoltativo)"
+ ],
+ "მანქანის ტიპი, ბარგი, სასტუმრო ან კითხვა": [
+  "Car type, luggage, hotel or question",
+  "Тип авто, багаж, отель или вопрос",
+  "Tipo di auto, bagagli, hotel o domande"
+ ],
+ "გირჩევნია დარეკვა?": [
+  "Prefer to call?",
+  "Предпочитаете позвонить?",
+  "Preferisci chiamare?"
+ ],
+ "მოგვწერე ან დაგვირეკე — ფასსა და დეტალებს წუთებში მოგწერთ.": [
+  "Call or message us — we reply in minutes with price and details.",
+  "Позвоните или напишите нам — ответим с ценой за пару минут.",
+  "Chiamaci o scrivici — rispondiamo in pochi minuti con prezzo e dettagli."
+ ],
+ "არასავალდებულო": [
+  "optional",
+  "необязательно",
+  "facoltativo"
  ]
 }

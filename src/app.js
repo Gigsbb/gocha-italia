@@ -61,7 +61,7 @@ function changeLanguage(code){
    if(form.elements[key].type==='checkbox')form.elements[key].checked=true;
    else form.elements[key].value=value;
   }
-  if(form.matches('.ride')&&(inputs.notes||inputs.flight||inputs.guestName||inputs.guestPhone))$('details',form).open=true;
+  if(form.matches('.ride')&&$('details',form)&&(inputs.notes||inputs.flight||inputs.guestName||inputs.guestPhone))$('details',form).open=true;
   updateBill(form);
  }
  $('#language')?.focus({preventScroll:true});
@@ -218,13 +218,9 @@ function refreshRide(form,v){
  }
  $('[data-clock]',form).textContent=T(arrival?'ჩამოფრენის დრო':'გასვლის დრო');
  form.elements.date.min=italyToday();
- each('[data-preset]',btn=>{
-  const match=btn.dataset.pdir===v.direction&&btn.dataset.pfrom===v.from.trim()&&btn.dataset.pto===v.to.trim();
-  btn.setAttribute('aria-pressed',String(match));
- });
+ const activeAirport=(arrival?v.from:v.to)?.trim()||'';
+ each('[data-airport]',btn=>btn.setAttribute('aria-pressed',String(btn.dataset.airport===activeAirport)),form);
  const text=view.messageText(v);
- const preview=$('[data-wa-preview]',form);
- if(preview)preview.textContent=text;
  const link=$('[data-ride-send]',form);
  if(link&&settings.whatsapp)link.href='https://wa.me/'+settings.whatsapp.slice(1)+'?text='+encodeURIComponent(text);
 }
@@ -390,13 +386,12 @@ document.addEventListener('click',async ev=>{
   form.elements[key].value=key==='group'?'trips':'';
   filter(form);return;
  }
- const preset=target.closest('[data-preset]');
- if(preset){
-  const form=$('#request.ride');
+ const airportBtn=target.closest('[data-airport]');
+ if(airportBtn){
+  const form=airportBtn.form||$('#request.ride');
   if(form){
-   form.elements.direction.value=preset.dataset.pdir;
-   form.elements.from.value=preset.dataset.pfrom;
-   form.elements.to.value=preset.dataset.pto;
+   const key=form.elements.direction.value==='arrival'?'from':'to';
+   form.elements[key].value=airportBtn.dataset.airport;
    updateBill(form);
   }
   return;

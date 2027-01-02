@@ -134,18 +134,19 @@ export function portal(model,url,saved=[]){
    ${action('search',T('ძებნა'),'Search','tab',T('ძებნა'))}
    ${action('menu',T('მენიუ'),'Menu','tab',T('მენიუ'))}
  </div>`;
- const social=()=>{
+ const social=(mode='mono')=>{
   const list=[
-   ...(s.whatsapp?[['whatsapp',baseChat,'WhatsApp']]:[]),
-   ['facebook',s.facebook,'Facebook'],
-   ['messenger',s.messenger,'Messenger'],
-   ...(s.instagram?[['instagram',s.instagram,'Instagram']]:[]),
-   ...(s.tiktok?[['tiktok',s.tiktok,'TikTok']]:[])
-  ].filter(([,href])=>href);
-  return list.map(([kind,href,label])=>`<a class="socialBtn" data-social="${kind}" href="${e(href)}" aria-label="${label}" title="${label}" ${ext}><img class="socialImg" src="${socialIcons[kind]}" width="28" height="28" alt=""></a>`).join('');
+   ...(s.whatsapp?[['wa','whatsapp',baseChat,'WhatsApp']]:[]),
+   ['fb','facebook',s.facebook,'Facebook'],
+   ['ms','messenger',s.messenger,'Messenger'],
+   ...(s.instagram?[['Instagram','instagram',s.instagram,'Instagram']]:[]),
+   ...(s.tiktok?[['Music2','tiktok',s.tiktok,'TikTok']]:[])
+  ].filter(([,,href])=>href);
+  if(mode==='dock')return list.map(([,kind,href,label])=>`<a class="socialBtn" data-social="${kind}" href="${e(href)}" aria-label="${label}" title="${label}" ${ext}><img class="socialImg" src="${socialIcons[kind]}" width="28" height="28" alt=""></a>`).join('');
+  return list.map(([sym,kind,href,label])=>`<a class="socialMono" data-social="${kind}" href="${e(href)}" aria-label="${label}" title="${label}" ${ext}>${icon(sym,18)}</a>`).join('');
  };
  function footer(){
-  return `<footer><div class="wrap"><div class="footGrid"><div>${pic(s.logo,s.brand)}<p>${T('ტრანსფერები და ერთდღიანი ტურები იტალიაში ქართულად.')}</p><div class="socialRow">${social()}</div></div>
+  return `<footer><div class="wrap"><div class="footGrid"><div>${pic(s.logo,s.brand)}<p>${T('ტრანსფერები და ერთდღიანი ტურები იტალიაში ქართულად.')}</p><div class="socialMonoRow">${social('mono')}</div></div>
    <div><p class="footTitle">${T('მოგზაურობა')}</p><a href="/tours">${T('იტალიის ტურები')}</a><a href="/tours?group=walk">${T('ექსკურსიები')}</a><a href="/destinations">${T('მიმართულებები')}</a><a href="/saved">${T('რჩეულები')}</a></div>
    <div><p class="footTitle">${e(s.brand)}</p>${navItems.slice(2).map(([p,l])=>`<a href="${p}">${e(l)}</a>`).join('')}${adminLink()}</div>
    <div><p class="footTitle">${T('დაგვიკავშირდი')}</p><p>${icon('MapPin')}${e(s.address)}</p>${phone()}<a href="${e(baseChat)}" ${ext}>${icon(mark)}${msg}</a>${secondary}${request()}</div></div>
@@ -461,6 +462,7 @@ export function portal(model,url,saved=[]){
  function messageText(v){
   const copy={...v};
   if(copy.date&&/^\d{4}-\d{2}-\d{2}$/.test(copy.date))copy.date=copy.date.split('-').reverse().join('.');
+  if(copy.returnDate&&/^\d{4}-\d{2}-\d{2}$/.test(copy.returnDate))copy.returnDate=copy.returnDate.split('-').reverse().join('.');
   const fields={guestName:T('სახელი'),guestPhone:T('ტელეფონი'),from:T('საიდან'),to:T('სად'),city:T('მიმართულება'),flight:T('რეისი'),time:T('დრო'),date:T('სასურველი თარიღი'),returnDate:T('დაბრუნება'),people:T('ზრდასრული'),children:T('ბავშვი (0–18)'),nights:T('ღამე'),notes:T('სურვილები')};
   if(copy.direction){
    fields.time=(copy.direction==='arrival'?T('ჩამოფრენის დრო'):T('გასვლის დრო'))+' ('+T('იტალიის დროით')+')';
@@ -502,11 +504,10 @@ export function portal(model,url,saved=[]){
   if(current)return detail(current);
   if(service?.icon==='car'){
    const initialDate=date>=italyToday()?date:'';
-   const initialValues={direction:'arrival',from:'Roma Fiumicino (FCO)',to:T('რომი, ცენტრი'),date:initialDate,people:String(people),children:'0',bags:'0'};
-   const previewText=messageText(initialValues);
-   const initialWaHref=number?baseChat+'?text='+encodeURIComponent(previewText):baseChat;
+   const initialValues={direction:'arrival',from:'Roma Fiumicino (FCO)',to:'',date:initialDate,people:String(people),children:'0',bags:'0'};
+   const initialWaHref=number?baseChat+'?text='+encodeURIComponent(messageText(initialValues)):baseChat;
    return heading(service.title,s.servicesHeading,'/services')+
-    ride(service,{T,e,icon,counter,date:initialDate,people,phone,ext,number,msg,mark,directChat:chat(service.title,initialDate,people),previewText,initialWaHref,sendHint});
+    ride(service,{T,e,icon,counter,date:initialDate,people,phone,ext,number,msg,mark,directChat:chat(service.title,initialDate,people),initialWaHref,sendHint});
   }
   if(service)return `${heading(service.title,s.servicesHeading,'/services')}<div class="pair inquiry"><div>${pic(service.icon==='hotel'?'/img/room2.webp':s.cover,service.title)}${phone()}${contact()}</div>${quote()}</div>`;
   switch(path){
@@ -541,7 +542,7 @@ export function portal(model,url,saved=[]){
       <h1>${T('დაგვიკავშირდი')}</h1>
       <p>${e(s.brand)} · ${e(s.address)}</p>
       <div class="contactStack">${primaryCall}${primaryWa}${secondCall}${secondWa}</div>
-      <div class="contactSocialWrap"><div class="socialRow">${social()}</div></div>
+      <div class="contactSocialWrap"><div class="socialRow">${social('dock')}</div></div>
      </div>
     </section>${questions()}`;
    }
