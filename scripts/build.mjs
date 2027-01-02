@@ -31,7 +31,7 @@ const icons={name:'icons',setup(b){
  b.onLoad({filter:/.*/,namespace:'icons'},()=>({loader:'json',contents:JSON.stringify(paths)}));
 }};
 const assets={'/phosphor-LICENSE.txt':['text/plain',(await readFile(phosphor+'/LICENSE')).toString('base64')]};
-const types={'.jpg':'image/jpeg','.webp':'image/webp','.woff2':'font/woff2','.txt':'text/plain'};
+const types={'.jpg':'image/jpeg','.png':'image/png','.ico':'image/x-icon','.webp':'image/webp','.woff2':'font/woff2','.txt':'text/plain'};
 for(const file of await readdir('public',{recursive:true})){
  const rel=file.split(path.sep).join('/');
  const type=types[path.extname(rel)];
@@ -72,7 +72,7 @@ const licenses=['/fonts/greatvibes-LICENSE.txt','/fonts/noto-LICENSE.txt','/phos
 const safe=value=>JSON.stringify(value).replaceAll('<','\\u003c');
 await writeFile('dist/index.html',`<!doctype html>
 <html lang="ka"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ტრანსფერები და ერთდღიანი ტურები იტალიაში | Roma &amp; Transfer</title><style>${css}</style></head>
+<title>ტრანსფერები და ერთდღიანი ტურები იტალიაში | Roma &amp; Transfer</title><link rel="icon" type="image/png" href="${dataURL('/img/favicon-32.png')}"><style>${css}</style></head>
 <body><div id="root"></div>
 <script type="application/json" id="assets">${safe(images)}</script>
 <script type="application/json" id="state">${safe({...state,offline:true})}</script>
