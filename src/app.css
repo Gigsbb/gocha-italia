@@ -1113,3 +1113,115 @@ dialog.filterSheet:not(.viewer){max-width:100%;max-height:90dvh}
  .offerHeading h2{font-size:1.14rem}
  .offerBox .options{gap:7px}
 }
+
+/* Crisp bordered outline buttons ("კანტები") for Call & WhatsApp across booking, hero, banner, and service views */
+.offerBox .options a{
+ border:1.5px solid var(--offerLine);
+ border-radius:12px;
+ min-height:46px;
+ padding:8px 14px;
+ font-weight:650;
+ transition:background-color 180ms ease,border-color 180ms ease,color 180ms ease,transform 160ms cubic-bezier(.23,1,.32,1);
+}
+.offerBox .options a[href^="tel:"]{
+ border-color:var(--offer);
+ color:var(--offer);
+}
+.offerBox .options a[href^="https://wa.me/"]{
+ border-color:var(--wa-border);
+ color:var(--wa-text);
+}
+.offerBox .options a[href^="tel:"]:is(:hover,:focus-visible){
+ background:var(--offerTint);
+ border-color:var(--offer);
+}
+.offerBox .options a[href^="https://wa.me/"]:is(:hover,:focus-visible){
+ background:var(--wa-wash);
+ border-color:var(--wa);
+}
+.hero .contactRow{gap:10px;flex-wrap:wrap}
+.hero .contactRow a,.hero .contactRow button{
+ border:1.5px solid rgba(255,255,255,.32);
+ border-radius:12px;
+ min-height:44px;
+ padding:8px 18px;
+ background:rgba(3,24,49,.34);
+ backdrop-filter:blur(8px);
+ font-weight:600;
+ transition:background-color 180ms ease,border-color 180ms ease,color 180ms ease,transform 160ms cubic-bezier(.23,1,.32,1);
+}
+.hero .contactRow>*+a::before{display:none}
+.hero .contactRow a[href^="https://wa.me/"]{
+ border-color:rgba(119,255,175,.48);
+ background:rgba(9,56,36,.42);
+}
+.hero .contactRow a[href^="tel:"]:is(:hover,:focus-visible),
+.hero .contactRow button:is(:hover,:focus-visible){
+ border-color:var(--gold);
+ background:rgba(248,189,88,.16);
+ color:#fff;
+}
+.hero .contactRow a[href^="https://wa.me/"]:is(:hover,:focus-visible){
+ border-color:var(--wa);
+ background:rgba(37,211,102,.20);
+ color:#b5ffd1;
+}
+.banner .flex{gap:12px}
+.banner .flex a:not(.btn){
+ border:1.5px solid rgba(255,255,255,.30);
+ border-radius:12px;
+ min-height:46px;
+ padding:10px 18px;
+ font-weight:600;
+ background:rgba(255,255,255,.04);
+ transition:background-color 180ms ease,border-color 180ms ease,color 180ms ease,transform 160ms cubic-bezier(.23,1,.32,1);
+}
+.banner .flex a[href^="https://wa.me/"]:not(.btn){
+ border-color:rgba(119,255,175,.45);
+ background:rgba(37,211,102,.08);
+}
+.banner .flex a[href^="tel:"]:not(.btn):is(:hover,:focus-visible){
+ border-color:var(--gold);
+ background:rgba(248,189,88,.14);
+ color:var(--gold);
+}
+.banner .flex a[href^="https://wa.me/"]:not(.btn):is(:hover,:focus-visible){
+ border-color:var(--wa);
+ background:rgba(37,211,102,.18);
+ color:#b5ffd1;
+}
+.rideContact a[href^="https://wa.me/"],
+.inquiry>div a[href^="tel:"],
+.inquiry>div a[href^="https://wa.me/"]:not(.btn){
+ display:inline-flex;align-items:center;justify-content:center;gap:8px;
+ border:1.5px solid var(--line);
+ border-radius:12px;
+ min-height:44px;
+ padding:9px 16px;
+ font-weight:600;
+ background:var(--surface);
+ transition:background-color 180ms ease,border-color 180ms ease,color 180ms ease,transform 160ms cubic-bezier(.23,1,.32,1);
+}
+.rideContact a[href^="https://wa.me/"],
+.inquiry>div a[href^="https://wa.me/"]:not(.btn){
+ border-color:var(--wa-border);
+ color:var(--wa-text);
+}
+.inquiry>div a[href^="tel:"]:is(:hover,:focus-visible){
+ border-color:var(--accent);
+ background:var(--soft);
+ color:var(--accent);
+}
+.rideContact a[href^="https://wa.me/"]:is(:hover,:focus-visible),
+.inquiry>div a[href^="https://wa.me/"]:not(.btn):is(:hover,:focus-visible){
+ border-color:var(--wa);
+ background:var(--wa-wash);
+}
+:is(.offerBox .options a,.hero .contactRow a,.hero .contactRow button,.banner .flex a:not(.btn),.rideContact a[href^="https://wa.me/"],.inquiry>div a:not(.btn)):active{
+ transform:scale(.98);
+}
+@media(max-width:550px){
+ .hero .contactRow{gap:8px}
+ .hero .contactRow a,.hero .contactRow button{padding:8px 13px;font-size:.86rem}
+ .banner .flex a:not(.btn){flex:1 1 auto;justify-content:center;padding:10px 14px}
+}
