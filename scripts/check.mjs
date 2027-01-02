@@ -413,16 +413,16 @@ test('Public and admin typography use the same local families, weights and numer
  }
 })
 
-test('Airport transfer, weekly picker and mobile catalogue controls',async()=>{
+test('Airport transfer, date field and mobile catalogue controls',async()=>{
  const html=await (await get('/services/car?date=2060-02-28&people=4')).text()
  assert.match(html,/data-dir="arrival"/)
  assert.match(html,/data-dir="departure"/)
  assert.match(html,/name="people"[^>]+value="4"/)
  assert.match(html,/name="bags"[^>]+value="0"/)
  assert.match(html,/name="seat"/)
- assert.equal((html.match(/data-day="/g)||[]).length,7)
- assert.match(html,/data-day="2060-02-29"/)
- assert.match(html,/data-day="2060-03-01"/)
+ assert.doesNotMatch(html,/rideCalendar|data-day="/)
+ assert.match(html,/type="date"[^>]+name="date" value="2060-02-28"/)
+ assert.match(html,/data-date-label>28\.02\.2060/)
  const catalog=await (await get('/tours?min=25&max=119')).text()
  assert.match(catalog,/data-action="filters"/)
  assert.match(catalog,/name="min" value="25"/)

@@ -34,33 +34,7 @@ export function itinerary(x,blocks,{T,e,action,duration}){
 }
 
 export const italyToday=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Rome'}).format(new Date());
-export function shiftDay(iso,offset){
- const d=new Date(iso+'T12:00:00Z');
- d.setUTCDate(d.getUTCDate()+offset);
- return d.toISOString().slice(0,10);
-}
-export function week(start,selected,lang,T){
- const now=italyToday();
- const fmt=(iso,opts)=>{
-  const day=new Date(iso+'T12:00Z');
-  if(lang!=='ka')return new Intl.DateTimeFormat(lang,{timeZone:'UTC',...opts}).format(day);
-  // Georgian is missing from some mobile browsers' Intl locale data.
-  const name='იანვარი თებერვალი მარტი აპრილი მაისი ივნისი ივლისი აგვისტო სექტემბერი ოქტომბერი ნოემბერი დეკემბერი'.split(' ')[day.getUTCMonth()];
-  if(opts.weekday)return ['კვი','ორშ','სამ','ოთხ','ხუთ','პარ','შაბ'][day.getUTCDay()];
-  return (opts.dateStyle?day.getUTCDate()+' ':'')+(opts.month==='short'?name.slice(0,3):name)+' '+day.getUTCFullYear();
- };
- const month=d=>fmt(d,{month:'short',year:'numeric'});
- const end=shiftDay(start,6);
- const title=month(start)===month(end)?fmt(start,{month:'long',year:'numeric'}):month(start)+' – '+month(end);
- const buttons=rep(7,i=>{
-  const day=shiftDay(start,i);
-  const short=day===now?T('დღეს'):day===shiftDay(now,1)?T('ხვალ'):fmt(day,{weekday:'short'});
-  return `<button type="button" data-day="${day}" aria-label="${fmt(day,{dateStyle:'full'})}" aria-pressed="${day===selected}"><span>${short}</span><b>${Number(day.slice(-2))}</b></button>`;
- });
- return {title,buttons};
-}
-export function ride(svc,{T,e,lang,action,icon,counter,date,people,mark,msg,phone}){
- const start=date||italyToday(),days=week(start,date,lang,T);
+export function ride(svc,{T,e,icon,counter,date,people,mark,msg,phone}){
  const direction=(key,label)=>`<button type="button" data-dir="${key}" aria-pressed="${key==='arrival'}">${label}</button>`;
  const summary=(key,label)=>`<div><span>${label}</span><b data-value="${key}">—</b></div>`;
  return `<form id="request" class="ride">
@@ -73,16 +47,9 @@ export function ride(svc,{T,e,lang,action,icon,counter,date,people,mark,msg,phon
    <label>${T('სად მიგიყვანოთ?')}<input required name="to" maxlength="100" pattern=".*\\S.*" placeholder="${T('მისამართი')}"></label>
   </div>
   <datalist id="airports"><option value="Roma Fiumicino (FCO)"></option><option value="Roma Ciampino (CIA)"></option></datalist>
-  <div class="rideCalendar">
-   <div class="weekTitle"><strong aria-live="polite">${days.title}</strong>
-    ${action('prev-week',T('წინა კვირა'),'ChevronLeft','round')}
-    ${action('next-week',T('შემდეგი კვირა'),'ChevronRight','round')}
-   </div>
-   <div class="weekDays">${days.buttons}</div>
-  </div>
   <div class="ridePair">
    <label>${T('თარიღი')}<span class="dateControl"><input type="date" min="${italyToday()}" name="date" value="${e(date)}">
-    <span aria-hidden="true">${icon('CalendarDays')}<span data-date-label>${date?date.split('-').reverse().join('.'):T('კალენდარი')}</span></span></span></label>
+    <span aria-hidden="true">${icon('CalendarDays')}<span data-date-label>${date?date.split('-').reverse().join('.'):T('დღე.თვე.წელი')}</span></span></span></label>
    <label><span data-clock>${T('ჩამოფრენის დრო')}</span><input name="time" type="time"></label>
   </div>
   <div class="ridePair">${counter('people',T('მგზავრები'),people)}${counter('bags',T('ჩემოდნები'),0)}</div>

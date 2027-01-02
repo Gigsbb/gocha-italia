@@ -943,7 +943,7 @@ a[href^="https://wa.me/"] :is(.contactIcon,svg){color:inherit}
 .serviceBar a:is(:hover,:focus-visible) svg{color:var(--ink)}
 .serviceBar a:is(:hover,:focus-visible){color:var(--accent)}
 
-/* Airport transfer and Italian calendar */
+/* Airport transfer */
 .ride{display:grid;grid-template-columns:minmax(0,1.26fr) minmax(0,1fr);background:var(--surface);border-radius:22px;box-shadow:var(--float);overflow:hidden}
 .rideFields,.rideReview{padding:clamp(20px,2.4vw,36px);display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
 .rideFields h1{font-size:1.65rem;margin:0}
@@ -953,15 +953,7 @@ a[href^="https://wa.me/"] :is(.contactIcon,svg){color:inherit}
 .ride button[aria-pressed=true],.filterSheet [aria-pressed=true]{background:#09203a;color:white;border-color:var(--gold)}
 .rideFields :is(input,.dateControl>span){height:48px}
 .rideFields input[type=time]{appearance:none}
-.weekTitle,.weekDays,.rideContact,.rideContact a,.rideReview a,.seat{display:flex;align-items:center;gap:8px}
-.weekTitle{margin-bottom:8px}
-.weekTitle strong{margin-right:auto}
-.weekTitle button,.weekDays button{border:1px solid var(--line)}
-.weekTitle button:disabled{opacity:.38;cursor:default}
-.weekDays button{flex:1;min-width:0;border-radius:12px;background:var(--page);padding:10px 0;font-size:.77rem}
-.weekDays span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.weekDays button[aria-pressed=true] span{color:var(--gold)}
-.weekDays b{font-size:1.2rem}
+.rideContact,.rideContact a,.rideReview a,.seat{display:flex;align-items:center;gap:8px}
 .ride .quantity{display:block;font-size:.9rem}
 .ride .quantity div{justify-content:space-between;margin-top:6px;border:1px solid var(--line);border-radius:10px;padding:4px 6px}
 .ride .quantity input{height:38px;font-weight:700}
@@ -1047,9 +1039,6 @@ dialog.filterSheet{width:min(100%,560px);margin:auto auto 0;padding:0;border-rad
  .rideEnds{grid-template-columns:minmax(0,1fr)}
  .ridePair{gap:9px}
  .rideFields .ridePair label{display:flex;flex-direction:column;justify-content:end;font-size:.82rem}
- .weekDays{gap:3px;overflow-x:auto;scrollbar-width:thin}
- .weekDays button{min-width:38px;font-size:.68rem}
- .weekDays b{font-size:1rem}
  .rideFields .dateControl>span{padding:8px;gap:4px;font-size:.81rem}
  .ride .quantity div{gap:0;padding:4px 2px}
  .ride .quantity input{width:30px}
@@ -1068,7 +1057,6 @@ dialog.filterSheet{width:min(100%,560px);margin:auto auto 0;padding:0;border-rad
  .rideFields{padding:12px}
  .ride .quantity .round{width:34px}
  .rideFields .dateControl svg{display:none}
- .weekDays button{min-width:34px}
  .directions button{font-size:.7rem}
 }
 
@@ -1087,5 +1075,4 @@ dialog.filterSheet:not(.viewer){max-width:100%;max-height:90dvh}
 .ride .directions [aria-pressed=true]:before{content:'✓';margin-right:5px}
 @media(max-width:375px){
  .ride .directions [aria-pressed=true]:before{display:none}
- .weekDays button{min-width:0}
 }

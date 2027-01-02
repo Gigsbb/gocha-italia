@@ -426,7 +426,7 @@ export function portal(model,url,saved=[]){
  function inner(){
   if(current)return detail(current);
   if(service?.icon==='car')return heading(service.title,s.servicesHeading,'/services')+
-   ride(service,{T,e,lang,action,icon,counter,date:date>=italyToday()?date:'',people,mark,msg,phone})+
+   ride(service,{T,e,icon,counter,date:date>=italyToday()?date:'',people,mark,msg,phone})+
    `<div class="rideContact"><p>${e(service.body)}</p>${contact()}</div>`;
   if(service)return `${heading(service.title,s.servicesHeading,'/services')}<div class="pair inquiry"><div>${pic(service.icon==='hotel'?'/img/room2.webp':s.cover,service.title)}${phone()}${contact()}</div>${quote()}</div>`;
   switch(path){

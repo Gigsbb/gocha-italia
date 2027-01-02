@@ -1,4 +1,4 @@
-import {week,shiftDay,italyToday,filterSheet} from './journey.js';
+import {italyToday,filterSheet} from './journey.js';
 import {language,translator,countText} from './locales.js';
 import {portal,icon,action,total,today,e} from './view.js';
 import {slideIndex,swipeStep} from './catalog.js';
@@ -203,14 +203,6 @@ async function copy(text){
  try{await navigator.clipboard.writeText(text);return true}
  catch{const field=document.createElement('textarea');field.value=text;(open()?dialog():document.body).append(field);field.select();const done=document.execCommand?.('copy');field.remove();return done}
 }
-function showWeek(form,start){
- const now=italyToday(),selected=form.elements.date.value;
- start=start<now?now:start;
- const days=week(start,selected,lang,T);
- $('.weekTitle strong',form).textContent=days.title;
- $('.weekDays',form).innerHTML=days.buttons;
- $('[data-action=prev-week]',form).disabled=start===now;
-}
 function refreshRide(form,v){
  const arrival=v.direction==='arrival';
  each('[data-dir]',b=>b.setAttribute('aria-pressed',String(b.dataset.dir===v.direction)),form);
@@ -222,20 +214,11 @@ function refreshRide(form,v){
  }
  $('[data-clock]',form).textContent=T(arrival?'ჩამოფრენის დრო':'გასვლის დრო');
  $('[data-seat]',form).hidden=!v.seat;
+ form.elements.date.min=italyToday();
  each('[data-value]',node=>{
   const key=node.dataset.value,val=v[key]?.trim();
   node.textContent=val?(key==='date'?val.split('-').reverse().join('.'):val):'—';
  },form);
- const now=italyToday();
- form.elements.date.min=now;
- const first=$('[data-day]',form).dataset.day;
- if(first<now||v.date&&!Array.from(form.querySelectorAll('[data-day]')).some(b=>b.dataset.day===v.date)){
-  showWeek(form,v.date||now);
- }else{
-  each('[data-day]',b=>b.setAttribute('aria-pressed',String(b.dataset.day===v.date)),form);
-  $('[data-action=prev-week]',form).disabled=first===now;
- }
- if(!v.date)$('[data-date-label]',form).textContent=T('კალენდარი');
 }
 function showStop(button){
  const section=button.closest('.journey');
@@ -375,11 +358,10 @@ document.addEventListener('click',async ev=>{
   form.elements[key].value=key==='group'?'trips':'';
   filter(form);return;
  }
- const rideButton=target.closest('[data-day],[data-dir]');
+ const rideButton=target.closest('[data-dir]');
  if(rideButton){
-  const {form,dataset}=rideButton,{from,to,date,direction}=form.elements;
-  if(dataset.day)date.value=date.value===dataset.day?'':dataset.day;
-  else if(dataset.dir!==direction.value){
+  const {form,dataset}=rideButton,{from,to,direction}=form.elements;
+  if(dataset.dir!==direction.value){
    direction.value=dataset.dir;
    [from.value,to.value]=[to.value,from.value];
    form.elements.time.value='';
@@ -412,8 +394,6 @@ document.addEventListener('click',async ev=>{
    const rail=$('.landmarks',b.closest('.journey'));
    showStop($('[aria-pressed=true]',rail).nextElementSibling||rail.firstElementChild);break;
   }
-  case 'prev-week':case 'next-week':
-   showWeek(b.form,shiftDay($('[data-day]',b.form).dataset.day,b.dataset.action==='prev-week'?-7:7));break;
   case 'filters':{
    const form=$('#filters');
    modal(filterSheet(form,T,e),'filterSheet',T('ფილტრები'));
