@@ -1114,6 +1114,18 @@ dialog.filterSheet{width:min(100%,560px);margin:auto auto 0;padding:0;border-rad
 #sheetForm select{height:48px;padding-block:6px}
 .sheetSelects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 dialog.filterSheet:not(.viewer){max-width:100%;max-height:90dvh}
+@media(min-width:761px){
+ dialog.filterSheet:not(.viewer){
+  width:min(92vw,560px);margin:auto;
+  border-radius:22px;max-height:min(86dvh,720px);
+  border:1px solid var(--line);
+  box-shadow:0 24px 64px rgba(3,24,49,.28);
+ }
+ .filterSheet:before{display:none}
+ .filterSheet .close{top:18px;right:18px}
+ #sheetForm{padding:24px 26px 0;gap:18px}
+ .sheetActions{padding:16px 0 22px}
+}
 @media(max-width:470px){
  .sheetSelects{grid-template-columns:minmax(0,1fr)}
  .sheetActions{gap:8px;font-size:.8rem}
