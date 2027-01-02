@@ -1,4 +1,5 @@
 import {italyToday,filterSheet} from './journey.js';
+import {openCalendar,closeCalendar,isCalendarOpen,isInsideCalendar} from './calendar.js';
 import {language,translator,countText} from './locales.js';
 import {portal,icon,action,total,today,e} from './view.js';
 import {slideIndex,swipeStep} from './catalog.js';
@@ -113,6 +114,7 @@ function remember(){
 }
 function load(restore=false,state=history.state||{}){
  renderedURL=location.href;
+ closeCalendar();
  clearInterval(timer);
  const requested=href().searchParams.get('lang');
  if(requested)memorizeLanguage(requested);
@@ -338,7 +340,16 @@ document.addEventListener('focusin',ev=>{
 document.addEventListener('click',async ev=>{
  const target=ev.target;
  if(!target.closest('.searchBox'))hideSuggest();
- if(target.closest('.when input,.dateControl input')){try{target.showPicker?.()}catch{}}
+ if(isCalendarOpen()&&!isInsideCalendar(target)&&!target.closest('.when,.dateControl'))closeCalendar();
+ const dateWrap=target.closest('.when,.dateControl');
+ if(dateWrap){
+  const dateInput=$('input[type=date]',dateWrap);
+  if(dateInput){
+   ev.preventDefault();
+   openCalendar(dateInput,lang);
+   return;
+  }
+ }
  if(target===dialog()){
   const box=target.getBoundingClientRect();
   if(ev.clientX<box.left||ev.clientX>box.right||ev.clientY<box.top||ev.clientY>box.bottom)target.close();
@@ -416,7 +427,7 @@ document.addEventListener('click',async ev=>{
   case 'theme':theme(document.documentElement.dataset.theme!=='dark');store('mode',document.documentElement.dataset.theme);break;
   case 'menu':modal('<h2>'+T('მენიუ')+'</h2>'+view.menu(),'',T('მენიუ'));break;
   case 'search':modal('<h2>'+T('ძებნა')+'</h2>'+view.searchBox(true),'finder',T('ძებნა'));break;
-  case 'close':dialog().close();break;
+  case 'close':closeCalendar();dialog().close();break;
   case 'next':turn(1);break;
   case 'prev':turn(-1);break;
   case 'slide':showSlide(+b.dataset.index);break;
@@ -443,7 +454,10 @@ document.addEventListener('click',async ev=>{
 document.addEventListener('keydown',ev=>{
  const t=ev.target.closest?ev.target:document.activeElement;
  if(ev.key==='Escape'){
-  if(open()){
+  if(isCalendarOpen()){
+   ev.preventDefault();
+   closeCalendar();
+  }else if(open()){
    ev.preventDefault();
    dialog().close();
   }else if(t.closest('[data-search]')){
@@ -451,6 +465,9 @@ document.addEventListener('keydown',ev=>{
    hideSuggest();
   }
   return;
+ }
+ if(t.type==='date'&&t.closest('.when,.dateControl')&&(ev.key==='Enter'||ev.key===' ')){
+  ev.preventDefault();openCalendar(t,lang);return;
  }
  if(t.closest('[data-search]')&&(t.name==='q'||t.closest('.suggest'))&&['ArrowDown','ArrowUp'].includes(ev.key)){
   if(t.name==='q'&&$('.suggest',t.form).hidden)suggest(t);

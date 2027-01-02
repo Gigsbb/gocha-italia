@@ -82,7 +82,7 @@ export function portal(model,url,saved=[]){
  const nav=navItems.map(([p,l])=>`<a href="${p}"${active(p)}>${e(l)}</a>`).join('');
  const menu=()=>`<nav class="menuLinks">${nav}<a href="/saved">${T('რჩეულები')} (${shortlist.length})</a>${adminLink()}</nav>${contact('btn wide')}`;
  const adminLink=()=>model.adminPath?`<a href="${e(model.adminPath)}">${T('მართვის პანელი')}</a>`:'';
- const flag=code=>`<img class="countryFlag" src="${flagImages[code]}" width="24" height="16" alt="">`;
+ const flag=code=>`<img class="countryFlag" src="${flagImages[code]}" width="20" height="20" alt="">`;
  function header(){
   return `<header><div class="wrap top">
    <a class="brand${s.logo==='/img/roma-transfer.jpg'||s.logo==='/img/gocha.jpg'?'':' custom'}" href="/">${pic(s.logo,s.brand,'')}</a>
@@ -90,10 +90,10 @@ export function portal(model,url,saved=[]){
    <div class="tools">
     <div class="language">
      <button id="language" type="button" aria-expanded="false" aria-controls="languageList" value="${lang}" aria-label="${T('ენა')} · ${languages[lang]}">
-      ${flag(lang)}<span>${lang.toUpperCase()}</span>${icon('ChevronDown')}
+      ${flag(lang)}<span>${lang.toUpperCase()}</span>${icon('ChevronDown',16)}
      </button>
      <div id="languageList" role="group" aria-label="${T('ენა')}" hidden>
-      ${Object.entries(languages).map(([code,name])=>`<button type="button" data-locale="${code}" lang="${code}" aria-pressed="${code===lang}">${flag(code)}<span>${name}</span><small>${code.toUpperCase()}</small>${code===lang?icon('Check'):''}</button>`).join('')}
+      ${Object.entries(languages).map(([code,name])=>`<button type="button" data-locale="${code}" lang="${code}" aria-pressed="${code===lang}">${flag(code)}<span>${name}</span>${code===lang?icon('Check',16):''}</button>`).join('')}
      </div>
     </div>
     ${action('theme',T('ღია ან მუქი თემა'),'Moon')}
