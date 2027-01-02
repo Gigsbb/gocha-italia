@@ -449,3 +449,40 @@ test('A tour can be saved and edited with a plain route and no optional location
  assert.equal((await save(next)).status,200)
  assert.match(await page(),/მოედანზე\.<\/p><\/div><div><p>შემდეგ სანაპიროს/)
 })
+
+test('Translation is owner-only and only applies to changed source fields',async()=>{
+ const {translatedCopy}=await import('../src/translate.js')
+ const batch=[{lang:'it',text:'რომი'}]
+ assert.equal((await request('/api/translate',JSON.stringify({batch}),{})).status,403)
+ assert.equal((await request('/api/translate',JSON.stringify({batch:[{lang:'ka',text:'რომი'}]}))).status,400)
+ assert.equal((await request('/api/translate',JSON.stringify({batch}))).status,503)
+ const original={title:'ძველი',body:'აბზაცი',price:'45 €',translations:{en:{title:'Old',body:'Manual'}}}
+ const draft={...original,title:'რომი',price:'90 €',translations:{en:{title:'Rome',body:'Manual'}}}
+ const updated=await translatedCopy('tours',original,draft,async (path,{batch})=>{
+  assert.equal(path,'translate')
+  assert.deepEqual(batch.map(x=>x.lang),['ru','it'])
+  assert.ok(batch.every(x=>x.text==='რომი'))
+  return {texts:['Рим','Roma']}
+ })
+ assert.equal(updated.translations.en.body,'Manual')
+ assert.equal(updated.translations.en.title,'Rome')
+ assert.equal(updated.translations.it.title,'Roma')
+ assert.equal(updated.translations.ru.title,'Рим')
+ assert.equal(original.translations.en.title,'Old')
+ await translatedCopy('tours',updated,{...updated,price:'95 €'},()=>assert.fail('Price sent to AI'))
+ const multi=await translatedCopy('posts',{}, {body:'რომი\n\nრომი'},async (path,{batch})=>{
+  assert.equal(batch.length,3)
+  return {texts:['Rome','Рим','Roma']}
+ })
+ assert.equal(multi.translations.en.body,'Rome\n\nRome')
+})
+test('Quote requests collect contact and party details without email',async()=>{
+ for(const path of ['/services/car','/contact']){
+  const html=await (await get(path)).text()
+  for(const field of ['guestName','guestPhone','people','children','notes','date'])assert.ok(html.includes('name="'+field+'"'))
+  assert.doesNotMatch(html,/type="email"|mailto:/)
+ }
+ const tour=await (await get('/tours/rome')).text()
+ assert.match(tour,/class="booking offerBox"/)
+ assert.match(tour,/მოითხოვე შეთავაზება/)
+})

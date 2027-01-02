@@ -1158,5 +1158,75 @@
   "Show results",
   "Показать",
   "Mostra risultati"
+ ],
+ "მოითხოვე შეთავაზება": [
+  "Request a quote",
+  "Запросить предложение",
+  "Richiedi un preventivo"
+ ],
+ "დარეკვა": [
+  "Call",
+  "Позвонить",
+  "Chiama"
+ ],
+ "ფასის გადამოწმება": [
+  "Check price",
+  "Уточнить цену",
+  "Verifica il prezzo"
+ ],
+ "ფასი განახლდა": [
+  "Price updated",
+  "Цена обновлена",
+  "Prezzo aggiornato"
+ ],
+ "ფასი შეიძლება შეიცვალოს. გამგზავრებამდე გადაამოწმე გოჩასთან.": [
+  "Prices may change. Check with Gocha before your trip.",
+  "Цены могут измениться. Уточните стоимость у Гочи перед поездкой.",
+  "I prezzi possono cambiare. Chiedi conferma a Gocha prima del viaggio."
+ ],
+ "სახელი": [
+  "Name",
+  "Имя",
+  "Nome"
+ ],
+ "ტელეფონი": [
+  "Phone",
+  "Телефон",
+  "Telefono"
+ ],
+ "ზრდასრული": [
+  "Adults",
+  "Взрослые",
+  "Adulti"
+ ],
+ "ბავშვი (0–18)": [
+  "Children (0–18)",
+  "Дети (0–18)",
+  "Bambini (0–18)"
+ ],
+ "სასტუმრო, სურვილები ან კითხვა": [
+  "Hotel, requests or questions",
+  "Отель, пожелания или вопросы",
+  "Hotel, richieste o domande"
+ ],
+ "გაგზავნა WhatsApp-ზე": [
+  "Send via WhatsApp",
+  "Отправить в WhatsApp",
+  "Invia su WhatsApp"
+ ],
+ "WhatsApp-ში გაიხსნება მზა შეტყობინება. დააჭირე „გაგზავნას“.": [
+  "Your message will open in WhatsApp. Tap Send.",
+  "В WhatsApp откроется готовое сообщение. Нажмите «Отправить».",
+  "Si aprirà il messaggio in WhatsApp. Tocca Invia."
+ ],
+ "ბავშვების ფასს გოჩა დაგიდასტურებს.": [
+  "Gocha will confirm the price for children.",
+  "Гоча уточнит стоимость для детей.",
+  "Gocha confermerà il prezzo per i bambini."
+ ],
+ "გთხოვთ, დამიდასტუროთ მიმდინარე ფასი.": [
+  "Please confirm the current price.",
+  "Подтвердите, пожалуйста, актуальную цену.",
+  "Potresti confermare il prezzo attuale?"
  ]
 }

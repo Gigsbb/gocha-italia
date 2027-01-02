@@ -1,3 +1,4 @@
+import {runTranslations} from './translate.js';
 import {withLanguages,validTranslations} from './seed-languages.js';
 import {language} from './locales.js';
 import {portal} from './view.js';
@@ -87,6 +88,14 @@ async function handle(req,env){
  const admin=path==='/admin', owner=isOwner(req,env);
  if(path.startsWith('/api/')){
   if(!owner||req.headers.get('origin')!==url.origin||req.headers.get('x-site-editor')!=='1')return json({},403);
+  if(req.method==='POST'&&path==='/api/translate'){
+   if(req.headers.get('content-type')!=='application/json')return json({},415);
+   const {batch}=await req.json().catch(()=>null)||{};
+   if(!Array.isArray(batch)||!batch.length||batch.length>12||batch.some(x=>!['en','it','ru'].includes(x?.lang)||!hasText(x.text,300)))return json({},400);
+   if(!env.AI)return json({error:'თარგმნის სერვისი მიუწვდომელია.'},503);
+   try{return json({texts:await runTranslations(env.AI,batch)})}
+   catch{return json({error:'თარგმნა ვერ დასრულდა. სცადე ხელახლა ან გამორთე ავტომატური თარგმნა.'},502)}
+  }
   if(req.method==='POST'&&path==='/api/content')return save(req,env);
   if(req.method==='POST'&&path==='/api/upload')return upload(req,env);
   return json({},405);

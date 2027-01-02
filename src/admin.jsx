@@ -1,3 +1,5 @@
+import {translatedCopy} from './translate.js';
+import {italyToday} from './journey.js';
 import {CropPhoto,SortGrip,PriceGrid,Notice} from './admin-tools';
 import {Crop,TableProperties} from './admin-icons';
 import {portal} from './view.js';
@@ -150,7 +152,9 @@ function DraftPreview({kind,value,data,locale,dismiss}){
  </dialog>
 }
 
-function Editor({kind,item,data,onSave,onClose,busy}){
+function Editor({kind,item,data,onSave,onClose,busy:saving}){
+ const [automatic,setAutomatic]=useState(true),[translating,setTranslating]=useState(false);
+ const busy=saving||translating;
  const [value,set]=useState(item),[uploading,upload]=useState(''),[error,showError]=useState('');
  const ref=useRef(),collection=sections.includes(kind),tour=kind==='tours',postItem=kind==='posts',service=kind==='services',faq=kind==='faq',slide=kind==='slides';
  const [preview,setPreview]=useState(false);
@@ -204,14 +208,23 @@ function Editor({kind,item,data,onSave,onClose,busy}){
   }
   if(kind==='home')copy.interval=Number(copy.interval);
   if(slide&&!copy.image)return showError('აირჩიე ან ატვირთე ფოტო.');
-  try{await onSave(copy)}catch(err){showError(err.message)}
+  try{
+   let ready=copy;
+   if(automatic&&fields[kind]){
+    setTranslating(true);
+    ready=await translatedCopy(kind,item,copy,post);
+   }
+   await onSave(ready);
+  }catch(err){showError(err.message)}finally{setTranslating(false)}
  }
  const display=locale==='ka'?value:{...value,...value.translations?.[locale]};
  const close=()=>{if(!busy&&!uploading&&(!dirty||confirm('დახურო ცვლილებების შენახვის გარეშე?')))onClose()};
- return <dialog ref={ref} className="editor" onCancel={e=>{e.preventDefault();close()}}><form onSubmit={submit}>
+ return <dialog ref={ref} className="editor" aria-busy={busy} onCancel={e=>{e.preventDefault();close()}}><form onSubmit={submit} inert={busy?true:undefined}>
  <div className="row editorTop"><h2>{isNew?pages[kind][2]:pages[kind][0]}</h2><button type="button" onClick={close} aria-label="დახურვა"><X size={18}/></button></div>
  {fields[kind]&&<div className="languageEditor">
   <div role="group" aria-label="ტექსტის ენა">{Object.entries(languages).map(([code,label])=><button type="button" key={code} aria-pressed={locale===code} onClick={()=>changeLocale(code)} lang={code}><img src={flagImages[code]} alt="" width="21" height="14"/>{label}</button>)}</div>
+  <label className="check"><input type="checkbox" checked={automatic} onChange={e=>setAutomatic(e.target.checked)}/>ავტომატური თარგმნა</label>
+  {automatic&&<p>შენახვისას შეცვლილი ქართული ტექსტის თარგმანები განახლდება. იმავე დროს ხელით ჩასწორებული თარგმანი შენარჩუნდება.</p>}
   {locale!=='ka'&&<p>ცარიელ ველში ქართული ტექსტი გამოჩნდება. ფასი და ფოტოები ყველა ენისთვის საერთოა.</p>}
  </div>}
  {kind==='contacts'&&<>
@@ -280,7 +293,7 @@ function Editor({kind,item,data,onSave,onClose,busy}){
   {toggle('visible','გამოჩნდეს საიტზე')}
  </>}
  {preview&&<DraftPreview kind={kind} value={value} data={data} locale={locale} dismiss={()=>setPreview(false)}/>}
- <div className="editorFoot">{(tour||postItem||slide||kind==='guide'||kind==='about')&&<button type="button" disabled={(collection&&!value.image)||!!uploading} onClick={()=>setPreview(true)}><Eye size={18}/>წინასწარი ნახვა</button>}{error&&<div className="warning" role="alert">{error}</div>}<div className="row"><button type="button" onClick={close}>გაუქმება</button><button type="submit" disabled={busy||!!uploading} className="btn"><Save size={18}/>{busy?'ინახება…':'შენახვა'}</button></div></div>
+ <div className="editorFoot">{(tour||postItem||slide||kind==='guide'||kind==='about')&&<button type="button" disabled={(collection&&!value.image)||!!uploading} onClick={()=>setPreview(true)}><Eye size={18}/>წინასწარი ნახვა</button>}{error&&<div className="warning" role="alert">{error}</div>}<div className="row"><button type="button" onClick={close}>გაუქმება</button><button type="submit" disabled={busy||!!uploading} className="btn"><Save size={18}/>{translating&&!saving?'ითარგმნება…':busy?'ინახება…':'შენახვა'}</button></div></div>
  </form></dialog>
 }
 const summaries={
@@ -302,6 +315,13 @@ export default function Admin({model}){
   lock(true);warn('');notify('');
   try{
    const normalized=upgrade(next);
+   if(!restoring&&kind==='tours'){
+    const previous=new Map(data.tours.map(t=>[t.id,t]));
+    normalized.tours=normalized.tours.map(t=>{
+     const old=previous.get(t.id);
+     return old?.price===t.price&&old?.unit===t.unit?t:{...t,priceDate:t.price?italyToday():''};
+    });
+   }
    const {revision}=await post('content',{data:normalized,revision:rev});
    back(restoring?null:data);setRev(revision);set(normalized);edit(null);notify(restoring?'ცვლილება გაუქმდა':'შენახულია');
   }finally{lock(false)}

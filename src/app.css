@@ -1047,3 +1047,51 @@ dialog.filterSheet:not(.viewer){max-width:100%;max-height:90dvh}
 @media(max-width:375px){
  .ride .directions [aria-pressed=true]:before{display:none}
 }
+
+/* Quotes */
+.offerBox,.offerDialog,.quote{--offer:#087b58;--offerLine:#087b5855;--offerTint:#0c986b0c}
+[data-theme=dark] :is(.offerBox,.offerDialog,.quote){--offer:#39d7a6;--offerLine:#39d7a640;--offerTint:#39d7a615}
+.offerBox{padding:clamp(19px,2vw,28px);border-radius:19px}
+.offerBox h2{margin:0 0 5px;font-size:1.72rem;line-height:1.25}
+.offerBox:has(.priceQuery) h2{font-size:2.1rem}
+.offerBox p{font-size:.91rem;line-height:1.55;color:var(--muted)}
+.offerActions{padding:17px 0;margin:17px 0;border-block:1px solid var(--line)}
+.offerActions button,.quote .sendOffer{background:#087b58;color:#fff;min-height:52px;padding-inline:10px}
+.offerActions button:hover,.quote .sendOffer:hover{background:#066246;color:white}
+.offerBox .options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.offerBox .options a,.priceQuery,.chosenDate,.offerBox strong{display:flex;align-items:center;gap:7px}
+.offerBox .options a,.priceQuery{border:1px solid var(--offerLine);color:var(--offer);border-radius:11px;justify-content:center;font-weight:650;min-height:46px}
+.offerBox .options a:only-child{grid-column:1/-1}
+.offerBox .options a:hover,.priceQuery:hover{background:var(--offerTint);border-color:var(--offer)}
+.priceQuery{margin-top:14px;font-size:.89rem;background:var(--offerTint)}
+.offerBox strong,.offerBox .chosenDate{font-size:.84rem;margin-block:9px}
+.offerBox strong svg,.offerBox .chosenDate svg{color:var(--offer)}
+.offerDialog{width:min(94vw,574px);padding:26px}
+.offerDialog .quote{gap:15px}
+.offerHeading{border-bottom:1px solid var(--line);padding-bottom:14px}
+.offerHeading h2{font-size:1.3rem}
+.offerHeading p{font-size:.92rem;color:var(--muted);margin-top:4px}
+.requestPair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.requestPair label,.party .quantity>span{font-size:.89rem;font-weight:600}
+.requestPair input,.quote input{min-height:48px}
+.party .quantity{display:grid;grid-template-columns:1fr;align-content:end;gap:0}
+.party .quantity div{justify-content:space-between;border:1px solid var(--line);border-radius:10px;padding:2px 5px;margin-top:6px;background:var(--surface)}
+.party .quantity input{min-height:0;height:42px;text-align:center;font-weight:650}
+.party .quantity .round{width:42px;height:42px;border:0;background:none;color:var(--offer,var(--accent))}
+.party .quantity .round:hover{background:var(--soft)}
+.quote .sendOffer+small{margin-top:-5px;line-height:1.4}
+.quote textarea{resize:vertical;min-height:90px}
+.quote .sum strong{font-size:1rem;text-align:right}
+@media(max-width:550px){
+ .offerDialog{padding:20px 16px}
+ .offerDialog .quote{gap:12px}
+ .requestPair{gap:9px}
+ .requestPair:not(.party){grid-template-columns:minmax(0,1fr)}
+ .party .quantity div{padding:2px}
+ .party .quantity input{width:26px}
+ .party .quantity .round{width:36px}
+ .party .quantity>span{font-size:.8rem}
+ .offerBox .options a{font-size:.84rem}
+ .offerHeading h2{font-size:1.14rem}
+ .offerBox .options{gap:7px}
+}

@@ -46,7 +46,7 @@ function changeLanguage(code){
  if(code===lang)return;
  remember();
  const snapshot={...history.state,slide,scroll:scrollY,stay:$('.chips [aria-pressed=true]')?.dataset.city};
- const drafts=Array.from(document.querySelectorAll('.hero form,#booking,#request'),form=>[form.id,values(form)]);
+ const drafts=Array.from(document.querySelectorAll('.hero form,#request'),form=>[form.id,values(form)]);
  memorizeLanguage(code);
  const url=href();
  url.searchParams.set('lang',lang);
@@ -127,7 +127,6 @@ function load(restore=false,state=history.state||{}){
  if($('#filters'))activeFilters($('#filters'));
  if($('.ride'))updateBill($('.ride'));
  refreshSaved();
- if($('#booking'))updateBill($('#booking'));
  if($('.hero')){
   slide=state.slide||0;
   showSlide(slide);
@@ -256,18 +255,18 @@ function updateBill(form){
  const v=values(form);
  if(form.matches('.ride'))refreshRide(form,v);
  const sum=$('[data-total]',form);
- if(sum)sum.textContent=total(view.current,v.people,v.nights);
- const direct=$('.booking .options a[aria-label="WhatsApp"]');
- if(direct&&form.id==='booking')direct.href=view.chat(view.current.title+(v.nights?' · '+countText(lang,v.nights,'night'):''),v.date,v.people);
+ if(sum)sum.textContent=+v.children&&view.current?.unit==='person'?T('ბავშვების ფასს გოჩა დაგიდასტურებს.'):total(view.current,v.people,v.nights);
  if(form.elements.returnDate)form.elements.returnDate.min=v.date||today();
 }
 function increment(b,step){
  const field=$('input',b.parentElement),form=field.form;
- field.value=Math.min(field.name==='people'?50:365,Math.max(field.name==='bags'?0:1,+field.value+step));
+ field.value=Math.min(field.name==='nights'?365:50,Math.max(['bags','children'].includes(field.name)?0:1,+field.value+step));
  updateBill(form);
 }
 function ask(){
- modal(view.quote(view.current,view.service,$('#booking')?values($('#booking')):{}),'',T('მოთხოვნა'));
+ const inline=$('main #request');
+ if(inline){inline.scrollIntoView({block:'center'});inline.elements.guestName.focus({preventScroll:true});return}
+ modal(view.quote(view.current,view.service),'offerDialog',T('მოითხოვე შეთავაზება'));
 }
 function suggest(input){
  const panel=$('.suggest',input.form);
@@ -292,8 +291,13 @@ function filter(form){
 }
 function confirmMessage(form){
  const v=values(form);
+ const message=view.message(v);
+ if(settings.whatsapp){
+  window.location.assign(message);
+  return;
+ }
  lastForm={v,inline:!form.closest('dialog')};
- modal(view.message(v),'',T('შეტყობინება მზადაა'));
+ modal(message,'',T('შეტყობინება მზადაა'));
 }
 document.addEventListener('submit',ev=>{
  const form=ev.target;
@@ -308,7 +312,6 @@ document.addEventListener('submit',ev=>{
   dialog().close();
   go(dataURL('/tours',q),true);
  }
- else if(form.id==='booking')ask();
  else if(form.id==='request')confirmMessage(form);
 });
 document.addEventListener('change',ev=>{

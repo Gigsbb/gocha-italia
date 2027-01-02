@@ -1,12 +1,13 @@
 export const italyToday=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Rome'}).format(new Date());
-export function ride(svc,{T,e,icon,counter,date,people,mark,msg,phone}){
+export function ride(svc,{T,e,icon,counter,date,people,guestFields,party,sendButton,phone}){
  const direction=(key,label)=>`<button type="button" data-dir="${key}" aria-pressed="${key==='arrival'}">${label}</button>`;
  const summary=(key,label)=>`<div><span>${label}</span><b data-value="${key}">—</b></div>`;
- return `<form id="request" class="ride">
+ return `<form id="request" method="post" class="ride">
  <div class="rideFields">
   <div><h1>${e(svc.title)}</h1>${svc.price?`<strong>${e(svc.price)}</strong>`:''}</div>
   <input type="hidden" name="direction" value="arrival">
   <div class="directions">${direction('arrival',T('აეროპორტიდან'))}${direction('departure',T('აეროპორტამდე'))}</div>
+  ${guestFields}
   <div class="rideEnds">
    <label>${T('სად დაგხვდეთ?')}<input required name="from" maxlength="100" pattern=".*\\S.*" list="airports" placeholder="${T('აეროპორტი')}"></label>
    <label>${T('სად მიგიყვანოთ?')}<input required name="to" maxlength="100" pattern=".*\\S.*" placeholder="${T('მისამართი')}"></label>
@@ -17,7 +18,8 @@ export function ride(svc,{T,e,icon,counter,date,people,mark,msg,phone}){
     <span aria-hidden="true">${icon('CalendarDays')}<span data-date-label>${date?date.split('-').reverse().join('.'):T('დღე.თვე.წელი')}</span></span></span></label>
    <label><span data-clock>${T('ჩამოფრენის დრო')}</span><input name="time" type="time"></label>
   </div>
-  <div class="ridePair">${counter('people',T('მგზავრები'),people)}${counter('bags',T('ჩემოდნები'),0)}</div>
+  ${party(people)}
+  ${counter('bags',T('ჩემოდნები'),0)}
   <label class="seat"><input type="checkbox" name="seat" value="yes">${T('ბავშვის სავარძელი მჭირდება')}</label>
   <details><summary>${T('რეისის ნომერი')} · ${T('დამატებითი სურვილები')}</summary>
    <label>${T('რეისის ნომერი')}<input name="flight" maxlength="100"></label>
@@ -28,10 +30,9 @@ export function ride(svc,{T,e,icon,counter,date,people,mark,msg,phone}){
   <div class="ridePhoto"><img src="/img/roma.webp" alt=""><h2>${T('შენი მარშრუტი')}</h2></div>
   <div class="rideReview">
    <div class="rideStops">${summary('from',T('საიდან'))}${summary('to',T('სად'))}</div>
-   <div class="ridePair">${summary('date',T('თარიღი'))}${summary('time',T('იტალიის დროით'))}${summary('people',T('მგზავრები'))}${summary('bags',T('ჩემოდნები'))}</div>
+   <div class="ridePair">${summary('date',T('თარიღი'))}${summary('time',T('იტალიის დროით'))}${summary('people',T('ზრდასრული'))}${summary('children',T('ბავშვი (0–18)'))}${summary('bags',T('ჩემოდნები'))}</div>
    <b data-seat hidden>${T('ბავშვის სავარძელი მჭირდება')}</b>
-   <button class="btn wide">${icon(mark)}${msg==='WhatsApp'?T('ფასის გაგება WhatsApp-ზე'):T('შეტყობინების ნახვა')}</button>
-   <small>${T('თარიღსა და საბოლოო ფასს გოჩა დაგიდასტურებს.')}</small>
+   ${sendButton}
    ${phone()}
   </div>
  </aside></form>`;

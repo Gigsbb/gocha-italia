@@ -227,3 +227,5 @@ select{padding-right:38px;min-height:48px}
 .editor .photoLibrary summary{cursor:pointer;color:#123b60;font-size:.92rem}
 .editor .photoLibrary .picker{max-height:200px;overflow:auto;padding:5px}
 .editor .moreEdit>summary{padding:12px 14px;background:#f2f6fb;border-radius:10px}
+.languageEditor .check{margin:12px 0 9px;display:flex;align-items:center;font-size:.9rem}
+.languageEditor .check+p{margin:0;font-size:.84rem;line-height:1.55}

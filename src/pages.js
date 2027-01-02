@@ -33,6 +33,6 @@ export default {
     return value?{body:value,httpMetadata:metadata}:null;
    }
   };
-  return worker.fetch(req,{DB:env.DB,BUCKET,ADMIN_EMAIL:'admin@localhost'});
+  return worker.fetch(req,{DB:env.DB,AI:env.AI,BUCKET,ADMIN_EMAIL:'admin@localhost'});
  }
 };
