@@ -478,11 +478,13 @@ test('Translation is owner-only and only applies to changed source fields',async
  assert.equal(multi.translations.en.body,'Rome\n\nRome')
 })
 test('Quote requests collect contact and party details without email',async()=>{
- for(const path of ['/services/car','/contact']){
-  const html=await (await get(path)).text()
-  for(const field of ['guestName','guestPhone','people','children','notes','date'])assert.ok(html.includes('name="'+field+'"'))
-  assert.doesNotMatch(html,/type="email"|mailto:/)
- }
+ const carHtml=await (await get('/services/car')).text()
+ for(const field of ['guestName','guestPhone','people','children','notes','date'])assert.ok(carHtml.includes('name="'+field+'"'))
+ assert.doesNotMatch(carHtml,/type="email"|mailto:/)
+ const contactHtml=await (await get('/contact')).text()
+ assert.match(contactHtml,/class="contactStage"/)
+ assert.match(contactHtml,/href="tel:\+393274154620"/)
+ assert.doesNotMatch(contactHtml,/type="email"|mailto:/)
  const tour=await (await get('/tours/rome')).text()
  assert.match(tour,/class="booking offerBox"/)
  assert.match(tour,/მოითხოვე შეთავაზება/)

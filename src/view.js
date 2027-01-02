@@ -515,7 +515,35 @@ export function portal(model,url,saved=[]){
    case '/saved':return heading(T('რჩეულები'))+`<h1>${T('რჩეულები')}</h1>`+(shortlist.length?`<div class="stayCall"><p>${T('გაუგზავნე გოჩას შენი რჩეულების სია და ერთად დაგეგმეთ მოგზაურობა.')}</p>${request(T('სიის გაგზავნა'))}</div>`+grid(shortlist):empty(true));
    case '/services':return heading(s.servicesHeading)+'<h1>'+e(s.servicesHeading)+'</h1><div class="grid services">'+services.map(x=>`<a href="${serviceURL(x)}">${icon(svcIcon[x.icon])}<h2>${e(x.title)}</h2><p>${e(x.body)}</p><strong>${e(x.price)}</strong></a>`).join('')+'</div>'+questions();
    case '/about':return `${heading(s.aboutHeading)}<div class="pair about">${pic(s.aboutImage,s.aboutHeading)}<div><h1>${e(s.aboutHeading)}</h1><p>${e(s.about)}</p>${contact('btn',T('დაგვიკავშირდი'))}</div></div>${questions()}`;
-   case '/contact':return `${heading(T('კონტაქტი'))}<div class="pair inquiry"><div class="contact"><h1>${T('დაგვიკავშირდი')}</h1><p>${e(s.brand)} · ${e(s.address)}</p>${phone()}${contact('btn')}${secondary}<div class="socialRow">${social()}</div></div>${quote()}</div>${questions()}`;
+   case '/contact':{
+    const primaryCall=number?`<a class="contactPill call" href="tel:${e(s.whatsapp)}">${icon('Phone',18)}${e(number)}</a>`:'';
+    const primaryWa=contact('contactPill wa',msg);
+    const secondCall=s.whatsapp2?`<a class="contactPill call" href="tel:${e(s.whatsapp2)}">${icon('Phone',18)}${e(formatPhone(s.whatsapp2))}</a>`:'';
+    const secondWa=s.whatsapp2?`<a class="contactPill wa" href="https://wa.me/${e(s.whatsapp2.slice(1))}" data-secondary ${ext}>${icon('wa',18)}WhatsApp · ${T('მეორე ნომერი')}</a>`:'';
+    return `${heading(T('კონტაქტი'))}
+    <section class="contactStage">
+     <div class="contactVisual">
+      ${pic(s.aboutImage,s.brand,'fetchpriority="high"')}
+      <div class="contactVisualInner">
+       <div class="contactBrand">${pic(s.logo,s.brand,'')}<span>${e(s.brand)}</span></div>
+       <p class="contactLead">${e(s.slogan)}</p>
+       <p>${T('მოგვწერე პირდაპირ WhatsApp-ში — ფასსა და დეტალებს წუთებში მოგწერთ.')}</p>
+       <ul class="contactFacts">
+        <li>${icon('MapPin',16)}<span>${e(s.address)}</span></li>
+        <li>${icon('Clock3',16)}<span>${T('ყოველდღე · პირდაპირი კავშირი')}</span></li>
+        <li>${icon('Globe',16)}<span>KA · EN · RU · IT</span></li>
+       </ul>
+      </div>
+     </div>
+     <div class="contactCard">
+      <small>${T('კონტაქტი')}</small>
+      <h1>${T('დაგვიკავშირდი')}</h1>
+      <p>${e(s.brand)} · ${e(s.address)}</p>
+      <div class="contactStack">${primaryCall}${primaryWa}${secondCall}${secondWa}</div>
+      <div class="contactSocialWrap"><div class="socialRow">${social()}</div></div>
+     </div>
+    </section>${questions()}`;
+   }
    default:return missing();
   }
  }
