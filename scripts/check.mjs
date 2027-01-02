@@ -285,6 +285,20 @@ test('Owner sees the private controls, visitors never receive the editor',async(
  assert.match(await js.text(),/ახალი სლაიდი/)
  assert.doesNotMatch(await (await get('/app.js')).text(),/ახალი სლაიდი|\/api\/content/)
 })
+test('Tour cards expose accessible photo controls while article cards keep one cover',async()=>{
+ for(const lang of ['ka','en','it','ru']){
+  const home=await (await get('/?lang='+lang)).text()
+  const frames=[...home.matchAll(/<article class="offer-card">([\s\S]*?)<\/article>/g)]
+  assert.ok(frames.length)
+  for(const [,card] of frames){
+   assert.match(card,/data-gallery="/)
+   assert.equal((card.match(/class="round cardArrow"/g)||[]).length,2)
+   assert.match(card,/aria-live="polite" aria-atomic="true">1 \/ \d+/)
+  }
+  const blog=await (await get('/blog?lang='+lang)).text()
+  assert.doesNotMatch(blog,/class="round cardArrow"/)
+ }
+})
 test('Swipes reject vertical scrolling and tap jitter, wrap from either edge',()=>{
  assert.equal(swipeStep(-81,14,390),1)
  assert.equal(swipeStep(50,-19,320),-1)

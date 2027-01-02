@@ -91,7 +91,7 @@ export function portal(model,url,saved=[]){
       ${flag(lang)}<span>${lang.toUpperCase()}</span>${icon('ChevronDown')}
      </button>
      <div id="languageList" role="group" aria-label="${T('ენა')}" hidden>
-      ${Object.entries(languages).map(([code,name])=>`<button type="button" data-locale="${code}" lang="${code}" aria-pressed="${code===lang}">${flag(code)}${name}${code===lang?icon('Check'):''}</button>`).join('')}
+      ${Object.entries(languages).map(([code,name])=>`<button type="button" data-locale="${code}" lang="${code}" aria-pressed="${code===lang}">${flag(code)}<span>${name}</span><small>${code.toUpperCase()}</small>${code===lang?icon('Check'):''}</button>`).join('')}
      </div>
     </div>
     ${action('theme',T('ღია ან მუქი თემა'),'Moon')}
@@ -163,14 +163,17 @@ export function portal(model,url,saved=[]){
   const article=!x.group,stay=isStay(x);
   const meta=article?[]:[stay?['BedDouble',T('ნომერი')]:['Clock3',duration(x)],['Map',x.region],['CalendarDays',T('თარიღი შეთანხმებით')]];
   const url=pathOf(x)+carry(params);
+  const count=article?1:1+x.gallery.length;
+  const controls=count>1?[-1,1].map(step=>action('rotateCard',T(step<0?'წინა ფოტო':'შემდეგი ფოტო')+' · '+x.title,step<0?'ChevronLeft':'ChevronRight','round cardArrow','',`data-step="${step}"`)).join(''):'';
   return `<article class="offer-card${article?' article':''}">
-    <a href="${e(url)}"><div class="photo">${pic(x.image,x.title)}
+    <a href="${e(url)}"><div class="photo"${controls?` data-gallery="${e(x.id)}"`:''}>${pic(x.image,x.title)}
+     ${controls?`<span class="photoIndex" aria-live="polite" aria-atomic="true">1 / ${count}</span>`:''}
      ${x.group==='walk'?`<span class="agency">${pic(s.logo)}${e(s.brand)}</span>`:''}
      <span class="loc">${icon(article?'BookOpen':'MapPin',16)}${e(x.city||x.category)}</span></div>
      <div class="cardBody"><h3>${e(x.title)}</h3>
      ${article?`<span class="read">${T('წაიკითხე')} ${icon('ArrowRight')}</span>`:`<div class="metadata">${meta.map(([i,t])=>`<span${i==='CalendarDays'?' class="dateNote"':''}>${icon(i,16)}${e(t)}</span>`).join('')}</div>
      <div class="cost"><span>${x.price&&x.unit!=='quote'?unit(x):T('ფასი')}</span><strong>${e(x.price||T('შეთანხმებით'))}</strong></div>`}
-     </div></a>${heart(x)}${article?'':contact('cardChat',msg,x.title,params.date,params.people)}
+     </div></a>${controls}${heart(x)}${article?'':contact('cardChat',msg,x.title,params.date,params.people)}
     </article>`;
  }
  const grid=(items,params={})=>`<div class="grid">${items.map(x=>card(x,params)).join('')}</div>`;
@@ -306,8 +309,8 @@ export function portal(model,url,saved=[]){
  }
  function lightbox(index){
   const list=gallery(current);
-  return `<div class="light"><div><b aria-live="polite">${index+1} / ${list.length}</b>${action('close',T('დახურვა'),'X')}</div>
-  <section>${list.length>1?action('prev',T('წინა ფოტო'),'ChevronLeft'):''}${pic(list[index],current.title,'class="full"') }${list.length>1?action('next',T('შემდეგი ფოტო'),'ChevronRight'):''}</section>
+  return `<div class="light"><div><b aria-live="polite">${index+1} / ${list.length}</b>${action('zoom',T('გადიდება'),'ZoomIn','round zoomControl')}${action('close',T('დახურვა'),'X')}</div>
+  <section>${list.length>1?action('prev',T('წინა ფოტო'),'ChevronLeft'):''}${pic(list[index],current.title,'class="full" draggable="false"') }${list.length>1?action('next',T('შემდეგი ფოტო'),'ChevronRight'):''}</section>
   <div class="thumbnails">${list.map((src,i)=>`<button data-photo="${i}" aria-label="${T('ფოტო')} ${i+1}" aria-pressed="${index===i}">${pic(src)}</button>`).join('')}</div></div>`;
  }
  function steps(x){

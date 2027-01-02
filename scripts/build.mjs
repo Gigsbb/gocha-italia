@@ -4,7 +4,7 @@ import path from 'node:path';
 
 import * as lucide from 'lucide-react';
 
-const names='UserRound Globe Compass MapPin Search BedDouble ChevronLeft ChevronRight ChevronDown ArrowRight ArrowLeft MapPinned Plane CalendarDays CarFront Ticket Utensils Wine Camera Landmark Map Phone UsersRound Send Heart Moon Sun Menu X Play Pause Clock3 BookOpen BookOpenText LayoutGrid Flame Waves Languages Route MessageCircle Instagram Music2 House SearchX Grid2X2 Check Info Minus Plus Share2 CircleCheck Pencil Copy'.split(' ');
+const names='ZoomIn ZoomOut UserRound Globe Compass MapPin Search BedDouble ChevronLeft ChevronRight ChevronDown ArrowRight ArrowLeft MapPinned Plane CalendarDays CarFront Ticket Utensils Wine Camera Landmark Map Phone UsersRound Send Heart Moon Sun Menu X Play Pause Clock3 BookOpen BookOpenText LayoutGrid Flame Waves Languages Route MessageCircle Instagram Music2 House SearchX Grid2X2 Check Info Minus Plus Share2 CircleCheck Pencil Copy'.split(' ');
 // Only SVG paths are embedded in the public application.
 const paths=Object.fromEntries(names.map(name=>[name,lucide[name].render({}).props.iconNode.map(([tag,props])=>{
  const attrs=Object.entries(props).filter(([k])=>k!=='key').map(([k,v])=>k+'="'+v+'"').join(' ');

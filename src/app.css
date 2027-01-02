@@ -54,7 +54,7 @@ header{position:sticky;padding-top:env(safe-area-inset-top,0px);top:0;background
 .scenes{z-index:0;overflow:hidden}
 .scene{object-fit:cover;object-position:center 54%;transition:opacity .85s ease;opacity:0}
 .scene[aria-hidden=false]{opacity:1}
-.scenes:after{content:"";background:linear-gradient(90deg,rgba(1,24,51,.17),rgba(2,23,47,.54) 39%,rgba(2,23,47,.53) 58%,rgba(9,26,45,.06)),linear-gradient(180deg,#01183429,#06193324 56%,#02152c80)}
+.scenes:after{content:"";background:radial-gradient(ellipse at center,#02162e94 12%,#041b3540 67%,transparent),linear-gradient(180deg,#061b3533,#0019341a 50%,#02152ca6)}
 .heroBody{position:relative;padding:clamp(38px,3.6vw,60px) 0 107px}
 .welcome{display:flex;align-items:center;justify-content:center;gap:16px;color:#ffcb72;font:400 clamp(2rem,2.65vw,2.7rem)/1.12 Vibes,cursive;letter-spacing:.01em;text-shadow:0 1px 6px #0003}
 .welcome:before,.welcome:after{content:"";width:44px;height:1px;background:currentColor;opacity:.75}
@@ -271,7 +271,7 @@ dialog .quote{border:0;box-shadow:none;padding:0}
 .viewer{width:100vw;max-height:none;height:100dvh;margin:0;padding:0;border-radius:0;background:#020913f7;color:white}
 .light{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;gap:14px;padding:16px 22px 20px;height:100%}
 .light>div,.light section{display:flex;gap:12px;align-items:center;justify-content:space-between}
-.light section{justify-content:center;touch-action:pan-y pinch-zoom;min-height:0}
+.light section{justify-content:center;touch-action:none;min-height:0;overflow:hidden;position:relative}
 .light .round{background:#ffffff26;width:46px;height:46px}
 .full{width:calc(100% - 110px);height:100%;object-fit:contain;user-select:none}
 .thumbnails{overflow-x:auto;margin:auto;max-width:100%;padding-bottom:6px}
@@ -780,7 +780,7 @@ dialog.finder[open]{display:flex;flex-direction:column;overflow:hidden;max-heigh
 }
 @media(max-width:767px){
  .serviceBar{margin-top:-38px}
- .hero .scenes:after{background:linear-gradient(180deg,#03182e59,#03182e8c 32%,#03182e5c 61%,#03182eba)}
+ .hero .scenes:after{background:linear-gradient(180deg,#03182e47,#03182e99 32%,#03182e66 61%,#03182ed1)}
  .sectionHead h2 svg{padding:6px}
  .home>.block:nth-child(3){margin-top:30px}
  .sectionHead .more{font-size:.81rem}
@@ -912,3 +912,41 @@ a.cardChat[href^="https://wa.me/"]:is(:hover,:focus-visible),
  background:var(--wa);border-color:var(--wa);color:var(--wa-ink)
 }
 a[href^="https://wa.me/"] :is(.contactIcon,svg){color:inherit}
+
+/* Gallery controls leave the card link and save action independent. */
+.photo[data-gallery]{touch-action:pan-y pinch-zoom;user-select:none}
+.photo[data-gallery] img{-webkit-user-drag:none;pointer-events:none}
+.photoIndex{position:absolute;right:12px;bottom:14px;color:white;background:#031831cb;font-size:.76rem;line-height:1.5;padding:4px 9px;border-radius:16px;font-variant-numeric:tabular-nums}
+.photo[data-gallery] .loc{max-width:calc(100% - 90px)}
+.cardArrow{position:absolute;top:37.5cqw;transform:translateY(-50%);width:36px;height:36px;background:#02162b99;color:white;border:1px solid #ffffff55;box-shadow:0 1px 6px #0318311f}
+.cardArrow[data-step="-1"]{left:9px}
+.cardArrow[data-step="1"]{right:9px}
+.cardArrow:is(:hover,:focus-visible){background:white;color:#051b34}
+@media(hover:hover) and (pointer:fine){
+ .offer-card:not(:hover,:focus-within) .cardArrow{opacity:0}
+ .cardArrow{transition:opacity .18s,background .18s}
+}
+@media(pointer:coarse){.cardArrow{width:40px;height:40px}}
+.light .zoomControl{margin-left:auto}
+.light section .round{z-index:1}
+.full{cursor:zoom-in;touch-action:none;-webkit-user-drag:none;border-radius:10px}
+.full.zoomed{scale:2;cursor:grab}
+.full.zoomed:active{cursor:grabbing}
+@media(prefers-reduced-motion:no-preference){
+ .full{transition:scale .2s;animation:showPhoto .23s ease-out}
+ @keyframes showPhoto{from{opacity:.4;transform:scale(.965)}}
+ @keyframes iconPress{50%{transform:scale(1.14)}}
+ :is(.serviceBar a,.tabs>*,.tools .round,.like,.cardChat,.btn,.cardArrow):is(:hover,:focus-visible,:active) svg{animation:iconPress .3s ease-out}
+}
+#languageList button{gap:10px}
+#languageList button small{margin-left:auto;font-size:.72rem;letter-spacing:.04em;color:var(--muted)}
+#languageList button svg{margin-left:0}
+#languageList button[aria-pressed=true]{box-shadow:inset 3px 0 var(--gold)}
+#language[aria-expanded=true] svg{transform:rotate(180deg)}
+@media(max-width:767px){
+ .tabs{box-shadow:0 -5px 22px #061e3612;border-radius:20px 20px 0 0}
+ .tabs>*{position:relative;gap:5px}
+ .tabs [aria-current]{font-weight:700}
+ .tabs [aria-current] svg{box-sizing:content-box;background:color-mix(in srgb,var(--gold) 20%,var(--surface));border-radius:18px;padding:5px 14px;margin-block:-5px}
+ .tabs .bubble .contactIcon{box-shadow:0 0 0 4px var(--surface),0 5px 14px #0a8b4529}
+}

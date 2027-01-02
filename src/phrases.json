@@ -1033,5 +1033,7 @@
   "Where shall we start our walk — the Aventine Hill, the Trevi Fountain or the Colosseum?",
   "С чего начнём прогулку — с Авентинского холма, фонтана Треви или Колизея?",
   "Da dove iniziamo la passeggiata? Dall’Aventino, dalla Fontana di Trevi o dal Colosseo?"
- ]
+ ],
+ "გადიდება": ["Zoom in","Увеличить","Ingrandisci"],
+ "ფოტოს შემცირება": ["Zoom out","Уменьшить","Riduci"]
 }

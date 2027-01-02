@@ -1,3 +1,5 @@
+import {CropPhoto,SortGrip,PriceGrid,Notice} from './admin-tools';
+import {Crop,TableProperties} from 'lucide-react';
 import {portal} from './view.js';
 import {published} from './catalog.js';
 import {flagImages} from './flags.js';
@@ -58,20 +60,50 @@ function Media({kind,field,title,value,update,library,taken,busy,setUpload,showE
   }
   showError('');
  }
- async function upload(e){
-  const file=e.target.files[0];if(!file)return;
-  e.target.value='';
-  if(file.size>6*1024*1024)return showError('ფოტოს ზომა 6 მბ-ს არ უნდა აღემატებოდეს.');
-  setUpload(field);showError('');
+ const [crop,setCrop]=useState(null),[over,hover]=useState(false),[result,status]=useState('');
+ const ratio=kind==='brand'?1:kind==='slides'||kind==='home'?3:kind==='posts'?16/9:4/3;
+ async function upload(files){
+  if(!files.length||busy)return;
+  if(!gallery&&files.length>1)return showError('აირჩიე ერთი ფოტო.');
+  if(gallery&&selection.length+files.length>12)return showError('გალერეაში მაქსიმუმ 12 დამატებითი ფოტო ეტევა.');
+  setUpload(field);showError('');status('');
+  const paths=[];
   try{
-   const check=new Image();const local=URL.createObjectURL(file);
-   try{check.src=local;await check.decode()}catch{throw Error('ფოტო ვერ გაიხსნა. სცადე სხვა ფაილი.')}finally{URL.revokeObjectURL(local)}
-   const data=await post('upload',file);
-   choose({image:data.path});
+   for(const file of files){
+    if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>6*1024*1024)throw Error('აირჩიე JPG, PNG ან WebP ფოტო 6 მბ-მდე.');
+    const check=new Image(),url=URL.createObjectURL(file);
+    try{check.src=url;await check.decode()}catch{throw Error('ფოტო ვერ გაიხსნა. სცადე სხვა ფაილი.')}finally{URL.revokeObjectURL(url)}
+    paths.push((await post('upload',file)).path);
+   }
+   status('ატვირთულია · '+paths.length);
+  }catch(err){showError(err.message)}finally{
+   if(gallery&&paths.length)update({gallery:[...selection,...paths]});
+   if(!gallery&&paths.length)choose({image:paths[0],title:value.title});
+   setUpload('');
+  }
+ }
+ async function openCrop(src){
+  if(busy)return;
+  const image=new Image();image.src=src;
+  try{await image.decode();setCrop(image)}catch{showError('ფოტო ვერ გაიხსნა.')}
+ }
+ async function replace(file){
+  const old=crop.src;setCrop(null);setUpload(field);showError('');
+  try{
+   const {path}=await post('upload',file);
+   if(gallery)update({gallery:selection.map(src=>new URL(src,location.href).href===old?path:src)});
+   else choose({image:path,title:value.title});
+   status('ფოტო მოიჭრა. ცვლილების დასადასტურებლად შეინახე ჩანაწერი.');
   }catch(err){showError(err.message)}finally{setUpload('')}
  }
  return <fieldset className="mediaPicker"><legend>{title}</legend>
- {gallery?<div className="galleryList">{selection.map((src,i)=><button type="button" key={src} onClick={()=>choose({image:src})} aria-label={'ფოტოს ამოღება '+(i+1)}><img src={src} alt=""/><X size={18}/></button>)}</div>:value[field]&&<img className={'selectedPhoto '+(kind==='brand'?'logoPhoto':'')} src={value[field]} alt="არჩეული ფოტო"/>}
+ {crop&&<CropPhoto source={crop} startRatio={ratio} onReady={replace} onCancel={()=>setCrop(null)}/>}
+ {gallery?<div className="galleryList">{selection.map((src,i)=><div key={src}>
+ <button type="button" disabled={!!busy} onClick={()=>choose({image:src})} aria-label={'ფოტოს ამოღება '+(i+1)}><img src={src} alt=""/><X size={18}/></button>
+ <button type="button" disabled={!!busy} className="cut" onClick={()=>openCrop(src)} aria-label={'მოჭრა '+(i+1)}><Crop size={16}/>მოჭრა</button>
+ </div>)}</div>:value[field]&&<>
+ <img className={'selectedPhoto '+(kind==='brand'?'logoPhoto':'')} src={value[field]} alt="არჩეული ფოტო"/>
+ <button type="button" disabled={!!busy} className="cut" onClick={()=>openCrop(value[field])}><Crop size={17}/>ფოტოს მოჭრა</button></>}
  <div className="picker">{options.map(({image,title},i)=>{
   const disabled=taken.includes(image)||gallery&&value.image===image;
   const name=(title||'ატვირთული ფოტო '+(i+1))+(disabled?' · უკვე გამოყენებულია':'');
@@ -79,7 +111,11 @@ function Media({kind,field,title,value,update,library,taken,busy,setUpload,showE
    <img src={image} alt="" loading="lazy"/>{selected(image)&&<Check size={18}/>}
   </button>
  })}</div>
- <label className="upload"><ImagePlus size={18}/>{busy===field?'იტვირთება…':'ფოტოს ატვირთვა'}<input type="file" disabled={!!busy} accept="image/jpeg,image/png,image/webp" onChange={upload}/></label>
+ <label className={'upload'+(over?' over':'')} onDragOver={e=>{e.preventDefault();hover(true)}} onDragLeave={()=>hover(false)}
+ onDrop={e=>{e.preventDefault();hover(false);upload([...e.dataTransfer.files])}}>
+ <ImagePlus size={20}/>{busy===field?'იტვირთება…':'გადმოათრიე ან აირჩიე '+(gallery?'ფოტოები':'ფოტო')}
+ <input type="file" multiple={gallery} disabled={!!busy} accept="image/jpeg,image/png,image/webp" onChange={e=>{upload([...e.target.files]);e.target.value=''}}/></label>
+ {result&&<div className="uploadResult" role="status">{result}</div>}
  <p>JPG, PNG ან WebP · მაქსიმუმ 6 მბ</p></fieldset>
 }
 function DraftPreview({kind,value,data,locale,dismiss}){
@@ -238,6 +274,7 @@ const summaries={
 export default function Admin({model}){
  const [data,set]=useState(model.data),[rev,setRev]=useState(model.revision),[kind,tab]=useState('tours'),[item,edit]=useState(null),[busy,lock]=useState(false),[msg,notify]=useState(''),[error,warn]=useState('');
  const [group,pickGroup]=useState(''),[query,search]=useState(''),[undo,back]=useState(null);
+ const [prices,showPrices]=useState(false);
  const [visibility,setVisibility]=useState('all');
  const collection=sections.includes(kind),items=collection?data[kind]:[],tour=kind==='tours',setting=data.settings;
  const list=items.filter(x=>visibility==='all'||x.visible===(visibility==='visible')).filter(x=>!tour||!group||group===x.group).filter(x=>[x.title,x.city,x.region,x.category].join(' ').toLowerCase().includes(query.trim().toLowerCase()));
@@ -268,9 +305,13 @@ export default function Admin({model}){
  return <div className="admin"><header><div className="shell row"><img width="58" height="58" src={setting.logo} alt={setting.brand}/><h1>მართვის პანელი</h1><a href="/" target="_blank" rel="noreferrer"><Eye size={18}/>საიტის ნახვა</a></div></header>
  <main className="shell"><aside>{Object.entries(pages).map(([k,[label,Symbol]])=><button key={k} aria-pressed={k===kind} disabled={busy} onClick={()=>choose(k)}><Symbol size={18}/>{label}{sections.includes(k)&&<span>{data[k].length}</span>}</button>)}</aside>
  <section><div className="row pageTitle"><h2>{label}</h2>{collection&&<button className="btn" disabled={busy} onClick={()=>edit(newItem(kind,data))}><Plus size={18}/>{createLabel}</button>}</div>
- {error&&<p role="alert" className="warning">{error}</p>}
- {(msg||undo)&&<div className="status">{msg&&<span role="status" className="success"><Check size={18}/>{msg}</span>}
- {undo&&<button disabled={busy} onClick={()=>commit(undo,true).catch(e=>warn(e.message))}><Undo2 size={18}/>ბოლო ცვლილების გაუქმება</button>}</div>}
+ {(error||msg)&&<Notice text={error||msg} error={!!error} dismiss={()=>{warn('');notify('')}}/>}
+ {undo&&<div className="status"><button disabled={busy} onClick={()=>commit(undo,true).catch(e=>warn(e.message))}><Undo2 size={18}/>ბოლო ცვლილების გაუქმება</button></div>}
+ {tour&&<button className="priceOpen" disabled={busy} onClick={()=>showPrices(true)}><TableProperties size={18}/>ფასების ცხრილი</button>}
+ {prices&&<PriceGrid rows={items} busy={busy} close={()=>showPrices(false)} save={async changes=>{
+  await commit({...data,tours:items.map(x=>Object.hasOwn(changes,x.id)?{...x,price:changes[x.id]}:x)});
+  showPrices(false);
+ }}/>}
  {!collection?<div className="options">
  {settingImage?<img className={kind==='brand'?'logoPhoto':''} src={settingImage} alt=""/>:<Icon size={18}/>}
  <h3>{summaries[kind](setting)}</h3><p>{kind==='home'?setting.slogan:kind==='contacts'?setting.address:kind==='guide'?setting.guideIntro:kind==='about'?setting.about:'ლოგო და ბიზნესის სახელი'}</p>
@@ -285,7 +326,8 @@ export default function Admin({model}){
  </div></div>
  {list.map(x=>{
   const index=items.indexOf(x);
-  return <article key={x.id} className={!x.visible?'draft':''}>
+  return <article key={x.id} data-row={index} className={!x.visible?'draft':''}>
+   {visibility==='all'&&!group&&!query&&<SortGrip disabled={busy} move={offset=>change(reorder(items,x.id,offset))}/>}
    {x.image?<img src={x.image} alt=""/>:<div className="itemIcon"><Icon size={18}/></div>}
    <div className="description"><h3>{x.title}</h3><span>{tour?groups[x.group]+' · '+x.days+(x.group==='stay'?' ღამე · ':' დღე · ')+(x.price||'ფასი შეთანხმებით'):kind==='slides'?(data.slides.find(y=>y.visible)?.id===x.id?'მთავარი ფოტო':'სლაიდი '+(index+1)):x.category||x.price||x.body}</span>{!x.visible&&<span className="hidden"><EyeOff size={18}/>დამალულია</span>}</div>
    <div className="tools">

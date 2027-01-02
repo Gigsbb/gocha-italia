@@ -178,3 +178,48 @@ select{padding-right:38px;min-height:48px}
  .visibility button{flex:1;padding-inline:4px;font-size:.8rem}
  .admin .tools .showItem{padding-inline:7px;font-size:.8rem}
 }
+
+/* Media editing */
+.editor .upload{border:1.5px dashed #8ca3bd;justify-content:center;text-align:center;background:#f4f8fc;border-radius:14px;color:#123b60;width:100%;padding:18px;margin-top:14px}
+.editor .upload.over,.editor .upload:hover{background:#fff5df;border-color:#be8319}
+.uploadResult{color:#12624c;margin-bottom:16px;font-size:.9rem}
+.cut,.priceOpen,.ratios button{gap:6px;border:1px solid var(--line);background:#f6f9fc;padding:8px 12px;border-radius:10px;font-size:.86rem;font-weight:600}
+.priceOpen{margin-top:14px;color:#0d4367}
+.cut{margin:6px 0}
+.galleryList .cut{display:flex;font-size:.74rem;padding:5px;gap:3px}
+.galleryList .cut svg{position:static;color:var(--navy);background:none}
+.cropPhoto{padding:18px}
+.cropStage{background:#081e35;display:grid;place-items:center;margin:12px 0;border-radius:10px;overflow:hidden;min-height:120px}
+.cropStage canvas{display:block;max-width:100%;max-height:38dvh;cursor:move;touch-action:none}
+.ratios{display:flex;gap:5px;margin-bottom:12px}
+.ratios button{flex:1;padding:7px 2px}
+.ratios [aria-pressed=true]{background:var(--navy);color:white}
+.cropPhoto label{display:grid;grid-template-columns:1fr 1fr;gap:9px;align-items:center;font-size:.83rem;margin:8px 0}
+.cropPhoto input[type=range]{margin:0;padding:0;accent-color:#155078}
+.cropPhoto .row:last-child{margin-top:20px;gap:8px;flex-wrap:wrap}
+.sortGrip{color:#516780;touch-action:none;cursor:grab;min-height:44px;width:24px}
+.admin article.moving{background:#e7f1fb}
+.admin article.dropTarget{outline:2px solid #cf9429;background:#fffbef}
+.admin svg{stroke-width:1.75;flex:none}
+.adminNotice{position:fixed;z-index:100;bottom:24px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;background:#10583e;color:white;padding:12px 16px;box-shadow:0 6px 22px #03183133;border-radius:14px;max-width:92vw;width:max-content;font-size:.94rem}
+.adminNotice.failure{background:#952f31}
+.adminNotice button{padding:5px}
+.prices{padding:20px 20px 0;max-width:min(740px,96vw)}
+.priceGrid table{width:100%;border-collapse:collapse;table-layout:fixed}
+.priceGrid td,.priceGrid th{padding:10px 6px;text-align:left;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.priceGrid th{background:#edf3f9;position:sticky;top:-20px}
+.priceGrid th:last-child{width:36%}
+.priceGrid small{display:block;color:var(--muted);margin-top:3px}
+.priceGrid .changed{background:#fff6e0}
+.priceActions{display:flex;gap:18px;align-items:center;flex-wrap:wrap;justify-content:flex-end;position:sticky;bottom:0;background:white;border-top:1px solid var(--line);padding:14px 0}
+.priceActions [role=alert]{color:#952f31}
+@media(max-width:560px){
+ .prices{padding:14px 10px 0}
+ .priceGrid th{top:-14px}
+ .priceGrid td,.priceGrid th{padding:8px 4px;font-size:.85rem}
+ .priceGrid th:last-child{width:44%}
+ .priceGrid input{padding:8px 5px;font-size:1rem}
+ .admin article:has(.sortGrip){gap:7px}
+ .admin article:has(.sortGrip) .description{min-width:96px}
+ .admin .priceActions .btn{padding-inline:10px}
+}
