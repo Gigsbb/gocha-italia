@@ -433,10 +433,11 @@ dialog .quote{border:0;box-shadow:none;padding:0}
  body{padding-bottom:calc(65px + env(safe-area-inset-bottom))}
  .wrap{width:91%}
  .top{height:66px;gap:8px}
- .brand{width:90px;height:62px}
- .quick,.hamburger,.floatChat{display:none}
+ .brand{width:60px;height:62px}
+ .brand.custom{width:84px}
+ .hamburger,.floatChat{display:none}
  .top .round{display:grid;width:38px}
- .tools .quick,.tools .hamburger{display:none}
+ .tools .hamburger{display:none}
  .tools{gap:0}
  .topChat{font-size:.9rem;min-height:38px;padding:8px 14px;gap:6px}
  .tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--surface);position:fixed;inset:auto 0 0;z-index:65;box-shadow:0 -1px 14px #03183110;border-top:1px solid var(--line);padding:8px 2px calc(7px + env(safe-area-inset-bottom))}
@@ -539,7 +540,8 @@ dialog .quote{border:0;box-shadow:none;padding:0}
 @media(max-width:385px){
  .topChat{padding:7px 11px;font-size:.83rem}
  .top .round{width:34px}
- .brand{width:80px}
+ .brand{width:54px}
+ .brand.custom{width:76px}
  .heroBody{padding-top:34px}
  .hero .searchBox label{gap:5px;padding-inline:6px}
  .hero .searchBox .when output{font-size:.92rem}
@@ -623,7 +625,8 @@ dialog .quote{border:0;box-shadow:none;padding:0}
 }
 @media(max-width:767px){
  .top{position:relative;gap:4px;height:66px}
- .tools .hamburger,.tools .quick{display:none}
+ .tools .hamburger{display:none}
+ .top .round{width:40px;height:40px}
  .tools .topChat{margin-left:5px;padding-inline:12px;min-height:44px}
  .language{position:static;margin-right:2px}
  #language{padding-inline:9px;gap:6px}
@@ -686,24 +689,27 @@ dialog .quote{border:0;box-shadow:none;padding:0}
  .footGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .checks p{overflow-wrap:anywhere}
 }
-@media(max-width:470px){
- .tools .topChat{font-size:0;gap:0;width:44px;height:44px;padding:0}
+@media(max-width:500px){
+ .tools .topChat{font-size:0;gap:0;width:42px;height:42px;min-height:42px;padding:0}
 }
 @media(max-width:444px){
  .hero .searchBox .when svg{display:none}
  .hero .searchBox .when output{font-size:.91rem}
- .tabs>*{font-size:.75rem}
+ .tabs>*{font-size:.72rem;white-space:nowrap}
+ .tabs:lang(ka){grid-template-columns:1.08fr 1.02fr .8fr 1.24fr .86fr}
  .dots .dot{display:none}
  .sceneTools{justify-content:flex-start;gap:6px}
  .sceneTools span{margin-left:auto}
  .mosaic .tile span{font-size:.9rem}
 }
 @media(max-width:389px){
- .brand{width:78px}
- #language{padding-inline:6px;gap:4px}
+ .brand{width:54px}
+ .brand:not(.custom) img{width:50px;height:50px}
+ .brand.custom{width:74px}
+ #language{min-height:36px;padding:0 7px 0 6px;gap:4px;font-size:.8rem}
  .language{margin-right:0}
- .tools .topChat{margin-left:2px}
- .top .round{width:40px}
+ .tools .topChat{margin-left:3px;width:38px;height:38px;min-height:38px}
+ .top .round{width:36px;height:36px}
  .hero .searchBox label:first-child{font-size:.78rem}
  .contactRow button,.contactRow a{font-size:.815rem;padding-inline:7px;gap:5px}
  .sectionHead h2{font-size:1.1rem}
@@ -715,7 +721,11 @@ dialog .quote{border:0;box-shadow:none;padding:0}
 }
 @media(max-width:344px){
  .language #language span{display:none}
- .brand{width:72px}
+ .brand{width:48px}
+ .brand:not(.custom) img{width:44px;height:44px}
+ .brand.custom{width:68px}
+ .top .round{width:34px;height:34px}
+ .tools .topChat{width:36px;height:36px;min-height:36px;margin-left:2px}
  .hero .searchBox{grid-template-columns:minmax(0,1fr) 52px;grid-template-rows:auto auto auto}
  .hero .searchBox label:first-child{grid-column:1}
  .hero .searchBox .btn{grid-column:2;width:50px}
@@ -725,9 +735,9 @@ dialog .quote{border:0;box-shadow:none;padding:0}
  .hero .searchBox :is(.when,.guests) svg{display:block}
  .facts,.metadata{grid-template-columns:1fr}
  .footGrid{grid-template-columns:1fr}
- .tabs>*{font-size:.7rem}
+ .tabs>*{font-size:.69rem}
  .dots{display:none}
- .tabs:lang(ka){grid-template-columns:1.14fr 1fr 48px 1fr 1fr}
+ .tabs:lang(ka){grid-template-columns:1.08fr 1fr 48px 1.24fr .84fr}
  .tabs .bubble{font-size:0}
  .tabs .bubble .contactIcon{margin-top:-4px}
  .cost,.quantity{flex-wrap:wrap}

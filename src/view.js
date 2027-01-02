@@ -131,7 +131,7 @@ export function portal(model,url,saved=[]){
  const bar=()=>`<div class="tabs">
    <a href="/"${active('/')}>${icon('House')}${T('მთავარი')}</a><a href="/tours"${active('/tours')}>${icon('Compass')}${T('ტურები')}</a>
    ${contact('bubble',T('მიწერა'))}
-   ${action('search',T('ძებნა'),'Search','tab',T('ძებნა'))}
+   <a href="${transfer?'/services/car':'/services'}"${active(transfer?'/services/car':'/services')}>${icon('CarFront')}${T('ტრანსფერი')}</a>
    ${action('menu',T('მენიუ'),'Menu','tab',T('მენიუ'))}
  </div>`;
  const social=(mode='mono')=>{
