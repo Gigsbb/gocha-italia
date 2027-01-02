@@ -293,26 +293,35 @@ export function portal(model,url,saved=[]){
  }
  function results(q){
   const list=filtered(q);
-  return `<p class="matches" role="status">${lang==='ka'?'ნაპოვნია ':''}${countText(lang,list.length,'result')}${q.date?' · '+e(q.date):''}${q.people?' · '+countText(lang,q.people,'passenger'):''}</p>${list.length?grid(list,q):empty()}`;
+  const meta=[q.date?e(q.date):'',q.people?countText(lang,q.people,'passenger'):''].filter(Boolean).join(' · ');
+  return `${meta?`<p class="matches" role="status">${meta}</p>`:''}${list.length?grid(list,q):empty()}`;
  }
  const catTitle=q=>q.city||q.region||(onlyDay&&q.group==='trips'?T('ერთდღიანი ტურები'):'')||(q.group==='all'?T('ყველა შეთავაზება'):Object.hasOwn(categories,q.group)?categories[q.group]:T('ტურები იტალიაში'));
  function catalog(){
   const q={...query,group:query.group||'trips',date,people:query.people?people:''};
   const customMax=Number(q.max)>0&&!['50','100','200','500'].includes(q.max)?{[q.max]:Number(q.max)+' €'}:{};
   const from=list=>Object.fromEntries(uniq(list).map(v=>[v,v]));
-  return `${heading(T('ტურები'))}<h1 id="catTitle">${e(catTitle(q))}</h1>
+  const totalMatches=filtered(q).length;
+  return `${heading(T('ტურები'))}
+   <div class="catBar">
+    <div class="catHeading"><h1 id="catTitle">${e(catTitle(q))}</h1><span class="catCount" id="catCount" role="status">${countText(lang,totalMatches,'result')}</span></div>
+    <form id="filters" class="filters">
+     <label class="catSearch">${icon('Search',16)}<input type="search" aria-label="${T('ძებნა')}" placeholder="${T('ქალაქი ან ტური')}" name="q" value="${e(q.q)}" maxlength="100"></label>
+     <button class="filterToggle" type="button" data-action="filters">${icon('Settings2',16)}${T('ფილტრები')}<span></span></button>
+     <div class="catHidden" hidden>
+      <input type="hidden" name="min" value="${e(q.min||'')}">
+      ${select('group',T('კატეგორია'),{trips:T('ყველა ტური'),...categories},q.group)}
+      ${select('city',T('ქალაქი'),{'':T('ყველა ქალაქი'),...from(cities)},q.city)}
+      ${select('region',T('რეგიონი'),{'':T('ყველა რეგიონი'),...from(tours.map(x=>x.region))},q.region)}
+      ${select('max',T('ფასი'),{'':T('ყველა ფასი'),'50':(lang==='ka'?'50 €-მდე':upTo+' 50 €'),'100':(lang==='ka'?'100 €-მდე':upTo+' 100 €'),'200':(lang==='ka'?'200 €-მდე':upTo+' 200 €'),'500':(lang==='ka'?'500 €-მდე':upTo+' 500 €'),...customMax,ask:T('შეთანხმებით')},q.max||'')}
+      ${select('sort',T('დალაგება'),{'':T('პოპულარული'),asc:T('ჯერ იაფი'),desc:T('ჯერ ძვირი'),az:T('ანბანით')},q.sort)}
+      ${date?`<input type="hidden" name="date" value="${date}">`:''}${q.people?`<input type="hidden" name="people" value="${people}">`:''}
+     </div>
+    </form>
+   </div>
+   ${cities.length?`<div class="cityChips" role="group" aria-label="${T('ქალაქი')}"><button type="button" class="cityChip" data-city-chip="" aria-pressed="${!q.city}">${T('ყველა')}</button>${cities.map(c=>`<button type="button" class="cityChip" data-city-chip="${e(c)}" aria-pressed="${q.city===c}">${e(c)}</button>`).join('')}</div>`:''}
    ${q.group==='stay'?`<div class="stayCall"><p>${T('ფოტოები მხოლოდ ნიმუშია. ნომერს ქალაქისა და თარიღების მიხედვით შეგირჩევთ.')}</p>${services.find(x=>x.id==='hotel')?`<a class="btn" href="/services/hotel">${T('ნომრის მოთხოვნა')}</a>`:request(T('ნომრის მოთხოვნა'))}</div>`:''}
-   <form id="filters" class="filters">
-   <label>${T('ძებნა')}<input type="search" placeholder="${T('ქალაქი ან ტური')}" name="q" value="${e(q.q)}" maxlength="100"></label>
-   <button class="filterToggle btn" type="button" data-action="filters">${icon('Settings2')}${T('ფილტრები')}<span></span></button>
-   <input type="hidden" name="min" value="${e(q.min||'')}">
-   ${select('group',T('კატეგორია'),{trips:T('ყველა ტური'),...categories},q.group)}
-   ${select('city',T('ქალაქი'),{'':T('ყველა ქალაქი'),...from(cities)},q.city)}
-   ${select('region',T('რეგიონი'),{'':T('ყველა რეგიონი'),...from(tours.map(x=>x.region))},q.region)}
-   ${select('max',T('ფასი'),{'':T('ყველა ფასი'),'50':(lang==='ka'?'50 €-მდე':upTo+' 50 €'),'100':(lang==='ka'?'100 €-მდე':upTo+' 100 €'),'200':(lang==='ka'?'200 €-მდე':upTo+' 200 €'),'500':(lang==='ka'?'500 €-მდე':upTo+' 500 €'),...customMax,ask:T('შეთანხმებით')},q.max||'')}
-   ${select('sort',T('დალაგება'),{'':T('პოპულარული'),asc:T('ჯერ იაფი'),desc:T('ჯერ ძვირი'),az:T('ანბანით')},q.sort)}
-   ${date?`<input type="hidden" name="date" value="${date}">`:''}${q.people?`<input type="hidden" name="people" value="${people}">`:''}
-   </form><div id="activeFilters"></div><div id="results">${results(q)}</div>`;
+   <div id="activeFilters"></div><div id="results">${results(q)}</div>`;
  }
  const gallery=x=>[x.image,...x.gallery];
  function album(x){

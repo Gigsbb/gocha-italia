@@ -131,8 +131,10 @@ export function openCalendar(input,lang){
  render();
  positionPopover(pop,anchor,host);
  pop.addEventListener('click',ev=>{
+  ev.stopPropagation();
   const nav=ev.target.closest('[data-cal-nav]');
   if(nav){
+   if(nav.disabled)return;
    active.viewMonth+=Number(nav.dataset.calNav);
    if(active.viewMonth<0){active.viewMonth=11;active.viewYear--}
    else if(active.viewMonth>11){active.viewMonth=0;active.viewYear++}

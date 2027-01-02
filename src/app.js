@@ -228,7 +228,9 @@ function refreshRide(form,v){
 function activeFilters(form){
  const holder=$('#activeFilters');
  holder.replaceChildren();
- for(const key of ['group','city','region','min','max','sort']){
+ const cityVal=form.elements.city?.value||'';
+ each('[data-city-chip]',b=>b.setAttribute('aria-pressed',String(b.dataset.cityChip===cityVal)));
+ for(const key of ['group','region','min','max','sort']){
   const el=form.elements[key];
   if(!el.value||key==='group'&&el.value==='trips')continue;
   const chip=document.createElement('button');
@@ -291,6 +293,8 @@ function filter(form){
   go(dataURL('/tours',q),true);return;
  }
  $('#results').innerHTML=markup(view.results(q));$('#catTitle').textContent=view.catTitle(q);
+ const countEl=$('#catCount');
+ if(countEl)countEl.textContent=countText(lang,view.filtered(q).length,'result');
  const u=dataURL('/tours',q);
  try{history.replaceState(history.state,'',localURL(u))}catch{if(offline)location.hash=localURL(u)}
  renderedURL=location.href;
@@ -360,6 +364,15 @@ document.addEventListener('click',async ev=>{
   const was=field.getAttribute('aria-pressed');
   each('button',el=>el.setAttribute('aria-pressed',String(el===field&&was!=='true')),field.parentElement);
   sheetQuery(field.form);return;
+ }
+ const cityChip=target.closest('[data-city-chip]');
+ if(cityChip){
+  const form=$('#filters');
+  if(form){
+   form.elements.city.value=cityChip.dataset.cityChip;
+   filter(form);
+  }
+  return;
  }
  const chip=target.closest('[data-clear]');
  if(chip){
