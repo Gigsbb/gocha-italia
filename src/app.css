@@ -271,7 +271,7 @@ dialog .quote{border:0;box-shadow:none;padding:0}
 .viewer{width:100vw;max-height:none;height:100dvh;margin:0;padding:0;border-radius:0;background:#020913f7;color:white}
 .light{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;gap:14px;padding:16px 22px 20px;height:100%}
 .light>div,.light section{display:flex;gap:12px;align-items:center;justify-content:space-between}
-.light section{justify-content:center;touch-action:none;min-height:0;overflow:hidden;position:relative}
+.light section{justify-content:center;touch-action:pan-y pinch-zoom;min-height:0}
 .light .round{background:#ffffff26;width:46px;height:46px}
 .full{width:calc(100% - 110px);height:100%;object-fit:contain;user-select:none}
 .thumbnails{overflow-x:auto;margin:auto;max-width:100%;padding-bottom:6px}
@@ -918,7 +918,8 @@ a[href^="https://wa.me/"] :is(.contactIcon,svg){color:inherit}
 .photo[data-gallery] img{-webkit-user-drag:none;pointer-events:none}
 .photoIndex{position:absolute;right:12px;bottom:14px;color:white;background:#031831cb;font-size:.76rem;line-height:1.5;padding:4px 9px;border-radius:16px;font-variant-numeric:tabular-nums}
 .photo[data-gallery] .loc{max-width:calc(100% - 90px)}
-.cardArrow{position:absolute;top:37.5cqw;transform:translateY(-50%);width:36px;height:36px;background:#02162b99;color:white;border:1px solid #ffffff55;box-shadow:0 1px 6px #0318311f}
+.cardArrow{position:absolute;top:37.5cqw;translate:0 -50%;width:36px;height:36px;background:#02162b99;color:white;border:1px solid #ffffff55;box-shadow:0 1px 6px #0318311f}
+.cardArrow:active{transform:none}
 .cardArrow[data-step="-1"]{left:9px}
 .cardArrow[data-step="1"]{right:9px}
 .cardArrow:is(:hover,:focus-visible){background:white;color:#051b34}
@@ -927,16 +928,9 @@ a[href^="https://wa.me/"] :is(.contactIcon,svg){color:inherit}
  .cardArrow{transition:opacity .18s,background .18s}
 }
 @media(pointer:coarse){.cardArrow{width:40px;height:40px}}
-.light .zoomControl{margin-left:auto}
-.light section .round{z-index:1}
-.full{cursor:zoom-in;touch-action:none;-webkit-user-drag:none;border-radius:10px}
-.full.zoomed{scale:2;cursor:grab}
-.full.zoomed:active{cursor:grabbing}
 @media(prefers-reduced-motion:no-preference){
- .full{transition:scale .2s;animation:showPhoto .23s ease-out}
- @keyframes showPhoto{from{opacity:.4;transform:scale(.965)}}
  @keyframes iconPress{50%{transform:scale(1.14)}}
- :is(.serviceBar a,.tabs>*,.tools .round,.like,.cardChat,.btn,.cardArrow):is(:hover,:focus-visible,:active) svg{animation:iconPress .3s ease-out}
+ :is(.serviceBar a,.tabs>*,.tools .round,.like,.cardChat,.btn):is(:hover,:focus-visible,:active) svg{animation:iconPress .3s ease-out}
 }
 #languageList button{gap:10px}
 #languageList button small{margin-left:auto;font-size:.72rem;letter-spacing:.04em;color:var(--muted)}

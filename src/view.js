@@ -309,8 +309,8 @@ export function portal(model,url,saved=[]){
  }
  function lightbox(index){
   const list=gallery(current);
-  return `<div class="light"><div><b aria-live="polite">${index+1} / ${list.length}</b>${action('zoom',T('გადიდება'),'ZoomIn','round zoomControl')}${action('close',T('დახურვა'),'X')}</div>
-  <section>${list.length>1?action('prev',T('წინა ფოტო'),'ChevronLeft'):''}${pic(list[index],current.title,'class="full" draggable="false"') }${list.length>1?action('next',T('შემდეგი ფოტო'),'ChevronRight'):''}</section>
+  return `<div class="light"><div><b aria-live="polite">${index+1} / ${list.length}</b>${action('close',T('დახურვა'),'X')}</div>
+  <section>${list.length>1?action('prev',T('წინა ფოტო'),'ChevronLeft'):''}${pic(list[index],current.title,'class="full"') }${list.length>1?action('next',T('შემდეგი ფოტო'),'ChevronRight'):''}</section>
   <div class="thumbnails">${list.map((src,i)=>`<button data-photo="${i}" aria-label="${T('ფოტო')} ${i+1}" aria-pressed="${index===i}">${pic(src)}</button>`).join('')}</div></div>`;
  }
  function steps(x){
