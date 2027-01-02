@@ -185,55 +185,50 @@ footer{padding:50px 0 24px;background:var(--deep);color:white}
 .footGrid a,.footGrid p{display:flex;align-items:center;gap:9px;color:#dae2ee;font-size:.955rem}
 .footGrid h3,.footGrid .footTitle{margin:6px 0 10px;font-size:1.18rem;font-weight:700;line-height:1.35;letter-spacing:-.02em;color:white}
 .footGrid img:not(.socialImg){width:84px;border-radius:50%}
-.socialRow{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:14px}
+.socialRow{
+ display:inline-flex;align-items:center;width:fit-content;max-width:100%;
+ padding:6px 8px;gap:0;border-radius:999px;margin-top:14px;
+ background:#fff;border:1px solid #d5e0ec;
+ box-shadow:0 8px 24px rgba(11,21,38,.08),0 1px 3px rgba(11,21,38,.05);
+}
+[data-theme=dark] .socialRow,
+footer .socialRow{
+ background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);
+ backdrop-filter:blur(10px);
+ box-shadow:0 8px 24px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.09);
+}
 .socialRow a.socialBtn,
 .socialRow a.socialBtn[href^="https://wa.me/"]{
- display:inline-flex;align-items:center;justify-content:center;gap:0;
- width:46px;height:46px;min-height:46px;padding:0;margin:0;border-radius:50%;flex:none;cursor:pointer;
- background:var(--soft);border:1px solid #d2deeb;color:var(--ink);
- box-shadow:0 2px 8px rgba(11,21,38,.06),inset 0 1px 0 rgba(255,255,255,.85);
- transition:transform 220ms cubic-bezier(.23,1,.32,1),border-color 180ms ease,background-color 180ms ease,color 180ms ease,box-shadow 220ms ease;
+ position:relative;display:inline-flex;align-items:center;justify-content:center;gap:0;
+ width:50px;height:40px;min-height:40px;padding:0;margin:0;border-radius:999px;flex:none;cursor:pointer;
+ background:transparent;border:0;box-shadow:none;
+ transition:background-color 180ms ease;
 }
-[data-theme=dark] .socialRow a.socialBtn,
-[data-theme=dark] .socialRow a.socialBtn[href^="https://wa.me/"],
-footer .socialRow a.socialBtn,
-footer .socialRow a.socialBtn[href^="https://wa.me/"]{
- background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);color:#edf3fa;
- box-shadow:0 3px 10px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.10);
+.socialRow a.socialBtn+a.socialBtn::before{
+ content:'';position:absolute;left:0;top:50%;transform:translateY(-50%);
+ width:1px;height:20px;background:#dce4ee;pointer-events:none;
 }
-.socialRow a.socialBtn svg{width:22px;height:22px;color:currentColor;flex:none}
-.socialRow a.socialBtn:active{transform:scale(.94)}
+[data-theme=dark] .socialRow a.socialBtn+a.socialBtn::before,
+footer .socialRow a.socialBtn+a.socialBtn::before{
+ background:rgba(255,255,255,.16);
+}
+.socialRow a.socialBtn img.socialImg,
+.footGrid .socialRow a.socialBtn img.socialImg{
+ display:block;width:28px;height:28px;max-width:none;border-radius:50%;
+ object-fit:contain;pointer-events:none;flex:none;
+ box-shadow:0 2px 6px rgba(11,21,38,.14);
+ transition:transform 220ms cubic-bezier(.23,1,.32,1),box-shadow 200ms ease;
+}
+.socialRow a.socialBtn:active img.socialImg{transform:scale(.92)}
 .socialRow a.socialBtn:focus-visible{outline:1.5px solid var(--hover);outline-offset:2px}
 @media (hover:hover) and (pointer:fine){
- .socialRow a.socialBtn:hover{transform:translateY(-3px) scale(1.06)}
- .socialRow a.socialBtn[data-social="whatsapp"]:hover,
- footer .socialRow a.socialBtn[data-social="whatsapp"]:hover{
-  background:#25d366;border-color:#25d366;color:#fff;
-  box-shadow:0 8px 20px rgba(37,211,102,.34);
- }
- .socialRow a.socialBtn[data-social="facebook"]:hover,
- footer .socialRow a.socialBtn[data-social="facebook"]:hover{
-  background:#1877f2;border-color:#1877f2;color:#fff;
-  box-shadow:0 8px 20px rgba(24,119,242,.34);
- }
- .socialRow a.socialBtn[data-social="messenger"]:hover,
- footer .socialRow a.socialBtn[data-social="messenger"]:hover{
-  background:#0084ff;border-color:#0084ff;color:#fff;
-  box-shadow:0 8px 20px rgba(0,132,255,.34);
- }
- .socialRow a.socialBtn[data-social="instagram"]:hover,
- footer .socialRow a.socialBtn[data-social="instagram"]:hover{
-  background:#e1306c;border-color:#e1306c;color:#fff;
-  box-shadow:0 8px 20px rgba(225,48,108,.34);
- }
- .socialRow a.socialBtn[data-social="tiktok"]:hover,
- footer .socialRow a.socialBtn[data-social="tiktok"]:hover{
-  background:#0f172a;border-color:var(--gold);color:var(--gold);
-  box-shadow:0 8px 20px rgba(15,23,42,.34);
+ .socialRow a.socialBtn:hover img.socialImg{
+  transform:scale(1.16) translateY(-1px);
+  box-shadow:0 6px 14px rgba(11,21,38,.22);
  }
 }
 @media (prefers-reduced-motion:reduce){
- .socialRow a.socialBtn:hover,footer .socialRow a.socialBtn:hover{transform:none}
+ .socialRow a.socialBtn:hover img.socialImg{transform:none}
 }
 .footGrid .btn{margin-top:6px}
 .copyright{border-top:1px solid #fff2;color:#bfcbdd;padding-top:21px;margin-top:38px;display:flex;justify-content:space-between;align-items:center;font-size:.9rem}
@@ -1640,7 +1635,7 @@ a.contactPill.wa[href^="https://wa.me/"]:is(:hover,:focus-visible){
  margin-top:26px;padding-top:22px;border-top:1px solid var(--line);
  display:flex;justify-content:center;
 }
-.contactSocialWrap .socialRow{margin-top:0;justify-content:center;gap:14px}
+.contactSocialWrap .socialRow{margin-top:0;justify-content:center;gap:0}
 @media(max-width:860px){
  .contactStage{grid-template-columns:minmax(0,1fr);border-radius:20px;margin-bottom:34px}
  .contactVisual{min-height:230px}

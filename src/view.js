@@ -1,5 +1,6 @@
 import {ride,italyToday} from './journey.js';
 import {flagImages} from './flags.js';
+import {socialIcons} from './social-icons.js';
 import {language,languages,localizedData,translator,languageLinks,chatText,countText} from './locales.js';
 import marks from './marks.js';
 import icons from 'embedded:icons';
@@ -135,13 +136,13 @@ export function portal(model,url,saved=[]){
  </div>`;
  const social=()=>{
   const list=[
-   ...(s.whatsapp?[['wa','whatsapp',baseChat,'WhatsApp']]:[]),
-   ['fb','facebook',s.facebook,'Facebook'],
-   ['ms','messenger',s.messenger,'Messenger'],
-   ...(s.instagram?[['Instagram','instagram',s.instagram,'Instagram']]:[]),
-   ...(s.tiktok?[['Music2','tiktok',s.tiktok,'TikTok']]:[])
-  ].filter(([,,href])=>href);
-  return list.map(([sym,kind,href,label])=>`<a class="socialBtn" data-social="${kind}" href="${e(href)}" aria-label="${label}" title="${label}" ${ext}>${icon(sym,18)}</a>`).join('');
+   ...(s.whatsapp?[['whatsapp',baseChat,'WhatsApp']]:[]),
+   ['facebook',s.facebook,'Facebook'],
+   ['messenger',s.messenger,'Messenger'],
+   ...(s.instagram?[['instagram',s.instagram,'Instagram']]:[]),
+   ...(s.tiktok?[['tiktok',s.tiktok,'TikTok']]:[])
+  ].filter(([,href])=>href);
+  return list.map(([kind,href,label])=>`<a class="socialBtn" data-social="${kind}" href="${e(href)}" aria-label="${label}" title="${label}" ${ext}><img class="socialImg" src="${socialIcons[kind]}" width="28" height="28" alt=""></a>`).join('');
  };
  function footer(){
   return `<footer><div class="wrap"><div class="footGrid"><div>${pic(s.logo,s.brand)}<p>${T('ტრანსფერები და ერთდღიანი ტურები იტალიაში ქართულად.')}</p><div class="socialRow">${social()}</div></div>
