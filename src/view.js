@@ -135,13 +135,13 @@ export function portal(model,url,saved=[]){
  </div>`;
  const social=()=>{
   const list=[
-   ...(s.whatsapp?[['wa',baseChat,'WhatsApp']]:[]),
-   ['fb',s.facebook,'Facebook'],
-   ['ms',s.messenger,'Messenger'],
-   ...(s.instagram?[['Instagram',s.instagram,'Instagram']]:[]),
-   ...(s.tiktok?[['Music2',s.tiktok,'TikTok']]:[])
-  ].filter(([,href])=>href);
-  return list.map(([sym,href,label])=>`<a class="socialBtn" href="${e(href)}" aria-label="${label}" title="${label}" ${ext}>${icon(sym,18)}</a>`).join('');
+   ...(s.whatsapp?[['wa','whatsapp',baseChat,'WhatsApp']]:[]),
+   ['fb','facebook',s.facebook,'Facebook'],
+   ['ms','messenger',s.messenger,'Messenger'],
+   ...(s.instagram?[['Instagram','instagram',s.instagram,'Instagram']]:[]),
+   ...(s.tiktok?[['Music2','tiktok',s.tiktok,'TikTok']]:[])
+  ].filter(([,,href])=>href);
+  return list.map(([sym,kind,href,label])=>`<a class="socialBtn" data-social="${kind}" href="${e(href)}" aria-label="${label}" title="${label}" ${ext}>${icon(sym,18)}</a>`).join('');
  };
  function footer(){
   return `<footer><div class="wrap"><div class="footGrid"><div>${pic(s.logo,s.brand)}<p>${T('ტრანსფერები და ერთდღიანი ტურები იტალიაში ქართულად.')}</p><div class="socialRow">${social()}</div></div>

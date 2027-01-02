@@ -12,6 +12,7 @@ const glyphs={
  Heart:'heart',Moon:'moon-stars',Sun:'sun',Menu:'list',X:'x',Play:'play',Pause:'pause',Clock3:'clock',
  BookOpen:'book-open',BookOpenText:'book-open-text',LayoutGrid:'squares-four',Flame:'fire',Waves:'waves',
  Languages:'translate',Route:'path',MessageCircle:'chat-circle-dots',Instagram:'instagram-logo',Music2:'tiktok-logo',
+ wa:'whatsapp-logo',fb:'facebook-logo',ms:'messenger-logo',
  House:'house',SearchX:'magnifying-glass-minus',Grid2X2:'images-square',Check:'check',Info:'info',
  Minus:'minus',Plus:'plus',Share2:'share-network',CircleCheck:'check-circle',Pencil:'pencil-simple',Copy:'copy',
  Crop:'crop',TableProperties:'table',Save:'floppy-disk',Trash2:'trash',Settings2:'sliders-horizontal',
