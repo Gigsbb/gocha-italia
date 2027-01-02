@@ -1303,5 +1303,15 @@
   "Ready-to-send WhatsApp message",
   "Готовое сообщение для WhatsApp",
   "Messaggio pronto per WhatsApp"
+ ],
+ "სად?": [
+  "Where?",
+  "Куда?",
+  "Dove?"
+ ],
+ "ქალაქი, ტური ან ტრანსფერი": [
+  "City, tour or transfer",
+  "Город, тур или трансфер",
+  "Città, tour o transfer"
  ]
 }

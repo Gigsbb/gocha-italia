@@ -314,7 +314,14 @@ document.addEventListener('submit',ev=>{
  ev.preventDefault();
  if(form.hasAttribute('data-search')){
   const v=values(form);v.q=v.q.trim();
-  if(v.q)v.group='all';
+  if(v.q){
+   if(view.filtered({q:v.q,group:'all'}).length===0){
+    if(form.elements.q)suggest(form.elements.q);
+    const svc=$('.suggest a[href^="/services/"]',form);
+    if(svc){go(svc.getAttribute('href').replace(/^#/,''));return}
+   }
+   v.group='all';
+  }
   go(dataURL('/tours',v));
  }else if(form.id==='filters')filter(form);
  else if(form.id==='sheetForm'){
@@ -414,7 +421,8 @@ document.addEventListener('click',async ev=>{
    const {date,people}=values(a.closest('form'));
    const u=new URL(h,'https://local.invalid/');
    if(date)u.searchParams.set('date',date);
-   u.searchParams.set('people',people);h=u.pathname+u.search;
+   if(people)u.searchParams.set('people',people);
+   h=u.pathname+u.search;
   }
   go(h);return;
  }

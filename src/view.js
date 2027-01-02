@@ -15,9 +15,33 @@ const pic=(src,alt='',extra='loading="lazy"')=>src?`<img src="${e(src)}" alt="${
 const options=(list,value)=>Object.entries(list).map(([key,label])=>`<option value="${e(key)}"${key===value?' selected':''}>${e(label)}</option>`).join('');
 const select=(key,label,items,value)=>`<label>${label}<select name="${key}">${options(items,value)}</select></label>`;
 const uniq=list=>[...new Set(list.filter(Boolean))];
-const cityNames={რომი:'roma rome',ვენეცია:'venice venezia',ფლორენცია:'florence firenze',მილანი:'milan milano',პოზიტანო:'positano amalfi ამალფი','კომოს ტბა':'como',პიზა:'pisa',ტოსკანა:'tuscany toscana',ვერონა:'verona',ბოლონია:'bologna',ნეაპოლი:'naples napoli','ჩინკვე ტერე':'cinque terre'};
-const low=s=>s.toLowerCase().trim();
-const contains=(q,...list)=>list.some(s=>s&&low(s).includes(low(q)));
+const cityNames={
+ რომი:'roma rome рим კოლიზეუმი colosseum colosseo ვატიკანი vatican ტრევი trevi პანთეონი pantheon ტრასტევერე trastevere ავენტინი aventino',
+ ვენეცია:'venice venezia венеция გონდოლა gondola სან მარკო san marco არხები canals',
+ ფლორენცია:'florence firenze флоренция დუომო duomo ტოსკანა უფიცი uffizi',
+ მილანი:'milan milano милан დუომო duomo შოპინგი',
+ პოზიტანო:'positano amalfi ამალფი позитано амальфи სანაპირო coast',
+ 'კომოს ტბა':'como комо ბელაჯო bellagio ტბა lake lago',
+ პიზა:'pisa пиза კოშკი tower torre',
+ ტოსკანა:'tuscany toscana тоскана ღვინო wine სიენა siena ვენახები',
+ ვერონა:'verona верона ჯულიეტა',
+ ბოლონია:'bologna болонья',
+ ნეაპოლი:'naples napoli неаполь პომპეი pompei ვეზუვი',
+ 'ჩინკვე ტერე':'cinque terre чинкве терре ლიგურია'
+};
+const serviceKeywords={
+ car:'ტრანსფერი აეროპორტი აეროპორტიდან აეროპორტამდე მანქანა ავტომობილი მძღოლი დახვედრა ფიუმიჩინო ფუმიჩინო ჩამპინო ჩივიტავეკია პორტი transfer airport fiumicino ciampino fco cia car driver pickup civitavecchia port трансфер аэропорт машина водитель встреча фьюмичино чампино trasferimento aeroporto auto autista',
+ tours:'ტური ტურები ერთდღიანი ექსკურსია გიდი tour tours day trip excursion guide тур туры экскурсия гид escursione guida',
+ hotel:'სასტუმრო ნომერი განთავსება hotel stay room отель проживание alloggio',
+ plane:'ბილეთი ფრენა ავიაბილეთი flight plane билет перелет volo'
+};
+const low=s=>String(s??'').toLowerCase().trim();
+const contains=(q,...list)=>{
+ const terms=low(q).split(/\s+/).filter(Boolean);
+ if(!terms.length)return true;
+ const hay=list.filter(Boolean).map(low).join(' ');
+ return terms.every(term=>hay.includes(term));
+};
 const isStay=x=>x?.group==='stay';
 
 const pathOf=x=>(x.group?'/tours/':'/blog/')+x.id;
@@ -128,22 +152,31 @@ export function portal(model,url,saved=[]){
    <div class="copyright">© ${new Date().getFullYear()} ${e(s.brand)}<span class="flag"></span></div></div></footer>
    ${contact('waLink floatChat','') }${bar()}<dialog id="overlay" aria-label="${T('დამატებითი ინფორმაცია')}"></dialog><div role="status" id="notice"></div>`;
  }
- function find(q,x){
-  return !q||contains(q,...['city','region','title','category'].flatMap(f=>variants(x,f)),cityNames[native.get(x).city],groups[x.group],x.group?'იტალია italia italy италия':T('ბლოგი'));
+ function find(q,x,deep=true){
+  if(!low(q))return true;
+  const primary=[...['city','region','title','category'].flatMap(f=>variants(x,f)),cityNames[native.get(x).city],groups[x.group],x.group?'იტალია italia italy италия ტური tour тур':'ბლოგი სტატია blog блог'];
+  if(contains(q,...primary))return true;
+  return deep&&contains(q,...['overview','body'].flatMap(f=>variants(x,f)));
  }
  function suggestions(q){
+  const queryText=low(q);
+  const matchedServices=services.filter(x=>contains(q,...variants(x,'title'),...variants(x,'body'),serviceKeywords[x.icon]));
+  const matchedCities=cities.filter(c=>cityMatches(q,c));
+  const primaryItems=all.filter(x=>find(q,x,false));
+  const deepItems=queryText?all.filter(x=>!primaryItems.includes(x)&&find(q,x,true)):[];
   const items=[
-   ...cities.filter(c=>cityMatches(q,c)).slice(0,3).map(c=>['/tours?group=all&city='+encodeURIComponent(c),c,'MapPin',T('მიმართულება')]),
-   ...services.filter(x=>contains(q,...variants(x,"title"))).map(x=>[serviceURL(x),x.title,svcIcon[x.icon],T('სერვისი')]),
-   ...all.filter(x=>find(q,x)).map(x=>[pathOf(x),x.title,isStay(x)?'BedDouble':x.group?'Compass':'BookOpen',isStay(x)?T('განთავსება'):x.group?T('ტური'):T('ბლოგი')])
+   ...matchedServices.map(x=>[serviceURL(x),x.title,svcIcon[x.icon],T('სერვისი')]),
+   ...matchedCities.slice(0,3).map(c=>['/tours?group=all&city='+encodeURIComponent(c),c,'MapPin',T('მიმართულება')]),
+   ...[...primaryItems,...deepItems].map(x=>[pathOf(x),x.title,isStay(x)?'BedDouble':x.group?'Compass':'BookOpen',isStay(x)?T('განთავსება'):x.group?T('ტური'):T('ბლოგი')])
   ];
-  return items.slice(0,7).map(([p,label,i,kind])=>`<a href="${p}">${icon(i)}<span>${e(label)}</span><small>${kind}</small></a>`).join('')||`<p>${T('ვერ მოიძებნა. სცადე სხვა ქალაქი.')}</p><a href="/tours">${T('ყველა ტური')}</a>`;
+  return items.slice(0,8).map(([p,label,i,kind])=>`<a href="${p}">${icon(i)}<span>${e(label)}</span><small>${kind}</small></a>`).join('')||`<p>${T('ვერ მოიძებნა. სცადე სხვა ქალაქი.')}</p><a href="/tours">${T('ყველა ტური')}</a>`;
  }
  const searchBox=(modal=false)=>`<form data-search class="searchBox${modal?' modalSearch':''}" autocomplete="off">
-   <label>${icon('MapPin')}<span>${T('სად გინდა წასვლა?')}<input name="q" type="search" enterkeyhint="search" maxlength="100" placeholder="${T('ქალაქი ან რეგიონი')}" aria-label="${T('მიმართულება')}" aria-expanded="false"></span></label>
-   ${modal?'':`<label class="when">${icon('CalendarDays')}<span>${T('თარიღი')}<input type="date" name="date" min="${today()}" aria-label="${T('სასურველი თარიღი')}"><output>${T('აირჩიე თარიღი')}</output></span></label>
-   <label class="guests">${icon('UsersRound')}<span>${T('მგზავრები')}<select name="people" aria-label="${T('მგზავრები')}">${options(Object.fromEntries(Array.from({length:50},(_,i)=>[i+1,countText(lang,i+1,'passenger')])),'2')}</select></span></label>`}
-   <button class="btn" aria-label="${T('ძებნა')}">${icon('Search')}<span>${T('ძებნა')}</span></button>
+   ${modal?'':`<span class="searchPrompt">${T('სად?')}</span>`}
+   <div class="searchRow">
+    <label class="searchField">${icon('MapPin',18)}<input name="q" type="search" enterkeyhint="search" maxlength="100" placeholder="${T('ქალაქი, ტური ან ტრანსფერი')}" aria-label="${T('მიმართულება')}" aria-expanded="false"></label>
+    <button class="btn" aria-label="${T('ძებნა')}">${icon('Search',18)}<span>${T('ძებნა')}</span></button>
+   </div>
    <div class="suggest" aria-live="polite" ${modal?'':'hidden'}>${modal?suggestions(''):''}</div>
   </form>`;
  function hero(){
