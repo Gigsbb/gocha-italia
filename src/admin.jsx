@@ -10,7 +10,7 @@ import {UserRound,Pencil,Plus,Save,Check,Trash2,Settings2,Newspaper,MapPinned,Im
 import {photos,sections,serviceIcons,listIssue,reorder,upgrade} from './catalog';
 
 const pages={
- tours:['ტურები',MapPinned,'ახალი ტური','შეარჩიე კატეგორია, დაამატე პროგრამა, ფოტოები და ფასი. რიგითობა განსაზღვრავს მთავარ გვერდზე გამოჩენას.'],
+ tours:['ტურები',MapPinned,'ახალი ტური','ახალი ტურის დასამატებლად აირჩიე „ახალი ტური“. არსებული ტურისთვის დააჭირე „შეცვლას“.'],
  posts:['ბლოგი',Newspaper,'ახალი სტატია','პირველი ოთხი გამოქვეყნებული სტატია მთავარ გვერდზეც ჩანს.'],
  slides:['სლაიდები',Images,'ახალი სლაიდი','პირველი ხილული ფოტო საიტის გახსნისას გამოჩნდება.'],
  services:['სერვისები',BriefcaseBusiness,'ახალი სერვისი','თითოეულ სერვისს შეგიძლია ფასი და შესაბამისი აიქონი დაუმატო.'],
@@ -37,7 +37,7 @@ function newItem(kind,data){
  const article={...base,image:photos[0].image,gallery:[]};
  return {
   slides:{id,visible,title:photo?.title||'',image:photo?.image||''},
-  tours:{...article,group:'tour',unit:'person',city:'',region:'',days:1,price:''},
+  tours:{...article,image:'',group:'tour',unit:'person',city:'',region:'',days:1,price:''},
   posts:{...article,category:'რჩევები',source:''},
   services:{...base,icon:'guide',action:'contact',price:''},
   faq:base
@@ -96,6 +96,13 @@ function Media({kind,field,title,value,update,library,taken,busy,setUpload,showE
    status('ფოტო მოიჭრა. ცვლილების დასადასტურებლად შეინახე ჩანაწერი.');
   }catch(err){showError(err.message)}finally{setUpload('')}
  }
+ const picker=<div className="picker">{options.map(({image,title},i)=>{
+  const disabled=taken.includes(image)||gallery&&value.image===image;
+  const name=(title||'ატვირთული ფოტო '+(i+1))+(disabled?' · უკვე გამოყენებულია':'');
+  return <button key={image} type="button" title={name} aria-label={name} disabled={disabled||!!busy} aria-pressed={selected(image)} onClick={()=>choose({image,title})}>
+   <img src={image} alt="" loading="lazy"/>{selected(image)&&<Check size={18}/>}
+  </button>
+ })}</div>;
  return <fieldset className="mediaPicker"><legend>{title}</legend>
  {crop&&<CropPhoto source={crop} startRatio={ratio} onReady={replace} onCancel={()=>setCrop(null)}/>}
  {gallery?<div className="galleryList">{selection.map((src,i)=><div key={src}>
@@ -104,13 +111,7 @@ function Media({kind,field,title,value,update,library,taken,busy,setUpload,showE
  </div>)}</div>:value[field]&&<>
  <img className={'selectedPhoto '+(kind==='brand'?'logoPhoto':'')} src={value[field]} alt="არჩეული ფოტო"/>
  <button type="button" disabled={!!busy} className="cut" onClick={()=>openCrop(value[field])}><Crop size={17}/>ფოტოს მოჭრა</button></>}
- <div className="picker">{options.map(({image,title},i)=>{
-  const disabled=taken.includes(image)||gallery&&value.image===image;
-  const name=(title||'ატვირთული ფოტო '+(i+1))+(disabled?' · უკვე გამოყენებულია':'');
-  return <button key={image} type="button" title={name} aria-label={name} disabled={disabled||!!busy} aria-pressed={selected(image)} onClick={()=>choose({image,title})}>
-   <img src={image} alt="" loading="lazy"/>{selected(image)&&<Check size={18}/>}
-  </button>
- })}</div>
+ {kind==='tours'?<details className="photoLibrary"><summary>აირჩიე არსებული ფოტოებიდან</summary>{picker}</details>:picker}
  <label className={'upload'+(over?' over':'')} onDragOver={e=>{e.preventDefault();hover(true)}} onDragLeave={()=>hover(false)}
  onDrop={e=>{e.preventDefault();hover(false);upload([...e.dataTransfer.files])}}>
  <ImagePlus size={20}/>{busy===field?'იტვირთება…':'გადმოათრიე ან აირჩიე '+(gallery?'ფოტოები':'ფოტო')}
@@ -185,7 +186,7 @@ function Editor({kind,item,data,onSave,onClose,busy}){
   if(busy||uploading)return;
   showError('');
   const copy=Object.fromEntries(Object.entries(value).map(([k,v])=>[k,typeof v==='string'?v.trim():v]));
-  if(locale!=='ka'&&fields[kind].some(k=>!['overview','included','excluded'].includes(k)&&!copy[k]?.trim())){
+  if(locale!=='ka'&&fields[kind].some(k=>!['overview','included','excluded','city','region'].includes(k)&&!copy[k]?.trim())){
    changeLocale('ka');return showError('ჯერ შეავსე სავალდებულო ველები ქართულად. თარგმანები შენარჩუნებულია.');
   }
   if(kind==='contacts'){
@@ -196,7 +197,11 @@ function Editor({kind,item,data,onSave,onClose,busy}){
    copy.whatsapp=digits&&!digits.startsWith('+')?'+'+digits:digits;
    if(copy.whatsapp&&!/^\+[1-9][0-9]{7,14}$/.test(copy.whatsapp))return showError('მიუთითე ნომერი ქვეყნის კოდით, მაგალითად +39 და სრული ნომერი.');
   }
-  if(tour)copy.days=Number(copy.days);
+  if(tour){
+   if(!copy.title||!copy.body)return showError('ჩაწერე ტურის დასახელება და მარშრუტი.');
+   if(!copy.image)return showError('ატვირთე მთავარი ფოტო ან აირჩიე არსებული ფოტოებიდან.');
+   copy.days=Number(copy.days);
+  }
   if(kind==='home')copy.interval=Number(copy.interval);
   if(slide&&!copy.image)return showError('აირჩიე ან ატვირთე ფოტო.');
   try{await onSave(copy)}catch(err){showError(err.message)}
@@ -240,25 +245,35 @@ function Editor({kind,item,data,onSave,onClose,busy}){
  {kind==='brand'&&<>{field('brand','ბიზნესის სახელი')}{media('logo','საიტის ლოგო')}</>}
  {collection&&<>
   {slide&&<>{media('image','სლაიდის ფოტო')}<p>უკვე გამოყენებული ფოტოები დაბინდულია. ახალი ფოტოს ატვირთვისას მიუთითე შესაბამისი ადგილი.</p></>}
-  {field('title',slide?'ადგილის დასახელება':faq?'კითხვა':'სათაური',{maxLength:slide?80:160})}
-  {tour&&dropdown('group','განყოფილება',groups)}
-  {tour&&<div className="pair">{field('city','მიმართულება',{maxLength:80})}{field('region','რეგიონი',{maxLength:80})}</div>}
+  {field('title',tour?'ტურის დასახელება':slide?'ადგილის დასახელება':faq?'კითხვა':'სათაური',{maxLength:slide?80:160})}
   {service&&<div className="pair">{dropdown('icon','აიქონი',serviceIcons)}{dropdown('action','დაჭერისას გაიხსნას',{contact:item.id==='hotel'?'განთავსება და მოთხოვნის ფორმა':'მოთხოვნის ფორმა',catalog:'ტურების სია'})}</div>}
-  {(tour||service)&&<><div className={tour?'pair':''}>{tour&&field('days',value.group==='stay'?'ღამეების რაოდენობა':'დღეების რაოდენობა',{type:'number',min:1,max:365})}{field('price','ფასი ვალუტით',{name:'price',maxLength:55,required:false,placeholder:'მაგ. 90 € / ადამიანი'})}</div>
+  {service&&field('price','ფასი ვალუტით',{name:'price',maxLength:55,required:false,placeholder:'მაგ. 90 € / ადამიანი'})}
   {tour&&<>
+   <div className="pair">
+    {field('price','ფასი · '+units[value.unit],{name:'price',maxLength:55,required:false,placeholder:'მაგ. 90 €'})}
+    {field('days',value.group==='stay'?'ღამეების რაოდენობა':'დღეების რაოდენობა',{type:'number',min:1,max:365})}
+   </div>
+   <p>თუ ფასს ცარიელს დატოვებ, საიტზე გამოჩნდება „შეთანხმებით“.</p>
+   {field('overview','მოკლე აღწერა',{rows:2,required:false,maxLength:1000})}
+   {field('body','მარშრუტი',{rows:5,maxLength:40000,placeholder:'მაგ. დილით კოლიზეუმთან შევხვდებით, შემდეგ პანთეონს მოვინახულებთ.'})}
+   <p>წერე ჩვეულებრივად. ახალი პუნქტისთვის ერთი ხაზი ცარიელი დატოვე.</p>
+   {media('image','მთავარი ფოტო')}
+   <details className="moreEdit"><summary>დამატებითი ფოტოები · {value.gallery.length} / 12</summary>{media('gallery','ფოტოგალერეა')}</details>
+   <details className="moreEdit"><summary>დამატებითი პარამეტრები</summary>
+    <p>ქალაქი და რეგიონი მიუთითე, რომ ტური ამ ფილტრებითაც მოიძებნოს.</p>
+    {field('city','ქალაქი ან მიმართულება',{maxLength:80,required:false})}
+    {field('region','რეგიონი',{maxLength:80,required:false})}
+    {dropdown('group','განყოფილება',groups)}
     {dropdown('unit','ფასის ერთეული',units)}
-    <p>ჯამის დასათვლელად ჩაწერე ერთი თანხა, მაგალითად 90 €. ცარიელი ველი ნიშნავს, რომ ფასი შეთანხმებითაა.</p>
-    {field('overview','მოკლე აღწერა',{rows:3,required:false,maxLength:1000})}
-    <details className="moreEdit"><summary>რა შედის ფასში</summary>
-     {field('included','შედის · თითო პუნქტი ახალ ხაზზე',{rows:3,maxLength:1500,required:false})}
-     {field('excluded','არ შედის · თითო პუნქტი ახალ ხაზზე',{rows:3,maxLength:1500,required:false})}
-    </details>
-  </>}</>}
+    {field('included','ფასში შედის · თითო პუნქტი ახალ ხაზზე',{rows:3,maxLength:1500,required:false})}
+    {field('excluded','ფასში არ შედის · თითო პუნქტი ახალ ხაზზე',{rows:3,maxLength:1500,required:false})}
+   </details>
+  </>}
   {postItem&&field('category','კატეგორია',{maxLength:60})}
   {postItem&&field('source','Facebook პოსტის ბმული',{type:'url',required:false,maxLength:600})}
-  {!slide&&field('body',tour?'მარშრუტი':service?'მოკლე აღწერა':faq?'პასუხი':'სტატიის ტექსტი',{rows:service||faq?4:8,maxLength:40000})}
-  {(tour||postItem)&&<>
-   <p>მრავალდღიან ტურზე თითო დღე ცალკე აბზაცში აღწერე. სათაურის შემდეგ ტექსტი ახალი ხაზიდან დაიწყე. აბზაცები ცარიელი ხაზით გამოყავი.</p>
+  {!slide&&!tour&&field('body',service?'მოკლე აღწერა':faq?'პასუხი':'სტატიის ტექსტი',{rows:service||faq?4:8,maxLength:40000})}
+  {postItem&&<>
+   <p>სათაურის შემდეგ ტექსტი ახალი ხაზიდან დაიწყე. აბზაცები ცარიელი ხაზით გამოყავი.</p>
    {media('image','მთავარი ფოტო')}
    <details className="moreEdit" open={value.gallery.length>0||undefined}><summary>ფოტოგალერეა · {value.gallery.length} / 12</summary>{media('gallery','დამატებითი ფოტოები')}</details>
   </>}

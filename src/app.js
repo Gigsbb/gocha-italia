@@ -220,13 +220,6 @@ function refreshRide(form,v){
   node.textContent=val?(key==='date'?val.split('-').reverse().join('.'):val):'—';
  },form);
 }
-function showStop(button){
- const section=button.closest('.journey');
- each('[data-stop]',el=>el.setAttribute('aria-pressed',String(el===button)),section);
- each('.stopBody',(el,i)=>el.hidden=i!==Number(button.dataset.stop),section);
- const rail=button.parentElement;
- rail.scrollTo({left:button.offsetLeft-(rail.clientWidth-button.offsetWidth)/2,behavior:reduced()?'instant':'smooth'});
-}
 function activeFilters(form){
  const holder=$('#activeFilters');
  holder.replaceChildren();
@@ -344,8 +337,6 @@ document.addEventListener('click',async ev=>{
   if(ev.clientX<box.left||ev.clientX>box.right||ev.clientY<box.top||ev.clientY>box.bottom)target.close();
   return;
  }
- const stop=target.closest('[data-stop]');
- if(stop){showStop(stop);return}
  const field=target.closest('[data-field]');
  if(field){
   const was=field.getAttribute('aria-pressed');
@@ -390,10 +381,6 @@ document.addEventListener('click',async ev=>{
  const b=target.closest('[data-action]');
  if(!b)return;
  switch(b.dataset.action){
-  case 'next-stop':{
-   const rail=$('.landmarks',b.closest('.journey'));
-   showStop($('[aria-pressed=true]',rail).nextElementSibling||rail.firstElementChild);break;
-  }
   case 'filters':{
    const form=$('#filters');
    modal(filterSheet(form,T,e),'filterSheet',T('ფილტრები'));

@@ -1,4 +1,4 @@
-import {itinerary,ride,italyToday} from './journey.js';
+import {ride,italyToday} from './journey.js';
 import {flagImages} from './flags.js';
 import {language,languages,localizedData,translator,languageLinks,chatText,countText} from './locales.js';
 import marks from './marks.js';
@@ -162,7 +162,7 @@ export function portal(model,url,saved=[]){
  const heart=x=>action('save',T('რჩეული'),'Heart','round like','',`data-key="${e(saveKey(x))}" aria-pressed="${saved.includes(saveKey(x))}"`);
  function card(x,params={}){
   const article=!x.group,stay=isStay(x);
-  const meta=article?[]:[stay?['BedDouble',T('ნომერი')]:['Clock3',duration(x)],['Map',x.region],['CalendarDays',T('თარიღი შეთანხმებით')]];
+  const meta=article?[]:[stay?['BedDouble',T('ნომერი')]:['Clock3',duration(x)],...(x.region?[['Map',x.region]]:[]),['CalendarDays',T('თარიღი შეთანხმებით')]];
   const url=pathOf(x)+carry(params);
   const count=article?1:1+x.gallery.length;
   const controls=count>1?[-1,1].map(step=>action('rotateCard',T(step<0?'წინა ფოტო':'შემდეგი ფოტო')+' · '+x.title,step<0?'ChevronLeft':'ChevronRight','round cardArrow','',`data-step="${step}"`)).join(''):'';
@@ -170,7 +170,7 @@ export function portal(model,url,saved=[]){
     <a href="${e(url)}"><div class="photo"${controls?` data-gallery="${e(x.id)}"`:''}>${pic(x.image,x.title)}
      ${controls?`<span class="photoIndex" aria-live="polite" aria-atomic="true">1 / ${count}</span>`:''}
      ${x.group==='walk'?`<span class="agency">${pic(s.logo)}${e(s.brand)}</span>`:''}
-     <span class="loc">${icon(article?'BookOpen':'MapPin',16)}${e(x.city||x.category)}</span></div>
+     <span class="loc">${icon(article?'BookOpen':'MapPin',16)}${e(x.city||x.category||T('იტალია'))}</span></div>
      <div class="cardBody"><h3>${e(x.title)}</h3>
      ${article?`<span class="read">${T('წაიკითხე')} ${icon('ArrowRight')}</span>`:`<div class="metadata">${meta.map(([i,t])=>`<span${i==='CalendarDays'?' class="dateNote"':''}>${icon(i,16)}${e(t)}</span>`).join('')}</div>
      <div class="cost"><span>${x.price&&x.unit!=='quote'?unit(x):T('ფასი')}</span><strong>${e(x.price||T('შეთანხმებით'))}</strong></div>`}
@@ -319,8 +319,6 @@ export function portal(model,url,saved=[]){
  function steps(x){
   const stay=isStay(x),post=!x.group;
   const blocks=x.body.trim().split(/\n\s*\n/);
-  if(!post&&!stay&&x.days===1&&blocks.length>1&&blocks.every(part=>part.includes('\n')))
-   return itinerary(x,blocks,{T,e,action,duration});
   return `<section class="program${post?' prose':''}">${post?'':`<h2>${stay?T('როგორ შევარჩიოთ ნომერი'):T('ტურის პროგრამა')}</h2>`}${blocks.map((part,i)=>{
    const [title,...rest]=part.split('\n');
    const slot=j=>Math.min(x.days,j+1);
@@ -359,7 +357,7 @@ export function portal(model,url,saved=[]){
    <div class="detail"><article>
     <div class="organizer"><a href="/about">${pic(s.logo,s.brand)}${e(s.brand)}</a>${action('share',T('გაზიარება'),'Share2')}${heart(x)}</div>
     <h1>${e(x.title)}</h1>
-    ${post?`<span class="category">${e(x.category)}</span>`:`<div class="facts">${[['Clock3',duration(x)],['CalendarDays',T('თარიღი შეთანხმებით')],['MapPin',x.city]].map(([i,t])=>`<span>${icon(i,16)}${e(t)}</span>`).join('')}</div>`}
+    ${post?`<span class="category">${e(x.category)}</span>`:`<div class="facts">${[['Clock3',duration(x)],['CalendarDays',T('თარიღი შეთანხმებით')],['MapPin',x.city||x.region||T('იტალია')]].map(([i,t])=>`<span>${icon(i,16)}${e(t)}</span>`).join('')}</div>`}
     ${x.overview?`<h2>${T('აღწერა')}</h2><p>${e(x.overview)}</p>`:''}${steps(x)}
     ${post?(x.source?`<a class="more" href="${e(x.source)}" ${ext}>${icon('fb')}${T('გოჩას პოსტი Facebook-ზე')}</a>`:''):checks(x)}
    </article>${post?`<aside class="booking storyAside">

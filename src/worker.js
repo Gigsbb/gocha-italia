@@ -36,7 +36,7 @@ function valid(data){
  if(!services.every(x=>Object.hasOwn(serviceIcons,x.icon)&&['catalog','contact'].includes(x.action)&&(!x.price||hasText(x.price,55))))return false;
  if(![...tours,...posts].every(x=>imagePath(x.image)&&x.gallery.every(imagePath)))return false;
  if(!posts.every(x=>hasText(x.category,60)&&(!x.source||validLink(x.source,'facebook.com'))))return false;
- return tours.every(x=>Object.hasOwn(groups,x.group)&&Object.hasOwn(units,x.unit)&&['overview','included','excluded'].every(k=>x[k]===undefined||typeof x[k]==='string'&&x[k].length<=1500)&&hasText(x.city,80)&&hasText(x.region,80)&&Number.isInteger(x.days)&&x.days>0&&x.days<=365&&typeof x.price==='string'&&x.price.length<=55);
+ return tours.every(x=>Object.hasOwn(groups,x.group)&&Object.hasOwn(units,x.unit)&&['overview','included','excluded'].every(k=>x[k]===undefined||typeof x[k]==='string'&&x[k].length<=1500)&&(x.city===''||hasText(x.city,80))&&(x.region===''||hasText(x.region,80))&&Number.isInteger(x.days)&&x.days>0&&x.days<=365&&typeof x.price==='string'&&x.price.length<=55);
 }
 const getData=async env=>{
  const record=await env.DB.prepare('SELECT revision,body FROM site_content WHERE id = 1').first();

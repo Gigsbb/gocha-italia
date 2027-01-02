@@ -428,9 +428,24 @@ test('Airport transfer, date field and mobile catalogue controls',async()=>{
  assert.match(catalog,/name="min" value="25"/)
  assert.match(catalog,/value="119" selected/)
 })
-test('Single-day Rome itinerary keeps all three stops in the page',async()=>{
- const html=await (await get('/tours/rome')).text()
- assert.equal((html.match(/data-stop="/g)||[]).length,3)
- assert.match(html,/data-action="next-stop"/)
- assert.match(html,/პანთეონი/)
+test('Rome displays all stops as a static program in each language',async()=>{
+ for(const lang of ['ka','en','ru','it']){
+  const html=await (await get('/tours/rome?lang='+lang)).text()
+  const program=html.match(/<section class="program">([\s\S]+?)<\/section>/)[1]
+  assert.equal((program.match(/<h3>/g)||[]).length,3)
+  assert.doesNotMatch(html,/data-stop=|next-stop|class="journey"/)
+  if(lang==='ka')assert.match(program,/კოლიზეუმი[\s\S]*პანთეონი[\s\S]*ტრასტევერე/)
+ }
+})
+test('A tour can be saved and edited with a plain route and no optional location',async()=>{
+ const doc=await read()
+ const tour={id:'simple-trip',title:'გასეირნება',group:'tour',unit:'person',days:1,price:'',body:'შევხვდებით მოედანზე.',city:'',region:'',visible:true,image:'/img/roma.webp',gallery:[]}
+ doc.data.tours.unshift(tour)
+ assert.equal((await save(doc)).status,200)
+ const page=()=>get('/tours/simple-trip').then(r=>r.text())
+ assert.match(await page(),/<p>შევხვდებით მოედანზე\.<\/p>/)
+ const next=await read()
+ next.data.tours.find(x=>x.id===tour.id).body+='\n\nშემდეგ სანაპიროს გავუყვებით.'
+ assert.equal((await save(next)).status,200)
+ assert.match(await page(),/მოედანზე\.<\/p><\/div><div><p>შემდეგ სანაპიროს/)
 })

@@ -1,38 +1,3 @@
-const rep=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
-const arches=(x,y,n,d=15)=>rep(n,i=>`M${x+i*d} ${y}v-11q5-11 10 0v11z`)
-const rome='M24 143V61L99 35V75L173 91V143 M24 90L99 72 M24 117L99 105L173 116 M99 75V143 '+rep(5,i=>arches(28+i*14,84-i*4,1)+arches(28+i*14,112-i*2.5,1)+arches(28+i*14,139,1))+rep(5,i=>arches(103+i*14,102+i*2,1)+arches(103+i*14,139,1))
-const bridge='M8 142V110L80 78H120L192 110V142L140 142Q100 90 60 142Z M8 129L80 99H120L192 129M83 99V68L100 58L117 68V99 M8 109L80 77M18 104V57H48V89 M135 84V59H166V99 M142 59V46Q151 16 160 46V59 '+arches(95,96,1)+arches(21,80,2)+arches(139,82,2)+rep(4,i=>arches(19+i*15,121-i*6,1)+arches(125+i*15,103+i*6,1))
-const dome='M23 143V62H48V143M20 62L35 49L51 62M56 143V86H149V143M53 86Q63 47 99 29Q139 42 151 86ZM75 86Q80 50 99 29Q123 54 130 86M99 29V86M94 30V19L100 12L106 19V30M99 12V5M56 111H149M149 112H182V143M56 143L101 111L149 143M94 143V134Q101 119 108 134V143'+arches(60,106,6)+arches(30,89,1)+arches(30,115,1)
-const pisa='M65 143V44H135V143M76 44V21H124V44M71 21H129'+arches(80,41,3)+rep(5,i=>'M60 '+(44+i*20)+'h80'+arches(70,62+i*20,4))
-const temple='M16 142H184M27 138V81H173V138M17 81L100 41L183 81ZM40 74L100 48L160 74ZM27 89H173M21 135H179M50 63Q100 7 150 63'+rep(8,i=>'M'+(32+i*18)+' 89v46h8V89')
-const houses=rep(4,i=>'M'+(15+i*42)+' 143v-'+[54,85,67,48][i]+'l20-10 22 10V143'+arches(23+i*42, [110,79,97,115][i],2)+arches(28+i*42,143,1))
-function svg(shape){return `<svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><g transform="translate(0 2.52) scale(.12)"><circle cx="144" cy="43" r="32" fill="#f4b44c" opacity=".48" stroke="none"/><path d="M6 143H194M23 149H76M124 149H180M12 38q6-3 10 3q4-6 10-3M43 24q5-2 8 3q3-5 8-3"/><path transform="${shape===pisa?'rotate(7 100 143)':''}" d="${shape}"/></g></svg>`}
-
-const scenes={
- rome:[rome,temple,houses],venice:[bridge,dome,houses],florence:[dome,bridge,houses],
- pisa:[pisa,houses,bridge],milan:[dome,temple,houses],como:[houses,bridge,temple],
- 'plan-9':[dome,temple,houses]
-};
-export function itinerary(x,blocks,{T,e,action,duration}){
- const stops=blocks.map(part=>part.split('\n'));
- const photos=[x.image,...x.gallery].filter(Boolean);
- const romePhotos=['/img/roma.webp','/img/rome1.webp','/img/rome4.webp'];
- const scene=scenes[x.id]||[houses,bridge,dome];
- return `<section class="journey" aria-label="${T('ტურის მარშრუტი')}">
-  <div class="journeyTitle"><h2>${T('ტურის მარშრუტი')}</h2><span>${duration(x)}</span></div>
-  <div class="landmarks">${stops.map(([name],i)=>`<button type="button" data-stop="${i}" aria-pressed="${!i}">
-    ${svg(scene[i%scene.length])}<b>${i+1}</b><span>${e(name)}</span></button>`).join('')}</div>
-  <div class="stopInfo" aria-live="polite">
-   ${stops.map(([name,...lines],i)=>{
-    const photo=x.id==='rome'&&photos.includes(romePhotos[i])?romePhotos[i]:photos[i%photos.length];
-    return `<div class="stopBody" ${i?'hidden':''}>
-    ${photo?`<img loading="lazy" src="${e(photo)}" alt="">`:''}
-    <div><small>${i+1} / ${stops.length}</small><h3>${e(name)}</h3><p>${e(lines.join('\n'))}</p></div></div>`;
-   }).join('')}
-   ${action('next-stop',T('შემდეგი გაჩერება'),'ChevronRight')}
-  </div></section>`;
-}
-
 export const italyToday=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Rome'}).format(new Date());
 export function ride(svc,{T,e,icon,counter,date,people,mark,msg,phone}){
  const direction=(key,label)=>`<button type="button" data-dir="${key}" aria-pressed="${key==='arrival'}">${label}</button>`;
