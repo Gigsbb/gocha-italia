@@ -223,3 +223,5 @@ select{padding-right:38px;min-height:48px}
  .admin article:has(.sortGrip) .description{min-width:96px}
  .admin .priceActions .btn{padding-inline:10px}
 }
+.admin .phTone{fill:#ecaf41;opacity:.78}
+.admin :is(.btn,.danger,.success,.adminNotice,.showItem,[aria-pressed=true]) .phTone{fill:currentColor;opacity:.35}

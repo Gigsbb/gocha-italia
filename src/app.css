@@ -944,3 +944,15 @@ a[href^="https://wa.me/"] :is(.contactIcon,svg){color:inherit}
  .tabs [aria-current] svg{box-sizing:content-box;background:color-mix(in srgb,var(--gold) 20%,var(--surface));border-radius:18px;padding:5px 14px;margin-block:-5px}
  .tabs .bubble .contactIcon{box-shadow:0 0 0 4px var(--surface),0 5px 14px #0a8b4529}
 }
+
+/* Phosphor Duotone. Keep brand marks and controls on colored backgrounds tonal. */
+.phTone{fill:var(--icon-tone,currentColor);opacity:var(--icon-opacity,.32)}
+:is(.serviceBar,.metadata,.facts,.services,.values,.tabs,.sectionHead,.searchBox,.meetGuide li,.dateControl){
+ --icon-tone:#e7a631;--icon-opacity:.78
+}
+:is(.metadata,.facts,.services,.values,.sectionHead h2,.searchBox label,.meetGuide li,.dateControl,.tabs) svg{color:var(--ink)}
+[data-theme=dark] :is(.serviceBar,.metadata,.facts,.services,.values,.tabs,.sectionHead,.searchBox,.meetGuide li,.dateControl){--icon-tone:#ffbd49;--icon-opacity:.92}
+:is(.tabs [aria-current],.serviceBar a:is(:hover,:focus-visible)){--icon-opacity:1}
+.serviceBar a:is(:hover,:focus-visible) svg{color:var(--ink)}
+.serviceBar a:is(:hover,:focus-visible){color:var(--accent)}
+.like[aria-pressed=true] .phTone{fill:currentColor;opacity:1}

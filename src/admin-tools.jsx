@@ -1,5 +1,5 @@
 import React,{useState,useEffect,useRef} from 'react';
-import {Check,GripVertical,Save,X} from 'lucide-react';
+import {Check,GripVertical,Save,X} from './admin-icons';
 import {units} from './italy';
 
 export function CropPhoto({source,startRatio,onReady,onCancel}){

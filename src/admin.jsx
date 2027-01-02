@@ -1,12 +1,12 @@
 import {CropPhoto,SortGrip,PriceGrid,Notice} from './admin-tools';
-import {Crop,TableProperties} from 'lucide-react';
+import {Crop,TableProperties} from './admin-icons';
 import {portal} from './view.js';
 import {published} from './catalog.js';
 import {flagImages} from './flags.js';
 import {languages,fields} from './locales.js';
 import {groups,units} from './italy';
 import React,{useState,useEffect,useRef} from 'react';
-import {UserRound,Pencil,Plus,Save,Check,Trash2,Settings2,Newspaper,MapPinned,ImagePlus,Eye,EyeOff,X,BriefcaseBusiness,Images,MessageCircleQuestion,Search,ChevronUp,ChevronDown,Phone,LayoutTemplate,Copy,Undo2,Image as Picture} from 'lucide-react';
+import {UserRound,Pencil,Plus,Save,Check,Trash2,Settings2,Newspaper,MapPinned,ImagePlus,Eye,EyeOff,X,BriefcaseBusiness,Images,MessageCircleQuestion,Search,ChevronUp,ChevronDown,Phone,LayoutTemplate,Copy,Undo2,Image as Picture} from './admin-icons';
 import {photos,sections,serviceIcons,listIssue,reorder,upgrade} from './catalog';
 
 const pages={

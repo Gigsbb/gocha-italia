@@ -12,8 +12,8 @@
  "dependencies": {
   "@fontsource-variable/noto-sans-georgian": "^5.2.5",
   "@fontsource/great-vibes": "^5.2.5",
+  "@phosphor-icons/core": "2.1.1",
   "drizzle-orm": "0.45.2",
-  "lucide-react": "^0.545.0",
   "react": "19.2.3",
   "react-dom": "19.2.3"
  },

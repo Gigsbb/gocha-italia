@@ -2,19 +2,35 @@ import {build} from 'esbuild';
 import {writeFile,cp,mkdir,readFile,readdir} from 'node:fs/promises';
 import path from 'node:path';
 
-import * as lucide from 'lucide-react';
-
-const names='UserRound Globe Compass MapPin Search BedDouble ChevronLeft ChevronRight ChevronDown ArrowRight ArrowLeft MapPinned Plane CalendarDays CarFront Ticket Utensils Wine Camera Landmark Map Phone UsersRound Send Heart Moon Sun Menu X Play Pause Clock3 BookOpen BookOpenText LayoutGrid Flame Waves Languages Route MessageCircle Instagram Music2 House SearchX Grid2X2 Check Info Minus Plus Share2 CircleCheck Pencil Copy'.split(' ');
-// Only SVG paths are embedded in the public application.
-const paths=Object.fromEntries(names.map(name=>[name,lucide[name].render({}).props.iconNode.map(([tag,props])=>{
- const attrs=Object.entries(props).filter(([k])=>k!=='key').map(([k,v])=>k+'="'+v+'"').join(' ');
- return '<'+tag+' '+attrs+'/>';
-}).join('')]));
+// Resolve only the Phosphor Duotone glyphs used by this site, at build time.
+const glyphs={
+ UserRound:'user-circle',Globe:'globe',Compass:'compass',MapPin:'map-pin',Search:'magnifying-glass',
+ BedDouble:'bed',ChevronLeft:'caret-left',ChevronRight:'caret-right',ChevronDown:'caret-down',ChevronUp:'caret-up',
+ ArrowRight:'arrow-right',ArrowLeft:'arrow-left',MapPinned:'map-trifold',Plane:'airplane-tilt',
+ CalendarDays:'calendar-dots',CarFront:'car',Ticket:'ticket',Utensils:'fork-knife',Wine:'wine',
+ Camera:'camera',Landmark:'bank',Map:'map-trifold',Phone:'phone-call',UsersRound:'users',Send:'paper-plane-tilt',
+ Heart:'heart',Moon:'moon-stars',Sun:'sun',Menu:'list',X:'x',Play:'play',Pause:'pause',Clock3:'clock',
+ BookOpen:'book-open',BookOpenText:'book-open-text',LayoutGrid:'squares-four',Flame:'fire',Waves:'waves',
+ Languages:'translate',Route:'path',MessageCircle:'chat-circle-dots',Instagram:'instagram-logo',Music2:'tiktok-logo',
+ House:'house',SearchX:'magnifying-glass-minus',Grid2X2:'images-square',Check:'check',Info:'info',
+ Minus:'minus',Plus:'plus',Share2:'share-network',CircleCheck:'check-circle',Pencil:'pencil-simple',Copy:'copy',
+ Crop:'crop',TableProperties:'table',Save:'floppy-disk',Trash2:'trash',Settings2:'sliders-horizontal',
+ Newspaper:'newspaper',ImagePlus:'image-square',Eye:'eye',EyeOff:'eye-slash',BriefcaseBusiness:'briefcase',
+ Images:'images',MessageCircleQuestion:'question',LayoutTemplate:'layout',Undo2:'arrow-u-up-left',
+ Image:'image',GripVertical:'dots-six-vertical'
+};
+const phosphor='node_modules/@phosphor-icons/core';
+const paths=Object.fromEntries(await Promise.all(Object.entries(glyphs).map(async ([name,id])=>{
+ const svg=await readFile(phosphor+'/assets/duotone/'+id+'-duotone.svg','utf8');
+ const body=svg.match(/<svg [^>]*viewBox="0 0 256 256"[^>]*>([\s\S]+)<\/svg>/)?.[1];
+ if(!body)throw Error('Invalid Phosphor glyph: '+id);
+ return [name,'<g transform="scale(.09375)" stroke="none" fill="currentColor">'+body.replaceAll('opacity="0.2"','class="phTone"')+'</g>'];
+})));
 const icons={name:'icons',setup(b){
  b.onResolve({filter:/^embedded:icons$/},args=>({path:args.path,namespace:'icons'}));
  b.onLoad({filter:/.*/,namespace:'icons'},()=>({loader:'json',contents:JSON.stringify(paths)}));
 }};
-const assets={};
+const assets={'/phosphor-LICENSE.txt':['text/plain',(await readFile(phosphor+'/LICENSE')).toString('base64')]};
 const types={'.jpg':'image/jpeg','.webp':'image/webp','.woff2':'font/woff2','.txt':'text/plain'};
 for(const file of await readdir('public',{recursive:true})){
  const rel=file.split(path.sep).join('/');
@@ -52,7 +68,7 @@ const dataURL=key=>'data:'+assets[key][0]+';base64,'+assets[key][1];
 const images=Object.fromEntries(Object.keys(assets).filter(k=>k.startsWith('/img/')&&assets[k][0].startsWith('image/')).map(k=>[k,dataURL(k)]));
 const decode=key=>Buffer.from(assets[key][1],'base64').toString('utf8');
 const css=decode('/app.css').replace(/url\(["']?(\/fonts\/[^"')]+)["']?\)/g,(_,src)=>'url('+dataURL(src)+')');
-const licenses=['/fonts/greatvibes-LICENSE.txt','/fonts/noto-LICENSE.txt','/lucide-LICENSE.txt','/img/credits.txt'].map(decode).join('\n');
+const licenses=['/fonts/greatvibes-LICENSE.txt','/fonts/noto-LICENSE.txt','/phosphor-LICENSE.txt','/img/credits.txt'].map(decode).join('\n');
 const safe=value=>JSON.stringify(value).replaceAll('<','\\u003c');
 await writeFile('dist/index.html',`<!doctype html>
 <html lang="ka"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
