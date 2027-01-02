@@ -2,7 +2,7 @@ import {build} from 'esbuild';
 import {writeFile,cp,mkdir,readFile,readdir} from 'node:fs/promises';
 import path from 'node:path';
 
-// Resolve only the Phosphor Duotone glyphs used by this site, at build time.
+// Resolve only the Phosphor Regular glyphs used by this site, at build time.
 const glyphs={
  UserRound:'user-circle',Globe:'globe',Compass:'compass',MapPin:'map-pin',Search:'magnifying-glass',
  BedDouble:'bed',ChevronLeft:'caret-left',ChevronRight:'caret-right',ChevronDown:'caret-down',ChevronUp:'caret-up',
@@ -21,10 +21,10 @@ const glyphs={
 };
 const phosphor='node_modules/@phosphor-icons/core';
 const paths=Object.fromEntries(await Promise.all(Object.entries(glyphs).map(async ([name,id])=>{
- const svg=await readFile(phosphor+'/assets/duotone/'+id+'-duotone.svg','utf8');
+ const svg=await readFile(phosphor+'/assets/regular/'+id+'.svg','utf8');
  const body=svg.match(/<svg [^>]*viewBox="0 0 256 256"[^>]*>([\s\S]+)<\/svg>/)?.[1];
  if(!body)throw Error('Invalid Phosphor glyph: '+id);
- return [name,'<g transform="scale(.09375)" stroke="none" fill="currentColor">'+body.replaceAll('opacity="0.2"','class="phTone"')+'</g>'];
+ return [name,'<g transform="scale(.09375)" stroke="none" fill="currentColor">'+body+'</g>'];
 })));
 const icons={name:'icons',setup(b){
  b.onResolve({filter:/^embedded:icons$/},args=>({path:args.path,namespace:'icons'}));
