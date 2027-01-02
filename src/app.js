@@ -60,7 +60,7 @@ function changeLanguage(code){
    if(form.elements[key].type==='checkbox')form.elements[key].checked=true;
    else form.elements[key].value=value;
   }
-  if(form.matches('.ride')&&(inputs.notes||inputs.flight))$('details',form).open=true;
+  if(form.matches('.ride')&&(inputs.notes||inputs.flight||inputs.guestName||inputs.guestPhone))$('details',form).open=true;
   updateBill(form);
  }
  $('#language')?.focus({preventScroll:true});
@@ -207,17 +207,21 @@ function refreshRide(form,v){
  each('[data-dir]',b=>b.setAttribute('aria-pressed',String(b.dataset.dir===v.direction)),form);
  for(const key of ['from','to']){
   const input=form.elements[key],airport=arrival===(key==='from');
-  input.placeholder=T(airport?'აეროპორტი':'მისამართი');
+  input.placeholder=T(airport?'აეროპორტი':'სასტუმრო ან მისამართი');
   if(airport)input.setAttribute('list','airports');
   else input.removeAttribute('list');
  }
  $('[data-clock]',form).textContent=T(arrival?'ჩამოფრენის დრო':'გასვლის დრო');
- $('[data-seat]',form).hidden=!v.seat;
  form.elements.date.min=italyToday();
- each('[data-value]',node=>{
-  const key=node.dataset.value,val=v[key]?.trim();
-  node.textContent=val?(key==='date'?val.split('-').reverse().join('.'):val):'—';
- },form);
+ each('[data-preset]',btn=>{
+  const match=btn.dataset.pdir===v.direction&&btn.dataset.pfrom===v.from.trim()&&btn.dataset.pto===v.to.trim();
+  btn.setAttribute('aria-pressed',String(match));
+ });
+ const text=view.messageText(v);
+ const preview=$('[data-wa-preview]',form);
+ if(preview)preview.textContent=text;
+ const link=$('[data-ride-send]',form);
+ if(link&&settings.whatsapp)link.href='https://wa.me/'+settings.whatsapp.slice(1)+'?text='+encodeURIComponent(text);
 }
 function activeFilters(form){
  const holder=$('#activeFilters');
@@ -351,6 +355,17 @@ document.addEventListener('click',async ev=>{
   const form=$('#filters'),key=chip.dataset.clear;
   form.elements[key].value=key==='group'?'trips':'';
   filter(form);return;
+ }
+ const preset=target.closest('[data-preset]');
+ if(preset){
+  const form=$('#request.ride');
+  if(form){
+   form.elements.direction.value=preset.dataset.pdir;
+   form.elements.from.value=preset.dataset.pfrom;
+   form.elements.to.value=preset.dataset.pto;
+   updateBill(form);
+  }
+  return;
  }
  const rideButton=target.closest('[data-dir]');
  if(rideButton){

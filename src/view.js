@@ -415,17 +415,24 @@ export function portal(model,url,saved=[]){
     ${sendButton}
    </form>`;
  }
- function message(v){
+ function messageText(v){
+  const copy={...v};
+  if(copy.date&&/^\d{4}-\d{2}-\d{2}$/.test(copy.date))copy.date=copy.date.split('-').reverse().join('.');
   const fields={guestName:T('სახელი'),guestPhone:T('ტელეფონი'),from:T('საიდან'),to:T('სად'),city:T('მიმართულება'),flight:T('რეისი'),time:T('დრო'),date:T('სასურველი თარიღი'),returnDate:T('დაბრუნება'),people:T('ზრდასრული'),children:T('ბავშვი (0–18)'),nights:T('ღამე'),notes:T('სურვილები')};
-  if(v.direction){
-   fields.time=(v.direction==='arrival'?T('ჩამოფრენის დრო'):T('გასვლის დრო'))+' ('+T('იტალიის დროით')+')';
+  if(copy.direction){
+   fields.time=(copy.direction==='arrival'?T('ჩამოფრენის დრო'):T('გასვლის დრო'))+' ('+T('იტალიის დროით')+')';
    fields.bags=T('ჩემოდნები');
    fields.seat=T('ბავშვის სავარძელი');
-   if(v.seat)v.seat=T('დიახ');
+   if(copy.seat)copy.seat=T('დიახ');
+   if(copy.children==='0')delete copy.children;
+   if(copy.bags==='0')delete copy.bags;
   }
-  const amount=+v.children&&current?.unit==='person'?'':total(current,v.people,v.nights);
-  const topic=v.direction?context+' · '+T(v.direction==='arrival'?'აეროპორტიდან':'აეროპორტამდე'):context||(path==='/tours'&&query.group==='stay'?T('სასტუმროს შერჩევა'):T('მოგზაურობა იტალიაში'));
-  const body=[T('გამარჯობა! მაინტერესებს')+' '+topic+'.',...Object.entries(fields).filter(([k])=>v[k]?.trim()).map(([k,l])=>l+' — '+v[k]),amount?T('ჯამი')+' — '+amount:'',T('გთხოვთ, მომწეროთ ფასი და თავისუფალი თარიღები.')].filter(Boolean).join('\n');
+  const amount=+copy.children&&current?.unit==='person'?'':total(current,copy.people,copy.nights);
+  const topic=copy.direction?context+' · '+T(copy.direction==='arrival'?'აეროპორტიდან':'აეროპორტამდე'):context||(path==='/tours'&&query.group==='stay'?T('სასტუმროს შერჩევა'):T('მოგზაურობა იტალიაში'));
+  return [T('გამარჯობა! მაინტერესებს')+' '+topic+'.',...Object.entries(fields).filter(([k])=>String(copy[k]??'').trim()).map(([k,l])=>l+' — '+copy[k]),amount?T('ჯამი')+' — '+amount:'',T('გთხოვთ, მომწეროთ ფასი და თავისუფალი თარიღები.')].filter(Boolean).join('\n');
+ }
+ function message(v){
+  const body=messageText(v);
   if(number)return baseChat+'?text='+encodeURIComponent(body);
   return `<div class="confirm">${icon('CircleCheck')}<h2>${T('შეტყობინება მზადაა')}</h2><p>${confirmHint}</p>
     <textarea readonly rows="6" aria-label="${T('შეტყობინება')}">${e(body)}</textarea><a class="btn wide" href="${e(baseChat)}" ${ext}>${icon(mark)}${openApp}</a>
@@ -450,9 +457,14 @@ export function portal(model,url,saved=[]){
  }
  function inner(){
   if(current)return detail(current);
-  if(service?.icon==='car')return heading(service.title,s.servicesHeading,'/services')+
-   ride(service,{T,e,icon,counter,guestFields,party,sendButton,date:date>=italyToday()?date:'',people,phone})+
-   `<div class="rideContact"><p>${e(service.body)}</p>${contact()}</div>`;
+  if(service?.icon==='car'){
+   const initialDate=date>=italyToday()?date:'';
+   const initialValues={direction:'arrival',from:'Roma Fiumicino (FCO)',to:T('რომი, ცენტრი'),date:initialDate,people:String(people),children:'0',bags:'0'};
+   const previewText=messageText(initialValues);
+   const initialWaHref=number?baseChat+'?text='+encodeURIComponent(previewText):baseChat;
+   return heading(service.title,s.servicesHeading,'/services')+
+    ride(service,{T,e,icon,counter,date:initialDate,people,phone,ext,number,msg,mark,directChat:chat(service.title,initialDate,people),previewText,initialWaHref,sendHint});
+  }
   if(service)return `${heading(service.title,s.servicesHeading,'/services')}<div class="pair inquiry"><div>${pic(service.icon==='hotel'?'/img/room2.webp':s.cover,service.title)}${phone()}${contact()}</div>${quote()}</div>`;
   switch(path){
    case '/tours':return catalog();
@@ -469,6 +481,6 @@ export function portal(model,url,saved=[]){
  const title=current?.title||service?.title||(path==='/blog'?s.blogHeading:'')||(path==='/'?s.slogan:'')||navItems.find(([p])=>p===path)?.[1]||({'/saved':T('რჩეულები'),'/destinations':T('მიმართულებები')})[path]||T('იტალია');
  function render(){return header()+`<main class="${path==='/'?'home':'wrap inner'}">${path==='/'?home():inner()}</main>`+footer()}
  const links=renderFragment=>(...args)=>languageLinks(renderFragment(...args),lang);
- return {title,lang,data,path,service,current,shortlist,chat,filtered,catTitle,gallery,lightbox,message,quote,area,
+ return {title,lang,data,path,service,current,shortlist,chat,filtered,catTitle,gallery,lightbox,message,messageText,quote,area,
   previewGuide:links(guide),previewCard:()=>`<main class="wrap block">${grid([current])}</main>`,render:links(render),menu:links(menu),suggestions:links(suggestions),searchBox:links(searchBox),stayGrid:links(stayGrid),results:links(results)};
 }

@@ -1226,3 +1226,86 @@ dialog.filterSheet:not(.viewer){max-width:100%;max-height:90dvh}
  .hero .contactRow a,.hero .contactRow button{padding:8px 13px;font-size:.86rem}
  .banner .flex a:not(.btn){flex:1 1 auto;justify-content:center;padding:10px 14px}
 }
+
+/* WhatsApp-first Airport Transfer redesign */
+.rideHero{
+ display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap;
+ background:var(--soft);border:1px solid var(--line);border-radius:20px;
+ padding:clamp(18px,2.4vw,28px);margin-bottom:22px;
+}
+[data-theme=dark] .rideHero{background:var(--surface)}
+.rideHeroCopy{flex:1 1 360px;min-width:0}
+.rideHeroCopy small{display:block;font-size:.76rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+.rideHeroTitle{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.rideHeroTitle h1{font-size:clamp(1.45rem,2.2vw,1.9rem);margin:0;line-height:1.25}
+.rideHeroTitle strong{font-size:1rem;color:var(--accent);font-weight:700}
+.rideHeroCopy p{margin-top:6px;font-size:.95rem;color:var(--text);max-width:560px;line-height:1.55}
+.rideTrust{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:13px;font-size:.84rem;color:var(--muted);font-weight:500}
+.rideTrust span{display:inline-flex;align-items:center;gap:6px}
+.rideTrust svg{color:var(--wa-text)}
+.rideHeroActions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;flex:0 1 auto}
+.rideWaPill,.rideCallPill{
+ display:inline-flex;align-items:center;justify-content:center;gap:9px;
+ min-height:46px;padding:10px 20px;border-radius:999px;font-weight:650;font-size:.93rem;
+ background:var(--surface);transition:background-color .18s,border-color .18s,color .18s,transform .16s;
+}
+.rideWaPill{border:1.5px solid var(--wa);color:var(--ink);box-shadow:0 3px 12px rgba(37,211,102,.13)}
+.rideWaPill svg{color:#25d366}
+.rideWaPill:is(:hover,:focus-visible){background:var(--wa);border-color:var(--wa);color:#052a21}
+.rideWaPill:is(:hover,:focus-visible) svg{color:#052a21}
+.rideCallPill{border:1.5px solid var(--line);color:var(--ink)}
+.rideCallPill:is(:hover,:focus-visible){border-color:var(--hover);background:var(--page)}
+:is(.rideWaPill,.rideCallPill,.ridePreset,.rideCallDark):active{transform:scale(.98)}
+
+.ridePresetsBlock{margin-bottom:20px}
+.ridePresetsLabel{display:block;font-size:.85rem;font-weight:600;color:var(--muted);margin-bottom:9px}
+.ridePresets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.ridePreset{
+ display:flex;align-items:center;gap:9px;padding:12px 14px;border-radius:13px;
+ border:1.5px solid var(--line);background:var(--surface);color:var(--ink);
+ font-size:.87rem;font-weight:600;text-align:left;line-height:1.3;
+ transition:background-color .16s,border-color .16s,color .16s,transform .16s;
+}
+.ridePreset:is(:hover,:focus-visible){border-color:var(--hover);background:var(--soft)}
+.ridePreset[aria-pressed=true]{background:#09203a;border-color:var(--gold);color:#fff}
+.ridePreset[aria-pressed=true] svg{color:var(--gold)}
+[data-theme=dark] .ridePreset[aria-pressed=true]{background:#0d2c4f;border-color:var(--gold);color:#fff}
+
+.rideCounters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.rideCounters .quantity input{text-align:center;border:0;background:transparent;padding:0;width:34px}
+.rideExtra{display:grid;gap:12px;margin-top:12px}
+.ride .ridePhoto{min-height:128px;flex:0 0 auto}
+.ride .ridePhoto h2{padding-bottom:16px;font-size:1.3rem}
+.waBubble{
+ background:rgba(16,74,58,.52);border:1px solid rgba(37,211,102,.28);
+ border-radius:16px 16px 16px 4px;padding:16px 18px;
+}
+.waPreview{
+ margin:0;font:400 .91rem/1.62 var(--font-sans);color:#eef7f2;
+ white-space:pre-wrap;overflow-wrap:anywhere;
+}
+.rideReview .waDirectBtn{
+ background:#25d366;color:#052a21;border:1.5px solid #25d366;
+ border-radius:999px;min-height:50px;font-weight:730;font-size:.97rem;
+}
+.rideReview .waDirectBtn:is(:hover,:focus-visible){background:#47e281;border-color:#47e281;color:#04211a}
+.rideReview .rideCallDark{
+ display:inline-flex;align-items:center;justify-content:center;gap:8px;
+ width:100%;min-height:44px;padding:9px 16px;border-radius:999px;
+ border:1.5px solid rgba(255,255,255,.22);background:rgba(255,255,255,.04);
+ color:#f1f5fb;font-weight:600;font-size:.92rem;
+ transition:background-color .16s,border-color .16s,color .16s,transform .16s;
+}
+.rideReview .rideCallDark:is(:hover,:focus-visible){border-color:var(--gold);background:rgba(248,189,88,.12);color:var(--gold)}
+
+@media(max-width:960px){
+ .ridePresets{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .rideHeroActions{width:100%}
+ .rideWaPill,.rideCallPill{flex:1 1 200px}
+}
+@media(max-width:620px){
+ .ridePresets{grid-template-columns:minmax(0,1fr);gap:8px}
+ .rideCounters{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .rideCounters .quantity:last-child{grid-column:1/-1}
+ .rideWaPill,.rideCallPill{width:100%;flex:1 1 100%}
+}

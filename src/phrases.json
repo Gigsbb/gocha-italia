@@ -1228,5 +1228,80 @@
   "Please confirm the current price.",
   "Подтвердите, пожалуйста, актуальную цену.",
   "Potresti confermare il prezzo attuale?"
+ ],
+ "რომი · იტალია": [
+  "Rome · Italy",
+  "Рим · Италия",
+  "Roma · Italia"
+ ],
+ "მოგვწერე პირდაპირ WhatsApp-ში — ფასსა და დეტალებს წუთებში მოგწერთ.": [
+  "Message us directly on WhatsApp — we reply in minutes with a fixed price.",
+  "Напишите нам прямо в WhatsApp — ответим с фиксированной ценой за пару минут.",
+  "Scrivici direttamente su WhatsApp — rispondiamo in pochi minuti con prezzo fisso."
+ ],
+ "დახვედრა აეროპორტში": [
+  "Meet & greet at arrivals",
+  "Встреча в аэропорту",
+  "Accoglienza in aeroporto"
+ ],
+ "უფასო ლოდინი რეისზე": [
+  "Free flight delay wait",
+  "Бесплатное ожидание рейса",
+  "Attesa gratuita per ritardi"
+ ],
+ "ფიქსირებული ფასი": [
+  "Fixed price",
+  "Фиксированная цена",
+  "Prezzo fisso"
+ ],
+ "მოწერა WhatsApp-ში": [
+  "Message on WhatsApp",
+  "Написать в WhatsApp",
+  "Scrivi su WhatsApp"
+ ],
+ "პოპულარული მარშრუტები": [
+  "Popular routes",
+  "Популярные маршруты",
+  "Tratte popolari"
+ ],
+ "Fiumicino (FCO) → რომი": [
+  "Fiumicino (FCO) → Rome",
+  "Фьюмичино (FCO) → Рим",
+  "Fiumicino (FCO) → Roma"
+ ],
+ "Ciampino (CIA) → რომი": [
+  "Ciampino (CIA) → Rome",
+  "Чампино (CIA) → Рим",
+  "Ciampino (CIA) → Roma"
+ ],
+ "რომი → აეროპორტი": [
+  "Rome → Airport",
+  "Рим → Аэропорт",
+  "Roma → Aeroporto"
+ ],
+ "პორტი / სხვა ქალაქი": [
+  "Port / Other city",
+  "Порт / Другой город",
+  "Porto / Altra città"
+ ],
+ "რომი, ცენტრი": [
+  "Rome, city centre",
+  "Рим, центр",
+  "Roma, centro"
+ ],
+ "სასტუმრო ან მისამართი": [
+  "Hotel or address",
+  "Отель или адрес",
+  "Hotel o indirizzo"
+ ],
+ "სახელი, რეისის ნომერი და კომენტარი (არასავალდებულო)": [
+  "Name, flight number & notes (optional)",
+  "Имя, номер рейса и комментарий (необязательно)",
+  "Nome, numero di volo e note (facoltativo)"
+ ],
+ "მზა შეტყობინება WhatsApp-ში": [
+  "Ready-to-send WhatsApp message",
+  "Готовое сообщение для WhatsApp",
+  "Messaggio pronto per WhatsApp"
  ]
 }
