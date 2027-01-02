@@ -1,5 +1,6 @@
 import {ride,italyToday} from './journey.js';
 import {flagImages} from './flags.js';
+import {socialIcons} from './social-icons.js';
 import {language,languages,localizedData,translator,languageLinks,chatText,countText} from './locales.js';
 import marks from './marks.js';
 import icons from 'embedded:icons';
@@ -109,9 +110,18 @@ export function portal(model,url,saved=[]){
    ${action('search',T('ძებნა'),'Search','tab',T('ძებნა'))}
    ${action('menu',T('მენიუ'),'Menu','tab',T('მენიუ'))}
  </div>`;
- const social=()=>[['facebook','fb','Facebook'],['messenger','ms','Messenger'],['instagram','Instagram','Instagram'],['tiktok','Music2','TikTok']].filter(([k])=>s[k]).map(([key,i,label])=>`<a class="round" href="${e(s[key])}" aria-label="${label}" ${ext}>${icon(i)}</a>`).join('');
+ const social=()=>{
+  const list=[
+   ...(s.whatsapp?[['whatsapp',baseChat,'WhatsApp']]:[]),
+   ['facebook',s.facebook,'Facebook'],
+   ['messenger',s.messenger,'Messenger'],
+   ['instagram',s.instagram,'Instagram'],
+   ['tiktok',s.tiktok,'TikTok']
+  ].filter(([,href])=>href);
+  return list.map(([key,href,label])=>`<a class="socialBtn" href="${e(href)}" aria-label="${label}" title="${label}" ${ext}><img class="socialImg" src="${socialIcons[key]}" width="20" height="20" alt=""></a>`).join('');
+ };
  function footer(){
-  return `<footer><div class="wrap"><div class="footGrid"><div>${pic(s.logo,s.brand)}<p>${T('ტრანსფერები და ერთდღიანი ტურები იტალიაში ქართულად.')}</p><div class="flex">${social()}</div></div>
+  return `<footer><div class="wrap"><div class="footGrid"><div>${pic(s.logo,s.brand)}<p>${T('ტრანსფერები და ერთდღიანი ტურები იტალიაში ქართულად.')}</p><div class="socialRow">${social()}</div></div>
    <div><h3>${T('მოგზაურობა')}</h3><a href="/tours">${T('იტალიის ტურები')}</a><a href="/tours?group=walk">${T('ექსკურსიები')}</a><a href="/destinations">${T('მიმართულებები')}</a><a href="/saved">${T('რჩეულები')}</a></div>
    <div><h3>${e(s.brand)}</h3>${navItems.slice(2).map(([p,l])=>`<a href="${p}">${e(l)}</a>`).join('')}${adminLink()}</div>
    <div><h3>${T('დაგვიკავშირდი')}</h3><p>${icon('MapPin')}${e(s.address)}</p>${phone()}<a href="${e(baseChat)}" ${ext}>${icon(mark)}${msg}</a>${secondary}${request()}</div></div>
@@ -451,7 +461,7 @@ export function portal(model,url,saved=[]){
    case '/saved':return heading(T('რჩეულები'))+`<h1>${T('რჩეულები')}</h1>`+(shortlist.length?`<div class="stayCall"><p>${T('გაუგზავნე გოჩას შენი რჩეულების სია და ერთად დაგეგმეთ მოგზაურობა.')}</p>${request(T('სიის გაგზავნა'))}</div>`+grid(shortlist):empty(true));
    case '/services':return heading(s.servicesHeading)+'<h1>'+e(s.servicesHeading)+'</h1><div class="grid services">'+services.map(x=>`<a href="${serviceURL(x)}">${icon(svcIcon[x.icon])}<h3>${e(x.title)}</h3><p>${e(x.body)}</p><strong>${e(x.price)}</strong></a>`).join('')+'</div>'+questions();
    case '/about':return `${heading(s.aboutHeading)}<div class="pair about">${pic(s.aboutImage,s.aboutHeading)}<div><h1>${e(s.aboutHeading)}</h1><p>${e(s.about)}</p>${contact('btn',T('დაგვიკავშირდი'))}</div></div>${questions()}`;
-   case '/contact':return `${heading(T('კონტაქტი'))}<div class="pair inquiry"><div class="contact"><h1>${T('დაგვიკავშირდი')}</h1><p>${e(s.brand)} · ${e(s.address)}</p>${phone()}${contact('btn')}${secondary}<div class="flex">${social()}</div></div>${quote()}</div>${questions()}`;
+   case '/contact':return `${heading(T('კონტაქტი'))}<div class="pair inquiry"><div class="contact"><h1>${T('დაგვიკავშირდი')}</h1><p>${e(s.brand)} · ${e(s.address)}</p>${phone()}${contact('btn')}${secondary}<div class="socialRow">${social()}</div></div>${quote()}</div>${questions()}`;
    default:return missing();
   }
  }

@@ -95,10 +95,11 @@ test('Search filters by city and carries the requested date and passenger count'
  assert.doesNotMatch(html,/\/tours\/venice/)
 })
 test('Images, fonts and application assets available and intact',async()=>{
- for(const name of fs.readdirSync('public',{recursive:true})){
+ for(const rawName of fs.readdirSync('public',{recursive:true})){
+  const name=rawName.replaceAll('\\','/')
   if(name.startsWith('icons/')||!fs.statSync('public/'+name).isFile())continue;
   const r=await get('/'+name)
-  assert.equal(r.status,200)
+  assert.equal(r.status,200,name)
   assert.deepEqual(Buffer.from(await r.arrayBuffer()),fs.readFileSync('public/'+name))
  }
  assert.match(await (await get('/app.css')).text(),/max-width:767px/)
