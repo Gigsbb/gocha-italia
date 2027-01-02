@@ -104,7 +104,7 @@ header{position:sticky;padding-top:env(safe-area-inset-top,0px);top:0;background
 .more:hover,.crumbs a:hover,.menuLinks a:hover{color:var(--accent)}
 .more svg,.read svg{color:var(--accent)}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
-.offer-card,.services>a,.values>div,.booking,.filters,.quote,.contact,.empty{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.offer-card,.services>a,.booking,.filters,.quote,.contact,.empty{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
 .offer-card{position:relative;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .24s,border-color .24s}
 .offer-card>a:first-child{display:flex;flex-direction:column;flex:1}
 .offer-card:focus-within{outline:2px solid var(--accent)}
@@ -125,7 +125,7 @@ header{position:sticky;padding-top:env(safe-area-inset-top,0px);top:0;background
 .cardBody h3{font-size:1.125rem;font-weight:600;line-height:1.4;overflow-wrap:break-word;word-break:normal;text-wrap:pretty}
 .metadata{display:grid;grid-template-columns:.93fr 1.08fr;gap:10px 4px;margin:12px 0 17px;color:var(--text)}
 .metadata span{font-size:.855rem;display:flex;align-items:center;gap:6px;overflow-wrap:anywhere;line-height:1.4}
-.metadata svg,.facts svg,.services svg,.values svg{color:var(--accent)}
+.metadata svg,.facts svg,.services svg{color:var(--accent)}
 .cost{margin-top:auto;padding-top:13px;border-top:1px solid var(--line);justify-content:space-between;font-size:.88rem;color:var(--text)}
 .cost strong{color:var(--ink);font-size:1.125rem;font-weight:750;font-variant-numeric:tabular-nums;text-align:right;overflow-wrap:anywhere}
 .cardChat{font-size:.88rem;font-weight:500;gap:6px;color:var(--text);align-self:flex-start;margin:0 17px 17px}
@@ -164,11 +164,11 @@ a.cardChat[href^="https://wa.me/"]{
 .chips{justify-content:center;margin:0 auto 30px}
 .chip{padding:9px 16px;font-size:.92rem;line-height:1.4;border-radius:26px;font-weight:500}
 .chip[aria-pressed=true]{background:var(--deep);color:white;border-color:var(--gold)}
-.values{display:grid;align-items:stretch;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
-.values>div,.services>a,.contact,.empty{padding:26px}
-.values h3,.services h3{margin:16px 0 8px}
+.services>a,.contact,.empty{padding:26px}
+.services h3{margin:16px 0 8px}
 .services strong{display:block;margin-top:12px}
 .faq{margin:60px 0}
+.trust>.faq{margin-top:0}
 .faq h2{margin-bottom:18px}
 details{border-bottom:1px solid var(--line)}
 summary{cursor:pointer;font-size:1.06rem;display:flex;align-items:center;justify-content:space-between;gap:15px;padding:18px 0;font-weight:500}
@@ -332,8 +332,6 @@ dialog .quote{border:0;box-shadow:none;padding:0}
  .hero .searchBox label{font-size:.8rem}
  .hero .searchBox :is(input,output,select){font-size:.84rem}
  .edge{width:36px;height:36px}
- .values{gap:14px}
- .values>div{padding:18px}
  .footGrid{grid-template-columns:1fr 1fr;gap:32px}
  .showcase{grid-template-columns:1fr}
  .mosaic .tile{aspect-ratio:1.55}
@@ -401,8 +399,6 @@ dialog .quote{border:0;box-shadow:none;padding:0}
  .grid{gap:14px}
  .center{margin-bottom:20px}
  .center p{font-size:.95rem}
- .values{grid-template-columns:1fr}
- .values>div{padding:20px}
  .banner,.showcase{padding:23px;border-radius:16px}
  .banner .flex{flex-wrap:wrap;gap:16px}
  .banner .btn{width:100%}
@@ -785,7 +781,6 @@ dialog.finder[open]{display:flex;flex-direction:column;overflow:hidden;max-heigh
  .home>.block:nth-child(3){margin-top:30px}
  .sectionHead .more{font-size:.81rem}
  .home h2{line-height:1.36}
- .values h3{line-height:1.38}
 }
 @media(max-width:560px){
  .serviceBar{border-radius:16px;padding-inline:4px}
@@ -818,10 +813,9 @@ dialog.finder[open]{display:flex;flex-direction:column;overflow:hidden;max-heigh
  .places:has(>.tile:nth-child(7):last-child) .tile{aspect-ratio:1}
  .places:has(>.tile:nth-child(7):last-child) .tile:first-child{grid-column:1/-1;aspect-ratio:2}
 }
-.values>div>svg,.services>a>svg{box-sizing:content-box;padding:12px;border-radius:13px;background:color-mix(in srgb,var(--gold) 17%,var(--surface))}
-.values>div:nth-child(2)>svg,.services>a:nth-child(2)>svg{background:#14878a1a;color:#15747c}
-.values>div:nth-child(3)>svg{background:#4379c41a;color:#3f699e}
-[data-theme=dark] .values>div>svg,[data-theme=dark] .services>a>svg{color:var(--gold)}
+.services>a>svg{box-sizing:content-box;padding:12px;border-radius:13px;background:color-mix(in srgb,var(--gold) 17%,var(--surface))}
+.services>a:nth-child(2)>svg{background:#14878a1a;color:#15747c}
+[data-theme=dark] .services>a>svg{color:var(--gold)}
 /* Transfer feature */
 .transferCard{display:grid;grid-template-columns:26% 1fr auto;align-items:center;gap:clamp(20px,2.55vw,40px);padding-right:clamp(22px,3vw,42px);border-radius:20px;overflow:hidden;background:var(--deep);color:white}
 .transferPhoto,.leadPhoto{position:relative;align-self:stretch;overflow:hidden}
@@ -947,11 +941,11 @@ a[href^="https://wa.me/"] :is(.contactIcon,svg){color:inherit}
 
 /* Phosphor Duotone. Keep brand marks and controls on colored backgrounds tonal. */
 .phTone{fill:var(--icon-tone,currentColor);opacity:var(--icon-opacity,.32)}
-:is(.serviceBar,.metadata,.facts,.services,.values,.tabs,.sectionHead,.searchBox,.meetGuide li,.dateControl){
+:is(.serviceBar,.metadata,.facts,.services,.tabs,.sectionHead,.searchBox,.meetGuide li,.dateControl){
  --icon-tone:#e7a631;--icon-opacity:.78
 }
-:is(.metadata,.facts,.services,.values,.sectionHead h2,.searchBox label,.meetGuide li,.dateControl,.tabs) svg{color:var(--ink)}
-[data-theme=dark] :is(.serviceBar,.metadata,.facts,.services,.values,.tabs,.sectionHead,.searchBox,.meetGuide li,.dateControl){--icon-tone:#ffbd49;--icon-opacity:.92}
+:is(.metadata,.facts,.services,.sectionHead h2,.searchBox label,.meetGuide li,.dateControl,.tabs) svg{color:var(--ink)}
+[data-theme=dark] :is(.serviceBar,.metadata,.facts,.services,.tabs,.sectionHead,.searchBox,.meetGuide li,.dateControl){--icon-tone:#ffbd49;--icon-opacity:.92}
 :is(.tabs [aria-current],.serviceBar a:is(:hover,:focus-visible)){--icon-opacity:1}
 .serviceBar a:is(:hover,:focus-visible) svg{color:var(--ink)}
 .serviceBar a:is(:hover,:focus-visible){color:var(--accent)}

@@ -212,9 +212,7 @@ export function portal(model,url,saved=[]){
    <div id="stays">${stayGrid('')}</div>${more('/tours?group=stay',T('ყველა ვარიანტი'),'btn outline all')}</div></section>`;
  }
  function trust(){
-  const points=[['Languages',T('ქართულად დაგეხმარებით'),T('ქართულად მოგვწერე. ერთად შევარჩევთ მარშრუტს და შევათანხმებთ, სად დაგხვდეთ.')],['Route',T('შენზე მორგებული ტური'),T('მოგვწერე, როდის ჩამოდიხარ და რომელი ქალაქის ნახვა გინდა.')],['MessageCircle',T('გოჩასთან დაკავშირება'),T('ფასისა და თავისუფალი თარიღების გასაგებად პირდაპირ გოჩას დაუკავშირდი.')]];
-  return `<section class="wrap block trust"><div class="values">${points.map(([i,t,d])=>`<div>${icon(i)}<h3>${t}</h3><p>${d}</p></div>`).join('')}</div>
-   ${questions()}<div class="banner"><div><h2>${T('ვერ იპოვე სასურველი ტური?')}</h2><p>${T('მოგვწერე თარიღები და ერთად შევადგინოთ მარშრუტი.')}</p></div><div class="flex">${request()}${phone()}${contact()}</div></div></section>`;
+  return `<section class="wrap block trust">${questions()}<div class="banner"><div><h2>${T('ვერ იპოვე სასურველი ტური?')}</h2><p>${T('მოგვწერე თარიღები და ერთად შევადგინოთ მარშრუტი.')}</p></div><div class="flex">${request()}${phone()}${contact()}</div></div></section>`;
  }
  const questions=()=>faq.length?`<div class="faq"><h2>${e(s.faqHeading)}</h2>${faq.map(x=>`<details><summary>${e(x.title)}${icon('ChevronDown')}</summary><p>${e(x.body)}</p></details>`).join('')}</div>`:'';
  function guide(){
