@@ -126,7 +126,8 @@ function load(restore=false,state=history.state||{}){
  if(offline||restore||changed)root.innerHTML=markup(view.render());
  document.documentElement.lang=lang;
  if(restore||offline||changed)document.title=view.title+' | '+settings.brand;
- theme(store('mode')==='dark');
+ const storedMode=store('mode');
+ theme(storedMode?storedMode==='dark':document.documentElement.dataset.theme==='dark');
  viewGroup=$('#filters select[name=group]')?.value;
  if($('#filters'))activeFilters($('#filters'));
  if($('.ride'))updateBill($('.ride'));

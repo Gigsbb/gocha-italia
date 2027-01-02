@@ -2,6 +2,7 @@ import {runTranslations} from './translate.js';
 import {withLanguages,validTranslations} from './seed-languages.js';
 import {language} from './locales.js';
 import {portal} from './view.js';
+import {pageDescription,seoTags,robotsTxt,sitemapXml,llmsTxt} from './seo.js';
 import {groups,units} from './italy.js';
 import defaults from './content.js';
 import {upgrade,published,sections,listIssue,serviceIcons,labels} from './catalog.js';
@@ -79,12 +80,15 @@ function page(model,path,url,status=200,themePref=''){
  const data=view?.data||model.data,lang=view?.lang||'ka';
  const bundle=model.admin?'editor':'app';
  const entry=path.startsWith('/tours/')?data.tours.find(item=>path==='/tours/'+item.id):data.posts.find(item=>path==='/blog/'+item.id);
+ const service=path.startsWith('/services/')?data.services.find(item=>path==='/services/'+item.id):null;
  const title=escape((view?.title||'მართვის პანელი')+' | '+data.settings.brand);
- const descr=escape(entry?.body.slice(0,160)||data.settings.about.split('\n')[0]);
+ const descr=escape(pageDescription({path,lang,entry,service,data}));
+ const imageUrl=new URL(entry?.image||data.settings.cover,url).href;
  const iconTags=data.settings.logo==='/img/roma-transfer.jpg'?'<link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png?v=4"><link rel="icon" type="image/png" sizes="192x192" href="/img/favicon.png?v=4"><link rel="apple-touch-icon" sizes="192x192" href="/img/favicon.png?v=4">':`<link rel="icon" href="${escape(data.settings.logo)}">`;
  const themeAttr=themePref?` data-theme="${themePref}"`:'';
  const fontPreloads=`<link rel="preload" href="/fonts/${model.admin||lang==='ka'?'ka':'latin'}.woff2" as="font" type="font/woff2" crossorigin>${path==='/'?'<link rel="preload" href="/fonts/script.woff2" as="font" type="font/woff2" crossorigin>':''}`;
- return response(`<!doctype html><html lang="${lang}"${themeAttr}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>${title}</title><meta name="theme-color" content="#041933">${iconTags}<meta name="description" content="${descr}"><meta property="og:title" content="${title}"><meta property="og:description" content="${descr}"><meta property="og:image" content="${escape(new URL(entry?.image||data.settings.cover,url).href)}">${path==='/'?'<link rel="preload" as="image" href="'+escape(data.settings.cover)+'">':''}${fontPreloads}<link rel="stylesheet" href="/${bundle}.css"></head><body><div id="root">${model.admin?'':view.render()}</div><script src="/${bundle}.js" defer></script><div id="state" hidden>${JSON.stringify(model).replaceAll('&','\\u0026').replaceAll('<','\\u003c').replaceAll('>','\\u003e')}</div></body></html>`,status,'text/html; charset=utf-8');
+ const seo=model.admin?{head:'<meta name="robots" content="noindex, nofollow">',ldJson:''}:seoTags({origin:url.origin,path,lang,data,entry,service,title,descr,imageUrl,found:model.found!==false});
+ return response(`<!doctype html><html lang="${lang}"${themeAttr}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>${title}</title><meta name="theme-color" content="#041933">${iconTags}<meta name="description" content="${descr}">${seo.head}${path==='/'?'<link rel="preload" as="image" href="'+escape(data.settings.cover)+'">':''}${fontPreloads}<link rel="stylesheet" href="/${bundle}.css"></head><body><div id="root">${model.admin?'':view.render()}</div><script src="/${bundle}.js" defer></script>${seo.ldJson}<div id="state" hidden>${JSON.stringify(model).replaceAll('&','\\u0026').replaceAll('<','\\u003c').replaceAll('>','\\u003e')}</div></body></html>`,status,'text/html; charset=utf-8');
 }
 async function handle(req,env){
  const url=new URL(req.url), path=url.pathname.replace(/\/+$/,'')||'/';
@@ -118,11 +122,14 @@ async function handle(req,env){
   const signed=!!req.headers.get('oai-authenticated-user-id');
   return response(`<!doctype html><html lang="ka"><meta charset="utf-8"><title>Roma &amp; Transfer</title><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png?v=4"><link rel="stylesheet" href="/app.css"><main class="denied"><img width="110" style="border-radius:50%" src="/img/roma-transfer.jpg"><h1>მართვის პანელი</h1><p>წვდომა აქვს მხოლოდ საიტის მფლობელს.</p>${signed?'<a href="/signout-with-chatgpt?return_to=%2Fadmin" target="_top">სხვა ანგარიშით შესვლა</a>':'<a href="/signin-with-chatgpt?return_to=%2Fadmin" target="_top">ChatGPT-ით შესვლა</a>'}<a href="/">მთავარი გვერდი</a></main></html>`,signed?403:200,'text/html; charset=utf-8');
  }
+ if(path==='/robots.txt')return response(robotsTxt(url.origin),200,'text/plain; charset=utf-8','public,max-age=3600');
  const cookieHeader=req.headers.get('cookie')||'';
  const themePref=cookieHeader.match(/(?:^|;\s*)gocha_theme=(dark|light)(?:;|$)/)?.[1]||'';
  const {data,revision}=await getData(env);
  if(admin)return page({data,revision,admin:true},path,url,200,themePref);
  const pub=published(data);
+ if(path==='/sitemap.xml')return response(sitemapXml(url.origin,pub),200,'application/xml; charset=utf-8','public,max-age=3600');
+ if(path==='/llms.txt')return response(llmsTxt(url.origin,pub),200,'text/plain; charset=utf-8','public,max-age=3600');
  const found=['/','/blog','/tours','/saved','/services','/contact','/about','/destinations'].includes(path)||pub.services.some(x=>path==='/services/'+x.id)||pub.tours.some(t=>path==='/tours/'+t.id)||pub.posts.some(p=>path==='/blog/'+p.id);
  const preference=cookieHeader.match(/(?:^|;\s*)gocha_lang=(en|ka|it|ru)(?:;|$)/)?.[1];
  const lang=language(url.searchParams.get('lang')||preference);
